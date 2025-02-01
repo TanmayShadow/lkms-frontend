@@ -10,13 +10,11 @@ import {
   Link,
   Alert,
 } from '@mui/material';
-import { useAuth } from '@/context/AuthContext';
-import { authAPI } from '@/api/auth';
-import type { LoginFormData } from '@/types/auth';
+import { authAPI } from '../api/authApi';
+import type { LoginFormData } from '../types/auth';
 
 export const Login = () => {
   const navigate = useNavigate();
-  const { login } = useAuth();
   const [error, setError] = useState('');
   const [formData, setFormData] = useState<LoginFormData>({
     email: '',
@@ -27,7 +25,6 @@ export const Login = () => {
     e.preventDefault();
     try {
       const response = await authAPI.login(formData);
-      login(response.user);
       navigate('/dashboard');
     } catch (err) {
       setError('Invalid credentials');

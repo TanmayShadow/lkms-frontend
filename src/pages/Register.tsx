@@ -10,8 +10,8 @@ import {
   Link,
   Alert,
 } from '@mui/material';
-import { authAPI } from '@/api/auth';
-import type { RegisterFormData } from '@/types/auth';
+import { authAPI } from '../api/authApi';
+import type { RegisterFormData } from '../types/auth';
 
 export const Register = () => {
   const navigate = useNavigate();
