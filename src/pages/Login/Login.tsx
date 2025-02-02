@@ -1,25 +1,27 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
+import { useCookies } from "react-cookie";
 import {
   MDBContainer,
   MDBCol,
   MDBRow,
-  MDBBtn,
-  MDBIcon,
-  MDBInput,
   MDBCheckbox
 }
   from 'mdb-react-ui-kit';
 import 'mdb-react-ui-kit/dist/css/mdb.min.css';
-
 import './Login.module.css';
-import { backdropClasses, Button, FormControl, IconButton, InputAdornment, InputLabel, OutlinedInput, TextField } from '@mui/material';
+import { Button, FormControl, IconButton, InputAdornment, InputLabel, OutlinedInput, TextField } from '@mui/material';
 import { VisibilityOff, Visibility } from '@mui/icons-material';
+import { ApiRequestConfig } from '../../types/api.types';
+import apiService from '../../utils/apiService';
+import { AnyARecord } from 'dns';
 
 export default function Login() {
 
+  const [cookies, setCookie] = useCookies<any>([{"token":"value"}]);
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
   const [isEmailValid, setIsEmailValid] = useState<boolean>(false);
+  const [isRememberMeChecked, setIsRememberMeChecked] = useState<boolean>(true);
 
   const [showPassword, setShowPassword] = useState<boolean>(false);
   const [isLoginClicked, setIsLoginClicked] = useState<boolean>(false);
@@ -30,19 +32,42 @@ export default function Login() {
     event.preventDefault();
   };
 
-  const handleMouseUpPassword = (event: React.MouseEvent<HTMLButtonElement>) => {
-    event.preventDefault();
-  };
-
   const validateAndSetEmail = (email: string) => {
     setEmail(email);
     const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
     setIsEmailValid(emailRegex.test(email));
   };
 
-  const loginHandle = () => {
+  const loginHandle = async () => {
     if (isEmailValid && password.length > 0) {
       setIsLoginClicked(true);
+      try {
+        const apiRequestConfig: ApiRequestConfig = {
+          endpoint: 'api/user/login',
+          method: 'POST',
+          body: {
+            email: email,
+            password: password
+          },
+          headers: {
+            "X-RememberMe": isRememberMeChecked.toString()
+          }
+        }
+        const response = await apiService(apiRequestConfig);
+        if (response.success) {
+          console.log('Login success');
+          console.log("Response: ", response.data);
+          let d = new Date();
+          d.setTime(d.getTime() + (600 * 60 * 1000));
+          setCookie({"token":response.data.token}, true, { path: "/", expires: d });
+        } else {
+          console.log('Login failed');
+        }
+      } catch (error) {
+        console.error("Login failed: ", error);
+      } finally {
+        setIsLoginClicked(false);
+      }
     }
   }
 
@@ -65,6 +90,7 @@ export default function Login() {
               value={email}
               required
               id="outlined-required"
+              autoComplete='off'
               label="Email"
               type='email'
               slotProps={{
@@ -78,17 +104,24 @@ export default function Login() {
 
           {/* password */}
           <FormControl sx={{ m: 1, width: '45ch' }} variant="outlined">
-            <InputLabel htmlFor="outlined-adornment-password">Password</InputLabel>
+            <InputLabel htmlFor="outlined-adornment-password" shrink={password.length > 0}>Password *</InputLabel>
             <OutlinedInput
-              id="outlined-adornment-password"
+              // id="outlined-adornment-password"
+              id="outlined-required"
               type={showPassword ? 'text' : 'password'}
-              value={password}
               onChange={(e) => setPassword(e.target.value)}
               autoFocus={false}
+              inputProps={{
+                autoComplete: 'new-password',
+                form: {
+                  autoComplete: 'off',
+                },
+              }}
               required
               sx={{
                 '&.Mui-focused': {
                   '& .MuiOutlinedInput-notchedOutline': {
+                    border: '1 px solid rgba(0, 0, 0, 0.23)',
                     borderColor: 'rgba(0, 0, 0, 0.23)' // default border color
                   }
                 }
@@ -113,7 +146,7 @@ export default function Login() {
 
 
           <FormControl sx={{ m: 1, width: '45ch' }} variant="outlined">
-            <MDBCheckbox name='flexCheck' value='rememberMe' id='flexCheckDefault' label='Remember me' defaultChecked />
+            <MDBCheckbox name='flexCheck' onClick={() => setIsRememberMeChecked(!isRememberMeChecked)} value='rememberMe' id='flexCheckDefault' label='Remember me' defaultChecked={isRememberMeChecked} />
           </FormControl>
           <FormControl sx={{ m: 1, width: '45ch' }} variant="outlined">
             <a href="!#">Forgot password?</a>
