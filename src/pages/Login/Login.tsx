@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ToastContainer, toast } from 'react-toastify';
 import { useCookies } from "react-cookie";
 import {
   MDBContainer,
@@ -17,7 +18,7 @@ import { AnyARecord } from 'dns';
 
 export default function Login() {
 
-  const [cookies, setCookie] = useCookies<any>([{"token":"value"}]);
+  const [cookies, setCookie] = useCookies<any>([{ "token": "value" }]);
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
   const [isEmailValid, setIsEmailValid] = useState<boolean>(false);
@@ -59,9 +60,10 @@ export default function Login() {
           console.log("Response: ", response.data);
           let d = new Date();
           d.setTime(d.getTime() + (600 * 60 * 1000));
-          setCookie({"token":response.data.token}, true, { path: "/", expires: d });
+          setCookie("token", response.data.token, { path: "/", expires: d });
         } else {
           console.log('Login failed');
+          toast.error("Login Failed : Invalid Email or Password");
         }
       } catch (error) {
         console.error("Login failed: ", error);
@@ -160,7 +162,18 @@ export default function Login() {
         </MDBCol>
 
       </MDBRow>
-
+      <ToastContainer
+        position="bottom-left"
+        autoClose={5000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick={false}
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+        theme="light"
+      />
     </MDBContainer>
 
   );
