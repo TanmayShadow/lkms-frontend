@@ -1,9 +1,28 @@
+import {Settings } from '@mui/icons-material';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Layout from './components/layout/Layout';
 import Login from './pages/Login/Login';
+import Home from './pages/Home/Home';
+import Profile from './pages/Home/Profile';
+import './App.css';
 
 export default function App() {
   return (
-    <Login>
+    <Router>
+      <Routes>
+        {/* Login Page - No Sidebar */}
+        <Route path="/login" element={<Login />} />
 
-    </Login>
+        {/* All Other Pages - With Sidebar */}
+        <Route element={<Layout />}>
+          <Route path="/home" element={<Home />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/settings" element={<Settings />} />
+        </Route>
+
+        {/* Default Route */}
+        <Route path="*" element={<Login />} />
+      </Routes>
+    </Router>
   );
 }

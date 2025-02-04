@@ -1,4 +1,4 @@
-import axios, { Axios, AxiosRequestConfig } from "axios";
+import axios, { AxiosRequestConfig } from "axios";
 import { ApiRequestConfig, ApiResponse } from "../types/api.types";
 
 const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080';
