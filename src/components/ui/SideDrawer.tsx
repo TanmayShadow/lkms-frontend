@@ -1,6 +1,6 @@
 // Filename - App.js
 
-import React from "react";
+import React, { useState } from "react";
 import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
 import CssBaseline from "@mui/material/CssBaseline";
@@ -27,78 +27,92 @@ import {
 
 const drawWidth = 220;
 
-type Props={
-    mobileViewOpen:boolean,
-    handleToggle:any
+type Props = {
+    mobileViewOpen: boolean,
+    handleToggle: any
 }
 
-function SideDrawer({mobileViewOpen,handleToggle}:Props) {
+function SideDrawer({ mobileViewOpen, handleToggle }: Props) {
+    const selectedMenuItemStyle = {
+        height: "2.8rem;",
+        color: "#1f4fd8;",
+        alignItems: "center;",
+        display: "flex;",
+        flexWrap: "nowrap;",
+        alignContent: "center;",
+        justifyContent: "center;",
+        borderRadius: "10px;",
+        background: "#e3faff;",
+        fontWeight: "700;",
+        marginTop: "10px",
+        marginBottom: "10px",
+    }
+
+    const defaultItemStyle={
+        color: "rgb(31,41,55)",
+        marginTop:"5px",
+        marginBottom:"5px",
+    }
+
+    const [activeId, setActiveId] = useState<string | null>(null);
+    const updateActiveId = (id: string) => {
+        setActiveId(id);
+    }
 
     const responsiveDrawer = (
         <div style={{
-            backgroundColor: "#09212E",
+            backgroundColor: "#fff",
             height: "100%"
         }}>
-            {/* <Toolbar /> */}
-            {/* <Divider /> */}
-            {/* <Typography
-                sx={{
-                    textAlign: "center", pt: 4,
-                    color: "orange", fontSize: 20
-                }}
-            >
-                LKMS
-            </Typography> */}
-            <Toolbar/>
-            <Divider/>
-            <List sx={{ backgroundColor: "#09212E" }}>
-                <ListItemButton sx={{ color: "white" }}>
-                    <ListItemIcon sx={{ color: "white" }}>
+            <Toolbar />
+            <Divider />
+            <List sx={{ backgroundColor: "#fff", marginTop: "20px" }}>
+                <ListItemButton sx={activeId === "1" ? selectedMenuItemStyle : defaultItemStyle} onClick={() => updateActiveId("1")}>
+                    <ListItemIcon sx={activeId=="1" ? {color:"#1f4fd8"}:{ color: "rgb(31,41,55)" }}>
                         {<Home />}
                     </ListItemIcon>
                     <ListItemText primary={"Home"} />
                 </ListItemButton>
-                <ListItemButton sx={{ color: "white" }}>
-                    <ListItemIcon sx={{ color: "white" }}>
+                <ListItemButton sx={activeId === "2" ? selectedMenuItemStyle : defaultItemStyle} onClick={() => updateActiveId("2")}>
+                    <ListItemIcon sx={activeId=="2" ? {color:"#1f4fd8"}:{ color: "rgb(31,41,55)" }}>
                         {<CollectionsBookmark />}
                     </ListItemIcon>
                     <ListItemText primary={"Free Certification"} />
                 </ListItemButton>
-                <ListItemButton sx={{ color: "white" }}>
-                    <ListItemIcon sx={{ color: "white" }}>
+                <ListItemButton sx={activeId === "3" ? selectedMenuItemStyle : defaultItemStyle} onClick={() => updateActiveId("3")}>
+                    <ListItemIcon sx={activeId=="3" ? {color:"#1f4fd8"}:{ color: "rgb(31,41,55)" }}>
                         {<UploadFile />}
                     </ListItemIcon>
-                    <ListItemText primary={"Quick Learn"} />
+                    <ListItemText primary={"Quick  Learn"} />
                 </ListItemButton>
-                <ListItemButton sx={{ color: "white" }}>
-                    <ListItemIcon sx={{ color: "white" }}>
+                <ListItemButton sx={activeId === "4" ? selectedMenuItemStyle : defaultItemStyle} onClick={() => updateActiveId("4")}>
+                    <ListItemIcon sx={activeId=="4" ? {color:"#1f4fd8"}:{ color: "rgb(31,41,55)" }}>
                         {<Edit />}
                     </ListItemIcon>
                     <ListItemText primary={"Find Expert"} />
                 </ListItemButton>
-            </List>
-            <Divider />
-            <List>
-                <ListItemButton sx={{ color: "white" }}>
-                    <ListItemIcon sx={{ color: "white" }}>
+            </List><Divider />
+            {/* <List>
+                <ListItemButton sx={{ color: "rgb(31,41,55)" }}>
+                    <ListItemIcon sx={{ color: "rgb(31,41,55)" }}>
                         {<Edit />}
                     </ListItemIcon>
                     <ListItemText primary={"Suggest"} />
                 </ListItemButton>
-                <ListItemButton sx={{ color: "white" }}>
-                    <ListItemIcon sx={{ color: "white" }}>
+                <ListItemButton sx={{ color: "rgb(31,41,55)" }}>
+                    <ListItemIcon sx={{ color: "rgb(31,41,55)" }}>
                         {<Work />}
                     </ListItemIcon>
                     <ListItemText primary={"Work with us"} />
                 </ListItemButton>
-                <ListItemButton sx={{ color: "white" }}>
-                    <ListItemIcon sx={{ color: "white" }}>
+                <ListItemButton sx={{ color: "rgb(31,41,55)" }}>
+                    <ListItemIcon sx={{ color: "rgb(31,41,55)" }}>
                         {<PermMedia />}
                     </ListItemIcon>
                     <ListItemText primary={"Media"} />
                 </ListItemButton>
-                <ListItemButton sx={{ color: "white" }}>
-                    <ListItemIcon sx={{ color: "white" }}>
+                <ListItemButton sx={{ color: "rgb(31,41,55)" }}>
+                    <ListItemIcon sx={{ color: "rgb(31,41,55)" }}>
                         {<Feedback />}</ListItemIcon>
                     <ListItemText primary={"Contact us"} />
                 </ListItemButton>
@@ -106,7 +120,7 @@ function SideDrawer({mobileViewOpen,handleToggle}:Props) {
             <Typography
                 sx={{
                     backgroundColor: "blue",
-                    color: "white",
+                    color: "rgb(31,41,55)",
                     borderRadius: 10,
                     textAlign: "center",
                     padding: 1,
@@ -114,7 +128,7 @@ function SideDrawer({mobileViewOpen,handleToggle}:Props) {
                 }}
             >
                 Sign In
-            </Typography>
+            </Typography> */}
         </div>
     );
 
@@ -122,28 +136,6 @@ function SideDrawer({mobileViewOpen,handleToggle}:Props) {
         <div>
             <div>
                 <Box component="span" sx={{ display: 'block' }}>
-                    {/* <AppBar
-                        // position="fixed"
-                        sx={{
-                            ml: { sm: `${drawWidth}px` },
-                            backgroundColor: "green",
-                        }}
-                    >
-                        <Toolbar>
-                            <IconButton
-                                color="inherit"
-                                edge="start"
-                                onClick={handleToggle}
-                                sx={{ mr: 2 }}
-                            >
-                                <MenuIcon />
-                            </IconButton>
-                            <Typography variant="h6">
-                                Welcome to GeeksforGeeks Write Portal
-                            </Typography>
-                        </Toolbar>
-
-                    </AppBar> */}
                     <Box sx={{ display: "block" }}>
                         <CssBaseline />
 

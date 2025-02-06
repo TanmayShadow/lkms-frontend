@@ -16,5 +16,5 @@
   <circle cx="130" cy="70" r="5" fill="#FF7F50"/>
   
   <!-- Text -->
-  <text x="180" y="110" font-family="Arial" font-weight="bold" font-size="48" fill="#1B365D">KnowSphere</text>
+  <!-- <text x="180" y="110" font-family="Arial" font-weight="bold" font-size="48" fill="#1B365D">KnowSphere</text> -->
 </svg>

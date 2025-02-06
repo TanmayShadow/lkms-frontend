@@ -1,15 +1,26 @@
-import { Box, IconButton } from '@mui/material'
+import { Avatar, Box, IconButton, Typography } from '@mui/material'
 import MenuIcon from '@mui/icons-material/Menu'
 import NotificationsOutlinedIcon from '@mui/icons-material/NotificationsOutlined';
+import { Menu as StyledMenu, MenuItem} from '@mui/material';
 import React from 'react'
 import "../css/Header.css"
 import logo from "../../assets/logo.svg"
+import user_profile from "../../assets/user_profile.jpg";
+import { AccountCircle, Logout } from '@mui/icons-material';
 
 type HeaderProps = {
     handleToggle: any
 }
 
 export default function Header({ handleToggle }: HeaderProps) {
+    const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
+  const open = Boolean(anchorEl);
+  const handleClick = (event: React.MouseEvent<HTMLElement>) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
     return (
         <div>
             <Box className='header-div' component="div" position="fixed" sx={{ zIndex: (theme) => theme.zIndex.drawer + 1, background: "white" }}>
@@ -22,12 +33,41 @@ export default function Header({ handleToggle }: HeaderProps) {
                     >
                         <MenuIcon />
                     </IconButton>
-                    <img src={logo} width={"38%"} />
+                    <div className="logo-div">
+                        <img src={logo} width={"43%"} />
+                        <Typography sx={{ m: -2 }} className="logo-typography">KnowSphere</Typography>
+                    </div>
                 </div>
-                {/* Right Section */}
-                <IconButton color="inherit" className='bell-icon-button'>
-                    <NotificationsOutlinedIcon />
-                </IconButton>
+                <Box sx={{ display: 'inline-flex' }} className="profile-parent-div">
+                    {/* Right Section */}
+                    <IconButton color="inherit" className='bell-icon-button'>
+                        <NotificationsOutlinedIcon />
+                    </IconButton>
+                    <Box>
+                        {/* Profile icon */}
+                        <IconButton color="inherit" className='bell-icon-button' onClick={handleClick}>
+                            <Avatar alt="Remy Sharp" src={user_profile} />
+                        </IconButton>
+                        <StyledMenu
+                            id="demo-customized-menu"
+                            MenuListProps={{
+                                'aria-labelledby': 'demo-customized-button',
+                            }}
+                            anchorEl={anchorEl}
+                            open={open}
+                            onClose={handleClose}
+                        >
+                            <MenuItem onClick={handleClose} disableRipple>
+                                <AccountCircle />
+                                Profile
+                            </MenuItem>
+                            <MenuItem onClick={handleClose} disableRipple style={{color:"red"}}>
+                                <Logout/>
+                                Logout
+                            </MenuItem>
+                        </StyledMenu>
+                    </Box>
+                </Box>
             </Box>
         </div>
     )

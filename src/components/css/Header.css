@@ -1,4 +1,4 @@
-.header-div{
+.header-div {
     width: 100% !important;
     /* margin: 0; */
     /* padding: 0; */
@@ -12,8 +12,27 @@
     box-shadow: 0px 1px 3px 0px #b9bcbfeb !important;
     padding-left: 18px !important;
     justify-content: space-between !important;
+    background-color: hsl(204,92.04%,39.41%);
 }
 
-.bell-icon-button{
+.bell-icon-button {
     margin-right: 10px;
+}
+
+.logo-div {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.logo-typography {
+    font-weight: 600 !important;
+    margin-left: -75px !important;
+}
+
+.profile-parent-div{
+    margin-right:10px;
+    gap: 11px;
 }
