@@ -13,7 +13,7 @@ export default function TaskCard() {
                         </Typography>
                     </CardContent>
                     <CardContent>
-                        <TeacherBadge positionClassName="badge-position-middle" name='Test' imgSrc={undefined}/>
+                        <TeacherBadge positionClassName="badge-position-middle" name='Teacher Name' imgSrc={undefined}/>
                     </CardContent>
                 </CardActionArea>
                 <CardActions>
