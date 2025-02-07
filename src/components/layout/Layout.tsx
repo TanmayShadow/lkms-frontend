@@ -15,7 +15,7 @@ const Layout = () => {
     };
 
     return (
-        <div className="app-container" style={{ display: "flex" }}>
+        <div className="app-container" style={{ display: "flex", background:"#F9FAFB" }}>
             {!isLoginPage && <Header handleToggle={handleToggle}/>}
             {!isLoginPage && <SideDrawer mobileViewOpen={mobileViewOpen} handleToggle={handleToggle}/>}
             <div className="content-container" style={{ flex: 1, padding: "20px", margin:"20px" }}>

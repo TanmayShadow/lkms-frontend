@@ -1,0 +1,10 @@
+.task-card-parent-div {
+    border-top-left-radius: 30px !important;
+    border-bottom-right-radius: 30px !important;
+}
+
+.task-card-title {
+    padding: 25px;
+    background-image: linear-gradient(45deg, #FFFCB1, #FFFED4);
+    border-bottom-right-radius: 30px;
+}

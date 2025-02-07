@@ -14,10 +14,12 @@ import { Button, FormControl, IconButton, InputAdornment, InputLabel, OutlinedIn
 import { VisibilityOff, Visibility } from '@mui/icons-material';
 import { ApiRequestConfig } from '../../types/api.types';
 import apiService from '../../utils/apiService';
+import { useNavigate } from 'react-router-dom';
 
 export default function Login() {
 
   const [cookies, setCookie] = useCookies<any>([{ "token": "value" }]);
+  const navigate = useNavigate();
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
   const [isEmailValid, setIsEmailValid] = useState<boolean>(false);
@@ -60,6 +62,7 @@ export default function Login() {
           let d = new Date();
           d.setTime(d.getTime() + (600 * 60 * 1000));
           setCookie("token", response.data.token, { path: "/", expires: d });
+          navigate("/home");
         } else {
           console.log('Login failed');
           toast.error("Login Failed : Invalid Email or Password");

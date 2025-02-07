@@ -1,0 +1,23 @@
+.badge-div{
+    border-radius: 26px;
+    width: 8rem;
+    align-items: anchor-center;
+    padding-top: 1px;
+    padding-bottom: 1px;
+    padding-left: 4px;
+    padding-right: 4px;
+    background: #FFFDFD;
+    box-shadow: 1px 3px 7px 1px #0000001a;
+}
+
+.badge-position-middle{
+    position: relative;
+    margin-top: -2.2rem;
+    margin-left: -12rem;
+}
+
+.badge-text{
+    margin-left: 6px;
+    font-weight: normal;
+    font-size: 1rem;
+}
