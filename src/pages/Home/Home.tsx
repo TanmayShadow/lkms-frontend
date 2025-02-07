@@ -52,7 +52,12 @@ export default function Home() {
           Here are your latest work alerts, tailored for you!
         </Typography>
 
-        <TaskCard/>
+        <TaskCard
+          taskTitle='Test Title'
+          teacherImg=""
+          teacherName='Teacher Name'
+          subjectName='Subject Name'
+          dueDate='01/01/2025'/>
       </Box>
     </div>
   )

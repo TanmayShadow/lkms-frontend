@@ -5,6 +5,35 @@
 
 .task-card-title {
     padding: 25px;
-    background-image: linear-gradient(45deg, #FFFCB1, #FFFED4);
+    background-image: linear-gradient(125deg, #FFFCB1, #FFFED4);
     border-bottom-right-radius: 30px;
+}
+
+.task-title {
+    margin-top: -2px !important;
+    margin-bottom: 7px !important;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    font-size: 1.2rem !important;
+}
+
+.task-subject {
+    display: flex;
+    color: #333333;
+}
+
+.task-date {
+    display: flex;
+    color: #757575;
+    margin-top: 5px;
+}
+
+.rounded-button{
+    border-radius: 15px !important;
+    background: #4A90E2 !important;
+    padding-right: 25px !important;
+    padding-left: 25px !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
 }
