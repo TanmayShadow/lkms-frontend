@@ -5,6 +5,7 @@ import Login from './pages/Login/Login';
 import Home from './pages/Home/Home';
 import Profile from './pages/Home/Profile';
 import './App.css';
+import FileToMCQ from './pages/FileToMCQ/FileToMCQ';
 
 export default function App() {
   return (
@@ -18,6 +19,7 @@ export default function App() {
           <Route path="/home" element={<Home />} />
           <Route path="/profile" element={<Profile />} />
           <Route path="/settings" element={<Settings />} />
+          <Route path="/ppt-to-mcq" element={<FileToMCQ />} />
         </Route>
 
         {/* Default Route */}
