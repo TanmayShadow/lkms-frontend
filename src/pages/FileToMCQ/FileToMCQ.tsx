@@ -1,58 +1,225 @@
-import React, { useRef } from 'react'
+import React, { useRef, useState } from 'react'
 import Button from '@mui/material/Button';
-import TextField from '@mui/material/TextField';
+import "./FileToMCQ.module.css";
 import axios from 'axios';
+import FileUpload from '@/components/ui/FileUpload';
+import { Box, CircularProgress, createTheme, MenuItem, TextField, ThemeProvider, useMediaQuery, useTheme } from '@mui/material';
+import LoaderDialog from '@/components/ui/LoaderDialog';
+import { green } from '@mui/material/colors';
 
 export default function FileToMCQ() {
-    const fileInputRef = useRef<HTMLInputElement | null>(null);
+    // const fileInputRef = useRef<HTMLInputElement | null>(null);
+    const [selectedFile, setSelectedFile] = useState<File | null>(null);
+    const [isEnabled,setIsEnabled] = useState<boolean>(false);
+    const handleFileSelect = (file: File | null) => {
+        if (file) {
+            console.log('Selected file:', file.name);
+            setSelectedFile(file);
+            setIsEnabled(true);
+            console.log("File : ", file);
+        }
+        else
+        {
+            setSelectedFile(null);
+            setIsEnabled(false);
+            // setLoading(false);
+        }    
+    };
 
-    const handleFileUpload = async (event:React.FormEvent<HTMLFormElement>) => {
+    const handleFileUpload = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-        if (!fileInputRef.current || !fileInputRef.current.files || fileInputRef.current.files.length === 0) {
-            console.error("No file selected.");
-            return;
+        if (!loading) {
+            setSuccess(false);
+            setLoading(true);
+            setIsEnabled(false);
+            const formData = new FormData();
+            // const file = event.target.elements.fileInput.files[0];
+            if (selectedFile) {
+                formData.append('file', selectedFile);
+            }
+            formData.append("noOfQuestions", noOfQuestions)
+            formData.append("difficultyLevel", selectedDifficulty)
+
+            try {
+                const response = await axios.post('http://127.0.0.1:8000/upload/', formData, {
+                    headers: { 'Content-Type': 'multipart/form-data' },
+                    onUploadProgress: (progressEvent) => {
+                        //   const percentCompleted = Math.round((progressEvent.loaded * 100) / progressEvent.total);
+                        //   setUploadProgress(percentCompleted);
+                    },
+                });
+                console.log("Upload File Response : ", response);
+
+                const parsedResponse = JSON.parse(response?.data?.questions);
+                console.log("Parsed Response : ", parsedResponse);
+                setSelectedFile(selectedFile);
+                //   setUploadComplete(true);
+            } catch (error) {
+                console.error('Error uploading file:', error);
+                //   setUploadError('Failed to upload file. Please try again.');
+            }
+            setSuccess(true);
+            setLoading(false);
+            setIsEnabled(true);
         }
-        const file = fileInputRef.current.files[0];
-      
-        const formData = new FormData();
-        // const file = event.target.elements.fileInput.files[0];
-        formData.append('file', file);
-        formData.append("noOfQuestions","5")
-        formData.append("difficultyLevel","medium")
-      
-        try {
-          const response = await axios.post('http://127.0.0.1:8000/upload/', formData, {
-            headers: { 'Content-Type': 'multipart/form-data' },
-            onUploadProgress: (progressEvent) => {
-            //   const percentCompleted = Math.round((progressEvent.loaded * 100) / progressEvent.total);
-            //   setUploadProgress(percentCompleted);
+    };
+    const difficulty = [
+        {
+            value: 'EASY',
+            label: 'Easy',
+        },
+        {
+            value: 'MEDIUM',
+            label: 'Medium',
+        },
+        {
+            value: 'HARD',
+            label: 'Hard',
+        }
+    ];
+    const [selectedDifficulty, setSelectedDifficulty] = useState<string>('MEDIUM');
+    const [noOfQuestions, setNoOfQuestions] = useState<string>("5");
+    const theme = createTheme();
+    const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+    const inputSx = {
+        borderRadius: '8px',
+        '& .MuiInputBase-root': {
+            borderColor: 'rgb(66 66 66 / 60%)',
+        },
+        '& .MuiOutlinedInput-notchedOutline': {
+            borderWidth: "2px",
+            borderColor: 'rgb(66 66 66 / 60%)'
+        },
+        '&:hover .MuiOutlinedInput-notchedOutline': {
+            borderColor: '#1F1F1F',
+        },
+        width: isMobile ? "170px" : "30%"
+    }
+
+    // Handle change event
+    const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        setSelectedDifficulty(event.target.value);
+    };
+    const noOfQuestionChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        setNoOfQuestions(event.target.value);
+    }
+
+    // Handle Spinner after form submit
+    const [loading, setLoading] = React.useState(false);
+    const [success, setSuccess] = React.useState(false);
+    const timer = React.useRef<ReturnType<typeof setTimeout>>(undefined);
+
+    const buttonSx = {
+        ...(success && {
+            bgcolor: green[500],
+            '&:hover': {
+                bgcolor: green[700],
             },
-          });
-          console.log("Upload File Response : ",response);
+        }),
+    };
 
-          const parsedResponse = JSON.parse(response?.data?.questions);
-          console.log("Parsed Response : ",parsedResponse );
+    React.useEffect(() => {
+        return () => {
+            clearTimeout(timer.current);
+        };
+    }, []);
 
-        //   setUploadComplete(true);
-        } catch (error) {
-          console.error('Error uploading file:', error);
-        //   setUploadError('Failed to upload file. Please try again.');
-        }
-      };
+    // const handleButtonClick = () => {
+    //     if (!loading) {
+    //         setSuccess(false);
+    //         setLoading(true);
+    //         timer.current = setTimeout(() => {
+    //             setSuccess(true);
+    //             setLoading(false);
+    //         }, 2000);
+    //     }
+    // };
+
+    // const theme = createTheme();
     return (
-        <div>
+        <Box display="flex"
+            justifyContent="center"
+            alignItems="center"
+            ml="auto"
+            mr="auto">
 
-            <form onSubmit={handleFileUpload}>
-            <input 
-                    type="file"
-                    accept=".ppt,.pptx,.pdf"
-                    ref={fileInputRef}
-                    style={{ display: 'block', marginBottom: '10px' }}
-                />
-                <Button variant="contained" color="primary" type="submit">
-                    Upload
-                </Button>
-            </form>
-        </div>
+            <form  style={{ width: "50vw !important" }}>
+                <ThemeProvider theme={theme}>
+                    <FileUpload
+                        maxSize={5 * 1024 * 1024} // 5MB
+                        onFileSelect={handleFileSelect}
+                        sx={{ maxWidth: "80vw" }}
+                    />
+                </ThemeProvider>
+                <Box className="form-element-box" sx={{
+                    display: "flex",
+                    flexDirection: "row",
+                    flexWrap: "wrap",
+                    justifyContent: "space-around",
+                    alignItems: "center",
+                    marginTop: "25px",
+                    marginBottom: "25px"
+                }}>
+                    <TextField
+                        id="outlined-number"
+                        label="No. of Questions"
+                        type="number"
+                        slotProps={{
+                            inputLabel: {
+                                shrink: true,
+                            },
+                        }}
+                        value={noOfQuestions}
+                        onChange={noOfQuestionChange}
+                        sx={inputSx}
+                    />
+                    <TextField
+                        id="outlined-select-difficulty"
+                        select
+                        label="Select Difficulty"
+                        value={selectedDifficulty}
+                        onChange={handleChange}
+                        variant="outlined"
+                        fullWidth
+                        size="medium"
+                        margin="normal"
+                        sx={inputSx}
+
+                    >
+                        {difficulty.map((option) => (
+                            <MenuItem key={option.value} value={option.value}>
+                                {option.label}
+                            </MenuItem>
+                        ))}
+                    </TextField>
+                </Box>
+                {/* <Button variant="contained" color="primary" type="submit" disabled={!selectedFile ? true : false}>
+                    Generate Questions
+                </Button> */}
+                <Box sx={{ m: 1, position: 'relative' }}>
+                    <Button
+                        variant="contained"
+                        sx={buttonSx}
+                        disabled={!isEnabled || (noOfQuestions.length<=0)? true : false}
+                        onClick={handleFileUpload}
+                    >
+                        Generate Questions
+                    </Button>
+                    {loading && (
+                        <CircularProgress
+                            size={24}
+                            sx={{
+                                color: green[500],
+                                position: 'absolute',
+                                top: '50%',
+                                left: '50%',
+                                marginTop: '-12px',
+                                marginLeft: '-12px',
+                            }}
+                        />
+                    )}
+                </Box>
+            </form >
+        </Box >
     )
 }
