@@ -4,13 +4,21 @@ import "./FileToMCQ.module.css";
 import axios from 'axios';
 import FileUpload from '@/components/ui/FileUpload';
 import { Box, CircularProgress, createTheme, MenuItem, TextField, ThemeProvider, useMediaQuery, useTheme } from '@mui/material';
-import LoaderDialog from '@/components/ui/LoaderDialog';
+
 import { green } from '@mui/material/colors';
+import MCQEditor from '@/components/ui/MCQEditor';
+
+interface MCQ {
+    id: number;
+    question: string;
+    options: string[];
+    correctAnswer?: number;
+}
 
 export default function FileToMCQ() {
     // const fileInputRef = useRef<HTMLInputElement | null>(null);
     const [selectedFile, setSelectedFile] = useState<File | null>(null);
-    const [isEnabled,setIsEnabled] = useState<boolean>(false);
+    const [isEnabled, setIsEnabled] = useState<boolean>(false);
     const handleFileSelect = (file: File | null) => {
         if (file) {
             console.log('Selected file:', file.name);
@@ -18,15 +26,15 @@ export default function FileToMCQ() {
             setIsEnabled(true);
             console.log("File : ", file);
         }
-        else
-        {
+        else {
             setSelectedFile(null);
             setIsEnabled(false);
             // setLoading(false);
-        }    
+        }
     };
+    const [mcq,setMcq] = useState(null);
 
-    const handleFileUpload = async (event: React.FormEvent<HTMLFormElement>) => {
+    const handleFileUpload = async (event: React.MouseEvent<HTMLFormElement>) => {
         event.preventDefault();
         if (!loading) {
             setSuccess(false);
@@ -52,6 +60,10 @@ export default function FileToMCQ() {
 
                 const parsedResponse = JSON.parse(response?.data?.questions);
                 console.log("Parsed Response : ", parsedResponse);
+                setMcq(null);
+                setMcq(parsedResponse);
+                // setMcq(parsedResponse)
+                console.log("Acq after response : ",mcq);
                 setSelectedFile(selectedFile);
                 //   setUploadComplete(true);
             } catch (error) {
@@ -136,90 +148,124 @@ export default function FileToMCQ() {
     // };
 
     // const theme = createTheme();
+
+    const sampleMCQs = [
+        {
+          question: "What is the primary problem addressed by the Kshitij platform?",
+          options: [
+            "Lack of access to online learning resources.",
+            "Inefficient knowledge dissemination due to fragmented LMS and KMS systems.",
+            "High cost of implementing traditional LMS and KMS systems.",
+            "Limited student engagement in online learning platforms."
+          ],
+          answer: "Inefficient knowledge dissemination due to fragmented LMS and KMS systems.",
+          difficulty: "medium"
+        },
+        {
+            question: "New Tech addressed by the Kshitij platform?",
+            options: [
+              "Lack of access to online learning resources.",
+              "Inefficient knowledge dissemination due to fragmented LMS and KMS systems.",
+              "High cost of implementing traditional LMS and KMS systems.",
+              "Limited student engagement in online learning platforms."
+            ],
+            answer: "Limited student engagement in online learning platforms.",
+            difficulty: "hard"
+          }
+        // ... other questions
+      ]
+    const handleSaveMCQs = (updatedMCQs: MCQ[]) => {
+        // Handle saving
+        console.log(updatedMCQs)
+    }
+
     return (
-        <Box display="flex"
-            justifyContent="center"
-            alignItems="center"
-            ml="auto"
-            mr="auto">
+        <Box>
+            <Box display="flex"
+                justifyContent="center"
+                alignItems="center"
+                ml="auto"
+                mr="auto">
 
-            <form  style={{ width: "50vw !important" }}>
-                <ThemeProvider theme={theme}>
-                    <FileUpload
-                        maxSize={5 * 1024 * 1024} // 5MB
-                        onFileSelect={handleFileSelect}
-                        sx={{ maxWidth: "80vw" }}
-                    />
-                </ThemeProvider>
-                <Box className="form-element-box" sx={{
-                    display: "flex",
-                    flexDirection: "row",
-                    flexWrap: "wrap",
-                    justifyContent: "space-around",
-                    alignItems: "center",
-                    marginTop: "25px",
-                    marginBottom: "25px"
-                }}>
-                    <TextField
-                        id="outlined-number"
-                        label="No. of Questions"
-                        type="number"
-                        slotProps={{
-                            inputLabel: {
-                                shrink: true,
-                            },
-                        }}
-                        value={noOfQuestions}
-                        onChange={noOfQuestionChange}
-                        sx={inputSx}
-                    />
-                    <TextField
-                        id="outlined-select-difficulty"
-                        select
-                        label="Select Difficulty"
-                        value={selectedDifficulty}
-                        onChange={handleChange}
-                        variant="outlined"
-                        fullWidth
-                        size="medium"
-                        margin="normal"
-                        sx={inputSx}
+                <form style={{ width: "50vw !important" }}>
+                    <ThemeProvider theme={theme}>
+                        <FileUpload
+                            maxSize={5 * 1024 * 1024} // 5MB
+                            onFileSelect={handleFileSelect}
+                            sx={{ maxWidth: "80vw" }}
+                        />
+                    </ThemeProvider>
+                    <Box className="form-element-box" sx={{
+                        display: "flex",
+                        flexDirection: "row",
+                        flexWrap: "wrap",
+                        justifyContent: "space-around",
+                        alignItems: "center",
+                        marginTop: "25px",
+                        marginBottom: "25px"
+                    }}>
+                        <TextField
+                            id="outlined-number"
+                            label="No. of Questions"
+                            type="number"
+                            slotProps={{
+                                inputLabel: {
+                                    shrink: true,
+                                },
+                            }}
+                            value={noOfQuestions}
+                            onChange={noOfQuestionChange}
+                            sx={inputSx}
+                        />
+                        <TextField
+                            id="outlined-select-difficulty"
+                            select
+                            label="Select Difficulty"
+                            value={selectedDifficulty}
+                            onChange={handleChange}
+                            variant="outlined"
+                            fullWidth
+                            size="medium"
+                            margin="normal"
+                            sx={inputSx}
 
-                    >
-                        {difficulty.map((option) => (
-                            <MenuItem key={option.value} value={option.value}>
-                                {option.label}
-                            </MenuItem>
-                        ))}
-                    </TextField>
-                </Box>
-                {/* <Button variant="contained" color="primary" type="submit" disabled={!selectedFile ? true : false}>
+                        >
+                            {difficulty.map((option) => (
+                                <MenuItem key={option.value} value={option.value}>
+                                    {option.label}
+                                </MenuItem>
+                            ))}
+                        </TextField>
+                    </Box>
+                    {/* <Button variant="contained" color="primary" type="submit" disabled={!selectedFile ? true : false}>
                     Generate Questions
                 </Button> */}
-                <Box sx={{ m: 1, position: 'relative' }}>
-                    <Button
-                        variant="contained"
-                        sx={buttonSx}
-                        disabled={!isEnabled || (noOfQuestions.length<=0)? true : false}
-                        onClick={handleFileUpload}
-                    >
-                        Generate Questions
-                    </Button>
-                    {loading && (
-                        <CircularProgress
-                            size={24}
-                            sx={{
-                                color: green[500],
-                                position: 'absolute',
-                                top: '50%',
-                                left: '50%',
-                                marginTop: '-12px',
-                                marginLeft: '-12px',
-                            }}
-                        />
-                    )}
-                </Box>
-            </form >
-        </Box >
+                    <Box sx={{ m: 1, position: 'relative' }}>
+                        <Button
+                            variant="contained"
+                            sx={buttonSx}
+                            disabled={!isEnabled || (noOfQuestions.length <= 0) ? true : false}
+                            onClick={handleFileUpload}
+                        >
+                            Generate Questions
+                        </Button>
+                        {loading && (
+                            <CircularProgress
+                                size={24}
+                                sx={{
+                                    color: green[500],
+                                    position: 'absolute',
+                                    top: '50%',
+                                    left: '50%',
+                                    marginTop: '-12px',
+                                    marginLeft: '-12px',
+                                }}
+                            />
+                        )}
+                    </Box>
+                </form >
+            </Box >
+            {mcq && <MCQEditor initialMCQs={mcq} onSave={handleSaveMCQs} /> }
+        </Box>
     )
 }
