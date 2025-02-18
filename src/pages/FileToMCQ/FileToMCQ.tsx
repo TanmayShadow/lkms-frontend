@@ -32,7 +32,7 @@ export default function FileToMCQ() {
             // setLoading(false);
         }
     };
-    const [mcq,setMcq] = useState(null);
+    const [mcq,setMcq] = useState<>(null);
 
     const handleFileUpload = async (event: React.MouseEvent<HTMLFormElement>) => {
         event.preventDefault();
