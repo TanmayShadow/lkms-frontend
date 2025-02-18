@@ -32,7 +32,7 @@ export default function FileToMCQ() {
             // setLoading(false);
         }
     };
-    const [mcq,setMcq] = useState<>(null);
+    const [mcq,setMcq] = useState<MCQ[] | null>(null);
 
     const handleFileUpload = async (event: React.MouseEvent<HTMLFormElement>) => {
         event.preventDefault();
@@ -58,12 +58,12 @@ export default function FileToMCQ() {
                 });
                 console.log("Upload File Response : ", response);
 
-                const parsedResponse = JSON.parse(response?.data?.questions);
+                const parsedResponse = await JSON.parse(response?.data?.questions);
                 console.log("Parsed Response : ", parsedResponse);
-                setMcq(null);
-                setMcq(parsedResponse);
-                // setMcq(parsedResponse)
-                console.log("Acq after response : ",mcq);
+                // setMcq(null);
+                // setMcq((prevMcqs) => prevMcqs ? [...prevMcqs, parsedResponse] : [parsedResponse]);
+                setMcq(parsedResponse)
+                console.log("MCQ after response : ",mcq);
                 setSelectedFile(selectedFile);
                 //   setUploadComplete(true);
             } catch (error) {
