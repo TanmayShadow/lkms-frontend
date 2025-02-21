@@ -248,7 +248,7 @@ function MCQEditor({ initialMCQs, onSave }: MCQEditorProps) {
                                         size="small"
                                         sx={{ ml: 1 }}
                                     />
-                                    {(mcqAnswer === option || mcq?.answer.charCodeAt(0) - 65 == optionIndex) && (
+                                    {(mcqAnswer === option ) && (
                                         <CheckCircleIcon color="success" sx={{ ml: 1 }} />
                                     )}
                                 </Box>
