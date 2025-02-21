@@ -7,6 +7,9 @@ import { Box, CircularProgress, createTheme, MenuItem, TextField, ThemeProvider,
 
 import { green } from '@mui/material/colors';
 import MCQEditor from '@/components/ui/MCQEditor';
+import { useCookies } from 'react-cookie';
+import { DecodedToken } from '@/types/auth.types';
+import useAuth from '@/hooks/useAuth';
 
 interface MCQ {
     id: number;
@@ -16,6 +19,11 @@ interface MCQ {
 }
 
 export default function FileToMCQ() {
+    const [cookies] = useCookies();
+    const token: string = cookies.token;
+    console.log("Token : ", token);
+
+    let decodedToken: DecodedToken | null = useAuth();
     // const fileInputRef = useRef<HTMLInputElement | null>(null);
     const [selectedFile, setSelectedFile] = useState<File | null>(null);
     const [isEnabled, setIsEnabled] = useState<boolean>(false);
@@ -32,7 +40,7 @@ export default function FileToMCQ() {
             // setLoading(false);
         }
     };
-    const [mcq,setMcq] = useState<MCQ[] | null>(null);
+    const [mcq, setMcq] = useState<MCQ[] | null>(null);
 
     const handleFileUpload = async (event: React.MouseEvent<HTMLButtonElement>) => {
         event.preventDefault();
@@ -63,7 +71,7 @@ export default function FileToMCQ() {
                 // setMcq(null);
                 // setMcq((prevMcqs) => prevMcqs ? [...prevMcqs, parsedResponse] : [parsedResponse]);
                 setMcq(parsedResponse)
-                console.log("MCQ after response : ",mcq);
+                console.log("MCQ after response : ", mcq);
                 setSelectedFile(selectedFile);
                 //   setUploadComplete(true);
             } catch (error) {
@@ -151,29 +159,29 @@ export default function FileToMCQ() {
 
     const sampleMCQs = [
         {
-          question: "What is the primary problem addressed by the Kshitij platform?",
-          options: [
-            "Lack of access to online learning resources.",
-            "Inefficient knowledge dissemination due to fragmented LMS and KMS systems.",
-            "High cost of implementing traditional LMS and KMS systems.",
-            "Limited student engagement in online learning platforms."
-          ],
-          answer: "Inefficient knowledge dissemination due to fragmented LMS and KMS systems.",
-          difficulty: "medium"
+            question: "What is the primary problem addressed by the Kshitij platform?",
+            options: [
+                "Lack of access to online learning resources.",
+                "Inefficient knowledge dissemination due to fragmented LMS and KMS systems.",
+                "High cost of implementing traditional LMS and KMS systems.",
+                "Limited student engagement in online learning platforms."
+            ],
+            answer: "Inefficient knowledge dissemination due to fragmented LMS and KMS systems.",
+            difficulty: "medium"
         },
         {
             question: "New Tech addressed by the Kshitij platform?",
             options: [
-              "Lack of access to online learning resources.",
-              "Inefficient knowledge dissemination due to fragmented LMS and KMS systems.",
-              "High cost of implementing traditional LMS and KMS systems.",
-              "Limited student engagement in online learning platforms."
+                "Lack of access to online learning resources.",
+                "Inefficient knowledge dissemination due to fragmented LMS and KMS systems.",
+                "High cost of implementing traditional LMS and KMS systems.",
+                "Limited student engagement in online learning platforms."
             ],
             answer: "Limited student engagement in online learning platforms.",
             difficulty: "hard"
-          }
+        }
         // ... other questions
-      ]
+    ]
     const handleSaveMCQs = (updatedMCQs: MCQ[]) => {
         // Handle saving
         console.log(updatedMCQs)
@@ -265,7 +273,7 @@ export default function FileToMCQ() {
                     </Box>
                 </form >
             </Box >
-            {mcq && <MCQEditor initialMCQs={mcq} onSave={handleSaveMCQs} /> }
+            {mcq && <MCQEditor initialMCQs={mcq} onSave={handleSaveMCQs} />}
         </Box>
     )
 }

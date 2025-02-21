@@ -1,29 +1,30 @@
 import { Box, Typography } from '@mui/material'
 import { useCookies } from 'react-cookie';
-import { InvalidTokenError, jwtDecode } from "jwt-decode";
-import { useNavigate } from 'react-router-dom';
 import TaskCard from '@/components/ui/TaskCard';
+import { useState } from 'react';
+import { DecodedToken } from '@/types/auth.types';
+import useAuth from '@/hooks/useAuth';
 
 export default function Home() {
   const [cookies] = useCookies();
   const token: string = cookies.token;
-  const navigate = useNavigate();
-  interface DecodedToken {
-    name: string;
-    sub: string;
-    role: string;
-  }
-  let decodedToken;
-  try {
-    decodedToken = jwtDecode<DecodedToken>(token);
+  console.log("Token : ", token);
 
-  } catch (error) {
-    if (error instanceof InvalidTokenError) {
-      console.log("Invalid Token : ", decodedToken);
-      navigate("/login");
-    }
-  }
-  const userName = decodedToken?.name.split(" ")[0];
+  let decodedToken:DecodedToken | null = useAuth();
+  const [userName] = useState<string>(decodedToken?.name.split(" ")[0] || "");
+  // useEffect(()=>{
+  //   try {
+  //     decodedToken = jwtDecode<DecodedToken>(token);
+  //     console.log("Decoded Token : ", decodedToken);
+  //     setUserName(decodedToken?.name.split(" ")[0]);
+  //   } catch (error) {
+  //     if (error instanceof InvalidTokenError) {
+  //       console.log("Invalid Token : ", decodedToken);
+  //       navigate("/login");
+  //     }
+  //   }
+
+  // },[])
   return (
     <div>
       <Box style={{ marginLeft: "-180px" }}>
