@@ -34,7 +34,7 @@ export default function FileToMCQ() {
     };
     const [mcq,setMcq] = useState<MCQ[] | null>(null);
 
-    const handleFileUpload = async (event: React.MouseEvent<HTMLFormElement>) => {
+    const handleFileUpload = async (event: React.MouseEvent<HTMLButtonElement>) => {
         event.preventDefault();
         if (!loading) {
             setSuccess(false);
@@ -180,7 +180,7 @@ export default function FileToMCQ() {
     }
 
     return (
-        <Box>
+        <Box mt="2rem">
             <Box display="flex"
                 justifyContent="center"
                 alignItems="center"

@@ -1,7 +1,7 @@
 // Filename - App.js
 
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
 import Box from "@mui/material/Box";
 import CssBaseline from "@mui/material/CssBaseline";
 import Divider from "@mui/material/Divider";
@@ -36,23 +36,50 @@ function SideDrawer({ mobileViewOpen, handleToggle }: Props) {
         flexWrap: "nowrap;",
         alignContent: "center;",
         justifyContent: "center;",
-        borderRadius: "10px;",
+        borderRadius: "7px;",
         background: "#e3faff;",
         fontWeight: "700;",
         marginTop: "10px",
         marginBottom: "10px",
+        marginLeft:"10px",
+        marginRight:"10px"
     }
 
-    const defaultItemStyle={
+    const defaultItemStyle = {
         color: "rgb(31,41,55)",
-        marginTop:"5px",
-        marginBottom:"5px",
+        marginTop: "5px",
+        marginBottom: "5px",
     }
 
     const [activeId, setActiveId] = useState<string | null>("1");
-    const updateActiveId = (id: string,page:string="/home") => {
+    const location = useLocation();
+    useEffect(() => {
+
+        switch (location.pathname) {
+            case "/home":
+                setActiveId("1")
+                break;
+            case "/free-certification":
+                setActiveId("2")
+                break;
+            case "/quick-learn":
+                setActiveId("3")
+                break;
+            case "/find-expert":
+                setActiveId("4")
+                break;
+            case "/ppt-to-mcq":
+                setActiveId("5")
+                break;
+            default:
+                setActiveId("1")
+        }
+    }, [])
+    // Hide sidebar for login page
+    const   isLoginPage = location.pathname === "/login";
+    const updateActiveId = (id: string, page: string = "/home") => {
         setActiveId(id);
-        console.log("Navigation : ",page);
+        console.log("Navigation : ", page);
         navigate(page);
     }
 
@@ -64,32 +91,32 @@ function SideDrawer({ mobileViewOpen, handleToggle }: Props) {
             <Toolbar />
             <Divider />
             <List sx={{ backgroundColor: "#fff", marginTop: "20px" }}>
-                <ListItemButton sx={activeId === "1" ? selectedMenuItemStyle : defaultItemStyle} onClick={() => updateActiveId("1","/home")}>
-                    <ListItemIcon sx={activeId=="1" ? {color:"#1f4fd8"}:{ color: "rgb(31,41,55)" }}>
+                <ListItemButton sx={activeId === "1" ? selectedMenuItemStyle : defaultItemStyle} onClick={() => updateActiveId("1", "/home")}>
+                    <ListItemIcon sx={activeId == "1" ? { color: "#1f4fd8" } : { color: "rgb(31,41,55)" }}>
                         {<Home />}
                     </ListItemIcon>
                     <ListItemText primary={"Home"} />
                 </ListItemButton>
-                <ListItemButton sx={activeId === "2" ? selectedMenuItemStyle : defaultItemStyle} onClick={() => updateActiveId("2","/free-certificate")}>
-                    <ListItemIcon sx={activeId=="2" ? {color:"#1f4fd8"}:{ color: "rgb(31,41,55)" }}>
+                <ListItemButton sx={activeId === "2" ? selectedMenuItemStyle : defaultItemStyle} onClick={() => updateActiveId("2", "/free-certificate")}>
+                    <ListItemIcon sx={activeId == "2" ? { color: "#1f4fd8" } : { color: "rgb(31,41,55)" }}>
                         {<CollectionsBookmark />}
                     </ListItemIcon>
                     <ListItemText primary={"Free Certification"} />
                 </ListItemButton>
-                <ListItemButton sx={activeId === "3" ? selectedMenuItemStyle : defaultItemStyle} onClick={() => updateActiveId("3","/quick-learn")}>
-                    <ListItemIcon sx={activeId=="3" ? {color:"#1f4fd8"}:{ color: "rgb(31,41,55)" }}>
+                <ListItemButton sx={activeId === "3" ? selectedMenuItemStyle : defaultItemStyle} onClick={() => updateActiveId("3", "/quick-learn")}>
+                    <ListItemIcon sx={activeId == "3" ? { color: "#1f4fd8" } : { color: "rgb(31,41,55)" }}>
                         {<UploadFile />}
                     </ListItemIcon>
                     <ListItemText primary={"Quick Learn"} />
                 </ListItemButton>
-                <ListItemButton sx={activeId === "4" ? selectedMenuItemStyle : defaultItemStyle} onClick={() => updateActiveId("4","/find-expert")}>
-                    <ListItemIcon sx={activeId=="4" ? {color:"#1f4fd8"}:{ color: "rgb(31,41,55)" }}>
+                <ListItemButton sx={activeId === "4" ? selectedMenuItemStyle : defaultItemStyle} onClick={() => updateActiveId("4", "/find-expert")}>
+                    <ListItemIcon sx={activeId == "4" ? { color: "#1f4fd8" } : { color: "rgb(31,41,55)" }}>
                         {<Edit />}
                     </ListItemIcon>
                     <ListItemText primary={"Find Expert"} />
                 </ListItemButton>
-                <ListItemButton sx={activeId === "5" ? selectedMenuItemStyle : defaultItemStyle} onClick={() => updateActiveId("5","/ppt-to-mcq")}>
-                    <ListItemIcon sx={activeId=="5" ? {color:"#1f4fd8"}:{ color: "rgb(31,41,55)" }}>
+                <ListItemButton sx={activeId === "5" ? selectedMenuItemStyle : defaultItemStyle} onClick={() => updateActiveId("5", "/ppt-to-mcq")}>
+                    <ListItemIcon sx={activeId == "5" ? { color: "#1f4fd8" } : { color: "rgb(31,41,55)" }}>
                         {<Edit />}
                     </ListItemIcon>
                     <ListItemText primary={"PPT to MCQ"} />
