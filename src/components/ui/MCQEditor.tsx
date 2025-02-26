@@ -21,16 +21,17 @@ import EditIcon from '@mui/icons-material/Edit'
 import SaveIcon from '@mui/icons-material/Save'
 import CheckCircleIcon from '@mui/icons-material/CheckCircle'
 import CancelIcon from '@mui/icons-material/Cancel'
+import { MCQ, DifficultyAPI, DifficultyUI } from '@/types/mcq.types'
 
-type DifficultyAPI = 'EASY' | 'MEDIUM' | 'HARD'
-type DifficultyUI = 'easy' | 'medium' | 'hard'
+// type DifficultyAPI = 'EASY' | 'MEDIUM' | 'HARD'
+// type DifficultyUI = 'easy' | 'medium' | 'hard'
 
-type MCQ = {
-    question: string
-    options: string[]
-    answer: string
-    difficulty: DifficultyAPI | DifficultyUI
-}
+// type MCQ = {
+//     question: string
+//     options: string[]
+//     answer: string
+//     difficulty: DifficultyAPI | DifficultyUI
+// }
 
 type MCQEditorProps = {
     initialMCQs: MCQ[]

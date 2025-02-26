@@ -10,13 +10,16 @@ import MCQEditor from '@/components/ui/MCQEditor';
 import { useCookies } from 'react-cookie';
 import { DecodedToken } from '@/types/auth.types';
 import useAuth from '@/hooks/useAuth';
+import { MCQ } from '@/types/mcq.types';
+import { ApiRequestConfig } from '@/types/api.types';
+import apiService from '@/utils/apiService';
 
-interface MCQ {
-    id: number;
-    question: string;
-    options: string[];
-    correctAnswer?: number;
-}
+// interface MCQ {
+//     id: number;
+//     question: string;
+//     options: string[];
+//     answer?: number;
+// }
 
 export default function FileToMCQ() {
     const [cookies] = useCookies();
@@ -58,7 +61,7 @@ export default function FileToMCQ() {
 
             try {
                 const response = await axios.post('http://127.0.0.1:8000/upload/', formData, {
-                    headers: { 'Content-Type': 'multipart/form-data' },
+                    headers: { 'Content-Type': 'multipart/form-data', 'X-Authorization':token?token:"" },
                     onUploadProgress: (progressEvent) => {
                         //   const percentCompleted = Math.round((progressEvent.loaded * 100) / progressEvent.total);
                         //   setUploadProgress(percentCompleted);
@@ -182,9 +185,24 @@ export default function FileToMCQ() {
         }
         // ... other questions
     ]
-    const handleSaveMCQs = (updatedMCQs: MCQ[]) => {
+    const handleSaveMCQs = async (updatedMCQs: MCQ[]) => {
         // Handle saving
         console.log(updatedMCQs)
+        const apiRequestConfig: ApiRequestConfig = {
+            endpoint: 'api/mcq/save',
+            method: 'POST',
+            body: updatedMCQs,
+            headers: {
+                "X-Authorization": token ? token : ""
+            }
+        };
+        const response = await apiService(apiRequestConfig);
+        console.log(response);
+        if(response.success){
+            console.log("MCQs saved successfully");
+        }
+        else
+            console.log("MCQs not saved | Error : ",response.message);
     }
 
     return (
