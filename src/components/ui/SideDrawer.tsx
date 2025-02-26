@@ -16,6 +16,7 @@ import {
     CollectionsBookmark,
     Edit,
     Home,
+    Quiz,
     UploadFile,
 } from "@mui/icons-material";
 
@@ -65,9 +66,9 @@ function SideDrawer({ mobileViewOpen, handleToggle }: Props) {
             case "/quick-learn":
                 setActiveId("3")
                 break;
-            case "/find-expert":
-                setActiveId("4")
-                break;
+            // case "/find-expert":
+            //     setActiveId("4")
+            //     break;
             case "/ppt-to-mcq":
                 setActiveId("5")
                 break;
@@ -109,15 +110,15 @@ function SideDrawer({ mobileViewOpen, handleToggle }: Props) {
                     </ListItemIcon>
                     <ListItemText primary={"Quick Learn"} />
                 </ListItemButton>
-                <ListItemButton sx={activeId === "4" ? selectedMenuItemStyle : defaultItemStyle} onClick={() => updateActiveId("4", "/find-expert")}>
+                {/* <ListItemButton sx={activeId === "4" ? selectedMenuItemStyle : defaultItemStyle} onClick={() => updateActiveId("4", "/find-expert")}>
                     <ListItemIcon sx={activeId == "4" ? { color: "#1f4fd8" } : { color: "rgb(31,41,55)" }}>
                         {<Edit />}
                     </ListItemIcon>
                     <ListItemText primary={"Find Expert"} />
-                </ListItemButton>
+                </ListItemButton> */}
                 <ListItemButton sx={activeId === "5" ? selectedMenuItemStyle : defaultItemStyle} onClick={() => updateActiveId("5", "/ppt-to-mcq")}>
                     <ListItemIcon sx={activeId == "5" ? { color: "#1f4fd8" } : { color: "rgb(31,41,55)" }}>
-                        {<Edit />}
+                        {<Quiz />}
                     </ListItemIcon>
                     <ListItemText primary={"PPT to MCQ"} />
                 </ListItemButton>

@@ -287,7 +287,7 @@ function MCQEditor({ initialMCQs, onSave }: MCQEditorProps) {
             <Paper
                 elevation={3}
                 sx={{
-                    p: 3,
+                    p: 2,
                     mb: 4,
                     backgroundColor: '#f5f5f5',
                     borderRadius: 2
@@ -309,8 +309,6 @@ function MCQEditor({ initialMCQs, onSave }: MCQEditorProps) {
                         startIcon={<SaveIcon />}
                         onClick={handleSaveAll}
                         sx={{
-                            px: 4,
-                            py: 1.5,
                             borderRadius: 2,
                             boxShadow: 2,
                             '&:hover': {

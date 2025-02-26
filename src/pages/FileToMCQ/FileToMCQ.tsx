@@ -13,6 +13,7 @@ import useAuth from '@/hooks/useAuth';
 import { MCQ } from '@/types/mcq.types';
 import { ApiRequestConfig } from '@/types/api.types';
 import apiService from '@/utils/apiService';
+import ListingComponent from '@/components/ui/ListingComponent';
 
 // interface MCQ {
 //     id: number;
@@ -61,7 +62,7 @@ export default function FileToMCQ() {
 
             try {
                 const response = await axios.post('http://127.0.0.1:8000/upload/', formData, {
-                    headers: { 'Content-Type': 'multipart/form-data', 'X-Authorization':token?token:"" },
+                    headers: { 'Content-Type': 'multipart/form-data', 'X-Authorization': token ? token : "" },
                     onUploadProgress: (progressEvent) => {
                         //   const percentCompleted = Math.round((progressEvent.loaded * 100) / progressEvent.total);
                         //   setUploadProgress(percentCompleted);
@@ -116,7 +117,7 @@ export default function FileToMCQ() {
         '&:hover .MuiOutlinedInput-notchedOutline': {
             borderColor: '#1F1F1F',
         },
-        width: isMobile ? "170px" : "30%"
+        width: isMobile ? "210px" : "30%"
     }
 
     // Handle change event
@@ -198,11 +199,11 @@ export default function FileToMCQ() {
         };
         const response = await apiService(apiRequestConfig);
         console.log(response);
-        if(response.success){
+        if (response.success) {
             console.log("MCQs saved successfully");
         }
         else
-            console.log("MCQs not saved | Error : ",response.message);
+            console.log("MCQs not saved | Error : ", response.message);
     }
 
     return (
@@ -291,7 +292,14 @@ export default function FileToMCQ() {
                     </Box>
                 </form >
             </Box >
-            {mcq && <MCQEditor initialMCQs={mcq} onSave={handleSaveMCQs} />}
+            {
+                mcq &&
+                <Box sx={{ maxHeight: 600, overflowY: 'scroll', overflowX: "hidden", width: "70vw", mt: "2rem" }}>
+                    <MCQEditor initialMCQs={mcq} onSave={handleSaveMCQs} />
+                </Box>
+            }
+            <ListingComponent />
+
         </Box>
     )
 }
