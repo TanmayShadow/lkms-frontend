@@ -20,6 +20,9 @@ import { visuallyHidden } from '@mui/utils';
 import { useNavigate } from 'react-router-dom';
 import Link from '@mui/material/Link';
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
+import apiService from '@/utils/apiService';
+import { ApiRequestConfig, ApiResponse } from '@/types/api.types';
+import { useCookies } from 'react-cookie';
 
 interface Data {
   id: number;
@@ -28,11 +31,15 @@ interface Data {
   name: string;
 }
 
+interface Props{
+  saveTrigger:number,
+}
+
 function createData(
   id: number,
   name: string,
   link: string,
-    createdAt: string,
+  createdAt: string,
 ): Data {
   return {
     id,
@@ -42,21 +49,25 @@ function createData(
   };
 }
 
-const rows = [
-  createData(1, 'Cupcake', 'https://www.google.com', '2021-11-10'),
-  createData(2, 'Donut',  'https://www.google.com', '2021-12-10'),
-  createData(3, 'Eclair', 'https://www.google.com', '2021-1-10'),
-  createData(4, 'Frozen yoghurt','https://www.google.com', '2021-10-11'),
-  createData(5, 'Gingerbread', 'https://www.google.com', '2021-10-12'),
-  createData(6, 'Honeycomb','https://www.google.com', '2021-10-8'),
-  createData(7, 'Ice cream sandwich','https://www.google.com', '2022-10-10'),
-  createData(8, 'Jelly Bean','https://www.google.com', '2023-10-10'),
-  createData(9, 'KitKat', 'https://www.google.com', '2021-10-09'),
-  createData(10, 'Lollipop','https://www.google.com', '2021-08-05'),
-  createData(11, 'Marshmallow','https://www.google.com', '2021-10-05'),
-  createData(12, 'Nougat', 'https://www.google.com', '2021-10-10'),
-  createData(13, 'Oreo', 'https://www.google.com', '2021-10-11'),
-];
+// const rows = [
+//   createData(1, 'Cupcake', 'https://www.google.com', '2021-11-10'),
+//   createData(2, 'Donut',  'https://www.google.com', '2021-12-10'),
+//   createData(3, 'Eclair', 'https://www.google.com', '2021-1-10'),
+//   createData(4, 'Frozen yoghurt','https://www.google.com', '2021-10-11'),
+//   createData(5, 'Gingerbread', 'https://www.google.com', '2021-10-12'),
+//   createData(6, 'Honeycomb','https://www.google.com', '2021-10-8'),
+//   createData(7, 'Ice cream sandwich','https://www.google.com', '2022-10-10'),
+//   createData(8, 'Jelly Bean','https://www.google.com', '2023-10-10'),
+//   createData(9, 'KitKat', 'https://www.google.com', '2021-10-09'),
+//   createData(10, 'Lollipop','https://www.google.com', '2021-08-05'),
+//   createData(11, 'Marshmallow','https://www.google.com', '2021-10-05'),
+//   createData(12, 'Nougat', 'https://www.google.com', '2021-10-10'),
+//   createData(13, 'Oreo', 'https://www.google.com', '2021-10-11'),
+// ];
+
+
+
+
 
 function descendingComparator<T>(a: T, b: T, orderBy: keyof T) {
   if (b[orderBy] < a[orderBy]) {
@@ -108,7 +119,7 @@ const headCells: readonly HeadCell[] = [
     disablePadding: false,
     label: 'Created At',
   },
-  
+
 ];
 
 interface EnhancedTableProps {
@@ -120,9 +131,9 @@ interface EnhancedTableProps {
   rowCount: number;
 }
 
-const navigateToLink=(link:string)=>{
-    const navigate = useNavigate();
-    navigate(link);
+const navigateToLink = (link: string) => {
+  const navigate = useNavigate();
+  navigate(link);
 }
 
 function EnhancedTableHead(props: EnhancedTableProps) {
@@ -216,7 +227,44 @@ function EnhancedTableToolbar(props: EnhancedTableToolbarProps) {
     </Toolbar>
   );
 }
-export default function EnhancedTable() {
+export default function EnhancedTable({saveTrigger,}:Props) {
+  const [rows, setRows] = React.useState<Data[]>([]);
+  const [cookies] = useCookies();
+  const token: string = cookies.token;
+  React.useEffect(() => {
+    const apiRequestConfig: ApiRequestConfig = {
+      endpoint: 'api/mcq/getMcqList',
+      method: 'GET',
+      headers: {
+        'X-Authorization': token
+      },
+    }
+    // const response = apiService(apiRequestConfig);
+    // response.then((res: ApiResponse) => {
+    //   if (res.status === 200) {
+    //     // setRows(res.data.data);
+    //     // let i=0;
+    //     const updatedRows = res.data.data.map((row: any) => {
+    //       return createData(row.id, row.fileName, row.id, row.createdAt);
+    //     });
+    //     setRows(updatedRows);
+    //     console.log("Res.data : ", res.data);
+    //     console.log("Data", res.data.data);
+    //     console.log("Rows", rows);
+    //   }
+    // });
+    apiService(apiRequestConfig).then((res: ApiResponse) => {
+      if (res.status === 200) {
+        const updatedRows = res.data.data.map((row: any) =>
+          createData(row.id, row.fileName, row.id, row.createdAt)
+        );
+        setRows(() => [...updatedRows]); // Ensure you're using a new array
+        console.log("Res.data:", res.data);
+        console.log("Data:", res.data.data);
+        console.log("Rows:", updatedRows);
+      }
+    });
+  }, [saveTrigger]);
   const [order, setOrder] = React.useState<Order>('asc');
   const [orderBy, setOrderBy] = React.useState<keyof Data>('link');
   const [selected, setSelected] = React.useState<readonly number[]>([]);
@@ -238,7 +286,7 @@ export default function EnhancedTable() {
   };
 
   const handleClick = (event: React.MouseEvent<unknown>, id: number) => {
-    
+
   };
 
   const handleChangePage = (event: unknown, newPage: number) => {
@@ -263,89 +311,90 @@ export default function EnhancedTable() {
       [...rows]
         .sort(getComparator(order, orderBy))
         .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage),
-    [order, orderBy, page, rowsPerPage],
+    [rows,order, orderBy, page, rowsPerPage],
   );
-
   return (
-    <Box sx={{ width: '90%' }}>
-      <Paper sx={{ width: '100%', mb: 2 }}>
-        <TableContainer>
-          <Table
-            sx={{ 
+    <Box sx={{ width: '95%', ml:"-5%" }}>
+      {rows?.length > 0 &&
+        <Paper sx={{ width: '100%', mb: 2 }}>
+          <TableContainer>
+            <Table
+              sx={{
                 // minWidth: 750 
-            }}
-            aria-labelledby="tableTitle"
-            size={dense ? 'small' : 'medium'}
-          >
-            <EnhancedTableHead
-              numSelected={selected.length}
-              order={order}
-              orderBy={orderBy}
-              onSelectAllClick={handleSelectAllClick}
-              onRequestSort={handleRequestSort}
-              rowCount={rows.length}
-            />
-            <TableBody>
-              {visibleRows.map((row, index) => {
-                const labelId = `enhanced-table-checkbox-${index}`;
+              }}
+              aria-labelledby="tableTitle"
+              size={dense ? 'small' : 'medium'}
+            >
+              <EnhancedTableHead
+                numSelected={selected.length}
+                order={order}
+                orderBy={orderBy}
+                onSelectAllClick={handleSelectAllClick}
+                onRequestSort={handleRequestSort}
+                rowCount={rows.length}
+              />
+              <TableBody>
+                {visibleRows.map((row, index) => {
+                  const labelId = `enhanced-table-checkbox-${index}`;
 
-                return (
-                  <TableRow
-                    hover
-                    onClick={(event) => handleClick(event, row.id)}
-                    tabIndex={-1}
-                    key={row.id}
-                    sx={{ cursor: 'pointer' }}
-                  >
-                    <TableCell 
-                    padding="checkbox"
+                  return (
+                    <TableRow
+                      hover
+                      onClick={(event) => handleClick(event, row.id)}
+                      tabIndex={-1}
+                      key={row.id}
+                      sx={{ cursor: 'pointer' }}
                     >
-                    </TableCell>
-                    <TableCell
-                      component="th"
-                      id={labelId}
-                      scope="row"
-                      padding="none"
-                    >
-                      {row.name}
-                    </TableCell>
-                    <TableCell align="right">
-                        <Link href={row.link}>{row.link}</Link>
+                      <TableCell
+                        padding="checkbox"
+                      >
+                      </TableCell>
+                      <TableCell
+                        component="th"
+                        id={labelId}
+                        scope="row"
+                        padding="none"
+                      >
+                        {row.name}
+                      </TableCell>
+                      <TableCell align="right">
+                        <Link href={`mcq/${row.link}`}>{row.link}</Link>
                         <Tooltip title="Copy">
-                            <ContentCopyIcon sx={{
-                                cursor: 'pointer',
-                                marginLeft: '5px',
-                                color: 'grey',
-                                width: '20px',
-                                }} onClick={() => {navigator.clipboard.writeText(row.link)}}/>
+                          <ContentCopyIcon sx={{
+                            cursor: 'pointer',
+                            marginLeft: '5px',
+                            color: 'grey',
+                            width: '20px',
+                          }} onClick={() => { navigator.clipboard.writeText(row.link) }} />
                         </Tooltip>
-                    </TableCell>
-                    <TableCell align="right">{row.createdAt}</TableCell>
+                      </TableCell>
+                      <TableCell align="right">{row.createdAt}</TableCell>
+                    </TableRow>
+                  );
+                })}
+                {emptyRows > 0 && (
+                  <TableRow
+                    style={{
+                      height: (dense ? 33 : 53) * emptyRows,
+                    }}
+                  >
+                    <TableCell colSpan={6} />
                   </TableRow>
-                );
-              })}
-              {emptyRows > 0 && (
-                <TableRow
-                  style={{
-                    height: (dense ? 33 : 53) * emptyRows,
-                  }}
-                >
-                  <TableCell colSpan={6} />
-                </TableRow>
-              )}
-            </TableBody>
-          </Table>
-        </TableContainer>
-        <TablePagination
-          rowsPerPageOptions={[5, 10, 25]}
-          component="div"
-          count={rows.length}
-          rowsPerPage={rowsPerPage}
-          page={page}
-          onPageChange={handleChangePage}
-          onRowsPerPageChange={handleChangeRowsPerPage}
-        />
-      </Paper>
+                )}
+              </TableBody>
+            </Table>
+          </TableContainer>
+          <TablePagination
+            rowsPerPageOptions={[5, 10, 25]}
+            component="div"
+            count={rows.length}
+            rowsPerPage={rowsPerPage}
+            page={page}
+            onPageChange={handleChangePage}
+            onRowsPerPageChange={handleChangeRowsPerPage}
+          />
+        </Paper>
+      }
     </Box>
   );
 }

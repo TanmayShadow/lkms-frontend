@@ -23,9 +23,10 @@ import ListingComponent from '@/components/ui/ListingComponent';
 // }
 
 export default function FileToMCQ() {
+    const [saveTrigger,setSaveTrigger] = useState<number>(1);
     const [cookies] = useCookies();
     const token: string = cookies.token;
-    console.log("Token : ", token);
+    // console.log("Token : ", token);
 
     let decodedToken: DecodedToken | null = useAuth();
     // const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -189,18 +190,21 @@ export default function FileToMCQ() {
     const handleSaveMCQs = async (updatedMCQs: MCQ[]) => {
         // Handle saving
         console.log(updatedMCQs)
+        const newRequestBody = {"mcq":updatedMCQs,"fileName":selectedFile?.name};
         const apiRequestConfig: ApiRequestConfig = {
             endpoint: 'api/mcq/save',
             method: 'POST',
             body: updatedMCQs,
             headers: {
-                "X-Authorization": token ? token : ""
+                "X-Authorization": token ? token : "",
+                "X-FileName": selectedFile?.name?selectedFile?.name:"",
             }
         };
         const response = await apiService(apiRequestConfig);
         console.log(response);
         if (response.success) {
             console.log("MCQs saved successfully");
+            setSaveTrigger(saveTrigger+1);
         }
         else
             console.log("MCQs not saved | Error : ", response.message);
@@ -298,8 +302,9 @@ export default function FileToMCQ() {
                     <MCQEditor initialMCQs={mcq} onSave={handleSaveMCQs} />
                 </Box>
             }
-            <ListingComponent />
-
+            <Box mt="2rem">
+                <ListingComponent saveTrigger={saveTrigger}/>
+            </Box>
         </Box>
     )
 }
