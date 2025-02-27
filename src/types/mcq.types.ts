@@ -8,3 +8,9 @@ export interface MCQ {
     answer: string;
     difficulty: DifficultyAPI | DifficultyUI;
 }
+
+export interface MCQQuestion {
+    id:number,
+    question:string,
+    options:string[],
+}

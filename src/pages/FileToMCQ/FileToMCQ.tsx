@@ -298,7 +298,7 @@ export default function FileToMCQ() {
             </Box >
             {
                 mcq &&
-                <Box sx={{ maxHeight: 600, overflowY: 'scroll', overflowX: "hidden", width: "70vw", mt: "2rem" }}>
+                <Box sx={{ maxHeight: 600, overflowY: 'scroll', overflowX: "hidden", width: "70vw", mt: "2rem", ml:"-7%" }}>
                     <MCQEditor initialMCQs={mcq} onSave={handleSaveMCQs} />
                 </Box>
             }

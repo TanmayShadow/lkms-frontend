@@ -283,7 +283,7 @@ function MCQEditor({ initialMCQs, onSave }: MCQEditorProps) {
     }
 
     return (
-        <Container maxWidth="md" sx={{ py: 4 }}>
+        <Container  sx={{ py: 4 }}>
             <Paper
                 elevation={3}
                 sx={{

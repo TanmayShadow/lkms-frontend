@@ -356,7 +356,10 @@ export default function EnhancedTable({saveTrigger,}:Props) {
                             marginLeft: '5px',
                             color: 'grey',
                             width: '20px',
-                          }} onClick={() => { navigator.clipboard.writeText(row.link) }} />
+                          }} onClick={() => { 
+                            
+                            navigator.clipboard.writeText(`${row.link}`) 
+                          }} />
                         </Tooltip>
                       </TableCell>
                       <TableCell align="right">{row.createdAt}</TableCell>
