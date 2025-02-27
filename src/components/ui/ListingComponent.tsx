@@ -239,20 +239,7 @@ export default function EnhancedTable({saveTrigger,}:Props) {
         'X-Authorization': token
       },
     }
-    // const response = apiService(apiRequestConfig);
-    // response.then((res: ApiResponse) => {
-    //   if (res.status === 200) {
-    //     // setRows(res.data.data);
-    //     // let i=0;
-    //     const updatedRows = res.data.data.map((row: any) => {
-    //       return createData(row.id, row.fileName, row.id, row.createdAt);
-    //     });
-    //     setRows(updatedRows);
-    //     console.log("Res.data : ", res.data);
-    //     console.log("Data", res.data.data);
-    //     console.log("Rows", rows);
-    //   }
-    // });
+
     apiService(apiRequestConfig).then((res: ApiResponse) => {
       if (res.status === 200) {
         const updatedRows = res.data.data.map((row: any) =>
@@ -263,7 +250,11 @@ export default function EnhancedTable({saveTrigger,}:Props) {
         console.log("Data:", res.data.data);
         console.log("Rows:", updatedRows);
       }
-    });
+    })
+    .catch((err) => {
+      console.log("Error:", err);
+    }
+    );
   }, [saveTrigger]);
   const [order, setOrder] = React.useState<Order>('asc');
   const [orderBy, setOrderBy] = React.useState<keyof Data>('link');
