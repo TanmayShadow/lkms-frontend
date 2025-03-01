@@ -221,15 +221,25 @@ export default function Mcq() {
 
     const saveTest = (answers: Record<number, number>) => {
         console.log('Saving answers:', answers);
-        // Here you would implement your API call
-        // Example:
-        // fetch('your-api-endpoint', {
-        //   method: 'POST',
-        //   headers: {
-        //     'Content-Type': 'application/json',
-        //   },
-        //   body: JSON.stringify({ answers }),
-        // })
+        type selectedQuestionAnswerssType = {
+            question:string,
+            options:string,
+        }
+        const selectedQuestionAnswerss:selectedQuestionAnswerssType[] = [];
+        let i=0;
+        for(i=0;i<mcqData.length;i++){
+            let selectedOption:string|null;
+            if(answers[i]===undefined || answers[i] === null){
+                console.log(`Question ${mcqData[i].question}: Option not answered`);
+                answers[i]=-1;
+                selectedOption = "null";
+            }else{
+                selectedOption = mcqData[i].options[answers[i]];
+            }
+            selectedQuestionAnswerss.push({question:mcqData[i].question,options:selectedOption});
+        }
+        console.log("Selected Question Answers : ",selectedQuestionAnswerss);
+        
     };
     return (
         <div>

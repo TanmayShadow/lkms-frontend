@@ -8,7 +8,7 @@ import useAuth from '@/hooks/useAuth';
 export default function Home() {
   const [cookies] = useCookies();
   const token: string = cookies.token;
-  console.log("Token : ", token);
+  // console.log("Token : ", token);
 
   let decodedToken:DecodedToken | null = useAuth();
   const [userName] = useState<string>(decodedToken?.name.split(" ")[0] || "");
