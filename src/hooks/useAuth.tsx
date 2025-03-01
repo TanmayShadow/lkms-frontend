@@ -20,16 +20,16 @@ const useAuth = () => {
         }
         try {
             setDecodedToken(jwtDecode<DecodedToken>(token));
-            console.log("Decoded Token:", decodedToken);
+            // console.log("Decoded Token:", decodedToken);
             setUserName(decodedToken?.name.split(" ")[0] || "");
 
             // Redirect if token is expired
             if (decodedToken?.exp && decodedToken?.exp * 1000 < Date.now()) {
-                console.log("Token expired!");
+                // console.log("Token expired!");
                 navigate("/login");
             }
         } catch (error) {
-            console.error("Invalid Token:", error);
+            // console.error("Invalid Token:", error);
             navigate("/login");
         }
     }, [token, navigate]); // Runs when token changes
