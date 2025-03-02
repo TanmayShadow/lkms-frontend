@@ -2,10 +2,14 @@ import McqComponent from '@/components/ui/McqComponent';
 import { ApiRequestConfig } from '@/types/api.types';
 import { MCQQuestion } from '@/types/mcq.types';
 import apiService from '@/utils/apiService';
-import { createTheme, CssBaseline, ThemeProvider } from '@mui/material';
+import { Button, createTheme, CssBaseline, Modal, Paper, ThemeProvider, Typography } from '@mui/material';
 import React, { useEffect, useState } from 'react'
 import { useCookies } from 'react-cookie';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
+import { toast, ToastContainer } from 'react-toastify';
+import {
+    CheckCircle as CheckCircleIcon,
+} from '@mui/icons-material';
 
 export default function Mcq() {
     const { mcqId } = useParams();
@@ -194,9 +198,11 @@ export default function Mcq() {
     const [mcqData, setMcqData] = useState<MCQQuestion[]>([]);
     const [cookies] = useCookies();
     const token: string = cookies.token;
+    const [isTestAlreadySubmitted, setIsTestAlreadySubmitted] = useState<boolean>(false);
+    const navigate = useNavigate();
 
     useEffect(() => {
-        // Fetch data from API
+        // Fetch MCQs from API
         console.log('Fetching data for MCQ ID:', mcqId);
         const fetchData = async () => {
             const apiRequest: ApiRequestConfig = {
@@ -206,40 +212,67 @@ export default function Mcq() {
                     'X-Authorization': token
                 }
             };
-            const resposne = await apiService(apiRequest);
-            if (resposne.success) {
-                setMcqData(resposne.data.data);
-                console.log('MCQ Data:', resposne.data.data);
+            const response = await apiService(apiRequest);
+            if (response.success) {
+                setMcqData(response.data.data);
+                console.log('MCQ Data:', response.data.data);
             }
             else {
-                console.log('Error:', resposne.message);
+                if (response.status === 409) {
+                    setIsTestAlreadySubmitted(true);
+                    console.log('Error:', response.message);
+                }
+                else if(response.status === 401) {
+                    console.log('Error:', response.message);
+                    navigate("/login");
+                }
             }
-        }
+        };
         fetchData();
 
     }, []);
 
-    const saveTest = (answers: Record<number, number>) => {
+    const saveTest = async (answers: Record<number, number>, setExamCompleted: React.Dispatch<React.SetStateAction<boolean>>) => {
         console.log('Saving answers:', answers);
         type selectedQuestionAnswerssType = {
-            question:string,
-            options:string,
+            question: string,
+            options: string,
         }
-        const selectedQuestionAnswerss:selectedQuestionAnswerssType[] = [];
-        let i=0;
-        for(i=0;i<mcqData.length;i++){
-            let selectedOption:string|null;
-            if(answers[i]===undefined || answers[i] === null){
+        const selectedQuestionAnswerss: selectedQuestionAnswerssType[] = [];
+        let i = 0;
+        for (i = 0; i < mcqData.length; i++) {
+            let selectedOption: string | null;
+            if (answers[i] === undefined || answers[i] === null) {
                 console.log(`Question ${mcqData[i].question}: Option not answered`);
-                answers[i]=-1;
-                selectedOption = "null";
-            }else{
+                answers[i] = -1;
+                selectedOption = "Not Attempted";
+            } else {
                 selectedOption = mcqData[i].options[answers[i]];
             }
-            selectedQuestionAnswerss.push({question:mcqData[i].question,options:selectedOption});
+            selectedQuestionAnswerss.push({ question: mcqData[i].question, options: selectedOption });
         }
-        console.log("Selected Question Answers : ",selectedQuestionAnswerss);
-        
+        console.log("Selected Question Answers : ", selectedQuestionAnswerss);
+
+        const apiRequest: ApiRequestConfig = {
+            endpoint: `api/test/submitTest/${mcqId}`,
+            method: 'POST',
+            body: {
+                testResponses: selectedQuestionAnswerss
+            },
+            headers: {
+                'X-Authorization': token
+            }
+        };
+        const response = await apiService(apiRequest);
+        console.log('Response:', response);
+        if (response.success) {
+            console.log("Test Submitted Successfully");
+            setExamCompleted(true);
+        } else {
+            console.log("Test Submission Failed | error:", response.message);
+            toast.error(response.message);
+        }
+
     };
     return (
         <div>
@@ -253,6 +286,39 @@ export default function Mcq() {
                         onSave={saveTest}
                     />
                 }
+                {/* Completion Modal */}
+                <Modal
+                    open={isTestAlreadySubmitted}
+                    aria-labelledby="exam-complete-modal"
+                    sx={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                    }}
+                >
+                    <Paper sx={{ p: 4, maxWidth: 500, mx: 2, textAlign: 'center' }}>
+                        <CheckCircleIcon color="success" sx={{ fontSize: 60, mb: 2 }} />
+                        <Typography variant="h5" id="exam-complete-modal" gutterBottom>
+                            Test Already Attempted
+                        </Typography>
+                        {/* <Typography variant="body1" sx={{ mb: 3 }}>
+                            Test is already attempted
+                        </Typography> */}
+                        <Button variant="outlined" onClick={() => { navigate("/home") }}>Close</Button>
+                    </Paper>
+                </Modal>
+                <ToastContainer
+                    position="bottom-left"
+                    autoClose={5000}
+                    hideProgressBar={false}
+                    newestOnTop={false}
+                    closeOnClick={false}
+                    rtl={false}
+                    pauseOnFocusLoss
+                    draggable
+                    pauseOnHover
+                    theme="light"
+                />
             </ThemeProvider>
         </div>
     )
