@@ -23,7 +23,7 @@ import ListingComponent from '@/components/ui/ListingComponent';
 // }
 
 export default function FileToMCQ() {
-    const [saveTrigger,setSaveTrigger] = useState<number>(1);
+    const [saveTrigger, setSaveTrigger] = useState<number>(1);
     const [cookies] = useCookies();
     const token: string = cookies.token;
     // console.log("Token : ", token);
@@ -187,24 +187,25 @@ export default function FileToMCQ() {
         }
         // ... other questions
     ]
-    const handleSaveMCQs = async (updatedMCQs: MCQ[]) => {
+    const handleSaveMCQs = async (updatedMCQs: MCQ[], testTime: string) => {
         // Handle saving
         console.log(updatedMCQs)
-        const newRequestBody = {"mcq":updatedMCQs,"fileName":selectedFile?.name};
+        const newRequestBody = { "mcq": updatedMCQs, "fileName": selectedFile?.name };
         const apiRequestConfig: ApiRequestConfig = {
             endpoint: 'api/mcq/save',
             method: 'POST',
             body: updatedMCQs,
             headers: {
                 "X-Authorization": token ? token : "",
-                "X-FileName": selectedFile?.name?selectedFile?.name:"",
+                "X-FileName": selectedFile?.name ? selectedFile?.name : "",
+                "X-TestTime": testTime,
             }
         };
         const response = await apiService(apiRequestConfig);
         console.log(response);
         if (response.success) {
             console.log("MCQs saved successfully");
-            setSaveTrigger(saveTrigger+1);
+            setSaveTrigger(saveTrigger + 1);
         }
         else
             console.log("MCQs not saved | Error : ", response.message);
@@ -298,7 +299,7 @@ export default function FileToMCQ() {
             </Box >
             {
                 mcq &&
-                <Box sx={{ maxHeight: 600, overflowY: 'scroll', overflowX: "hidden", width: "70vw", mt: "2rem", ml:"-7%" }}>
+                <Box sx={{ maxHeight: 600, overflowY: 'scroll', overflowX: "hidden", width: "70vw", mt: "2rem", ml: "-7%" }}>
                     <MCQEditor initialMCQs={mcq} onSave={handleSaveMCQs} />
                 </Box>
             }

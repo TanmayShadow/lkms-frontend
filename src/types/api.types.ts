@@ -12,4 +12,5 @@ export interface ApiResponse {
   status: number | string;
   success: boolean;
   message?: string;
+  metadata?:any;
 }

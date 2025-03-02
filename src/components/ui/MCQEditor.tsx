@@ -16,6 +16,8 @@ import {
     Select,
     MenuItem,
     FormControl,
+    useMediaQuery,
+    createTheme,
 } from '@mui/material'
 import EditIcon from '@mui/icons-material/Edit'
 import SaveIcon from '@mui/icons-material/Save'
@@ -35,7 +37,7 @@ import { MCQ, DifficultyAPI, DifficultyUI } from '@/types/mcq.types'
 
 type MCQEditorProps = {
     initialMCQs: MCQ[]
-    onSave: (mcqs: MCQ[]) => void
+    onSave: (mcqs: MCQ[], testTime: string) => void
 }
 
 const convertDifficultyToUI = (difficulty: DifficultyAPI | DifficultyUI): DifficultyUI => {
@@ -56,6 +58,10 @@ function MCQEditor({ initialMCQs, onSave }: MCQEditorProps) {
     const [mcqs, setMcqs] = useState<MCQ[]>(normalizedInitialMCQs)
     const [editingId, setEditingId] = useState<number | null>(null)
     const [snackbarOpen, setSnackbarOpen] = useState(false)
+    const [testTime, setTestTime] = useState<string>("60");
+    const testTimeChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        setTestTime(event.target.value);
+    }
 
     useEffect(() => {
         console.log("Initial MCQs : ", initialMCQs);
@@ -70,7 +76,7 @@ function MCQEditor({ initialMCQs, onSave }: MCQEditorProps) {
             ...mcq,
             difficulty: convertDifficultyToAPI(mcq.difficulty as DifficultyUI)
         }))
-        onSave(mcqsForAPI)
+        onSave(mcqsForAPI, testTime)
         setSnackbarOpen(true)
         setEditingId(null)
     }
@@ -83,7 +89,20 @@ function MCQEditor({ initialMCQs, onSave }: MCQEditorProps) {
             default: return 'inherit'
         }
     }
-
+    const inputSx = {
+        borderRadius: '8px',
+        '& .MuiInputBase-root': {
+            borderColor: 'rgb(66 66 66 / 60%)',
+        },
+        '& .MuiOutlinedInput-notchedOutline': {
+            borderWidth: "2px",
+            borderColor: 'rgb(66 66 66 / 60%)'
+        },
+        '&:hover .MuiOutlinedInput-notchedOutline': {
+            borderColor: '#1F1F1F',
+        },
+        // width: isMobile ? "210px" : "30%"
+    }
 
     const MCQCard = ({ mcq, index }: { mcq: MCQ; index: number }) => {
         const isEditing = editingId === index
@@ -92,14 +111,18 @@ function MCQEditor({ initialMCQs, onSave }: MCQEditorProps) {
         const [mcqOptions, setMcqOptions] = useState<string[]>(mcq.options);
         const [mcqAnswer, setMcqAnswer] = useState<string>(mcq.answer);
         const mcqAnswerIndex = mcqOptions.findIndex(option => option === mcqAnswer);
-        const onUpdateMcq=()=>{
+        const onUpdateMcq = () => {
             setMcqs(prevMcqs =>
                 prevMcqs.map((m, i) =>
-                    i === index ? { ...m, question: mcqQuestion,options:mcqOptions,answer:mcqAnswer } : m
+                    i === index ? { ...m, question: mcqQuestion, options: mcqOptions, answer: mcqAnswer } : m
                 )
             )
-            console.log("Updated MCQ : ",mcqs);
+            console.log("Updated MCQ : ", mcqs);
         }
+
+        const theme = createTheme();
+        const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+        
 
         // const questionInputRef = useRef<HTMLInputElement>(null);
         // useEffect(() => {
@@ -249,7 +272,7 @@ function MCQEditor({ initialMCQs, onSave }: MCQEditorProps) {
                                         size="small"
                                         sx={{ ml: 1 }}
                                     />
-                                    {(mcqAnswer === option ) && (
+                                    {(mcqAnswer === option) && (
                                         <CheckCircleIcon color="success" sx={{ ml: 1 }} />
                                     )}
                                 </Box>
@@ -260,9 +283,10 @@ function MCQEditor({ initialMCQs, onSave }: MCQEditorProps) {
                             <IconButton
                                 aria-label="confirm"
                                 color="success"
-                                sx={{ p: 1.5,
-                                    fontSize:"large"
-                                 }} 
+                                sx={{
+                                    p: 1.5,
+                                    fontSize: "large"
+                                }}
                                 onClick={() => onUpdateMcq()}
                             >
                                 <CheckCircleIcon />
@@ -271,7 +295,7 @@ function MCQEditor({ initialMCQs, onSave }: MCQEditorProps) {
                                 aria-label="cancel"
                                 color="error"
                                 sx={{ p: 1.5 }}
-                                // onClick={() => setLocalValue(option)} // Reset to original value
+                            // onClick={() => setLocalValue(option)} // Reset to original value
                             >
                                 <CancelIcon />
                             </IconButton>
@@ -283,7 +307,7 @@ function MCQEditor({ initialMCQs, onSave }: MCQEditorProps) {
     }
 
     return (
-        <Container  sx={{ py: 4 }}>
+        <Container sx={{ py: 4 }}>
             <Paper
                 elevation={3}
                 sx={{
@@ -300,6 +324,22 @@ function MCQEditor({ initialMCQs, onSave }: MCQEditorProps) {
                 {mcqs.map((mcq, index) => (
                     <MCQCard key={index} mcq={mcq} index={index} />
                 ))}
+                <Box sx={{ display: 'flex', justifyContent: 'center', mt: 4 }}>
+                    <TextField
+                        id="outlined-number"
+                        label="Time (in minutes)"
+                        type="number"
+                        slotProps={{
+                            inputLabel: {
+                                shrink: true,
+                            },
+                        }}
+                        value={testTime}
+                        onChange={testTimeChange}
+                        sx={inputSx}
+                        required
+                    />
+                </Box>
 
                 <Box sx={{ display: 'flex', justifyContent: 'center', mt: 4 }}>
                     <Button

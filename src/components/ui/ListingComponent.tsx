@@ -358,7 +358,7 @@ export default function EnhancedTable({saveTrigger,}:Props) {
                             width: '20px',
                           }} onClick={() => { 
                             
-                            navigator.clipboard.writeText(`${row.link}`) 
+                            navigator.clipboard.writeText(`${window.location.origin}/mcq/${row.link}`) 
                           }} />
                         </Tooltip>
                       </TableCell>

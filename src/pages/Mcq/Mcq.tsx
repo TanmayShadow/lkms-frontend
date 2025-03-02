@@ -196,6 +196,7 @@ export default function Mcq() {
     //     }
     // ];
     const [mcqData, setMcqData] = useState<MCQQuestion[]>([]);
+    const [testTime, setTestTime] = useState<number>(0);
     const [cookies] = useCookies();
     const token: string = cookies.token;
     const [isTestAlreadySubmitted, setIsTestAlreadySubmitted] = useState<boolean>(false);
@@ -215,6 +216,7 @@ export default function Mcq() {
             const response = await apiService(apiRequest);
             if (response.success) {
                 setMcqData(response.data.data);
+                setTestTime(response.data.metadata.testTime);
                 console.log('MCQ Data:', response.data.data);
             }
             else {
@@ -282,7 +284,7 @@ export default function Mcq() {
                     mcqData.length > 0 &&
                     <McqComponent
                         mcqs={mcqData}
-                        timeLimit={60} // 60 minutes
+                        timeLimit={testTime} 
                         onSave={saveTest}
                     />
                 }
