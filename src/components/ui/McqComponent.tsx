@@ -41,7 +41,7 @@ interface MCQQuestion {
 interface ExamProps {
   mcqs: MCQQuestion[];
   timeLimit: number; // in minutes
-  onSave: (answers: Record<number, number>) => void;
+  onSave: (answers: Record<number, number>,setExamCompleted:React.Dispatch<React.SetStateAction<boolean>>) => void;
 }
 
 // Styled components
@@ -105,8 +105,8 @@ const McqComponent: React.FC<ExamProps> = ({ mcqs, timeLimit, onSave }) => {
 
   // Handle save button click
   const handleSaveExam = () => {
-    setExamCompleted(true);
-    onSave(answers);
+    // setExamCompleted(true);
+    onSave(answers,setExamCompleted);   
   };
 
   // Timer countdown effect
