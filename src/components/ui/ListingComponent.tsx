@@ -17,12 +17,13 @@ import Tooltip from '@mui/material/Tooltip';
 import DeleteIcon from '@mui/icons-material/Delete';
 import FilterListIcon from '@mui/icons-material/FilterList';
 import { visuallyHidden } from '@mui/utils';
-import { useNavigate } from 'react-router-dom';
+import { Navigate, useNavigate } from 'react-router-dom';
 import Link from '@mui/material/Link';
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import apiService from '@/utils/apiService';
 import { ApiRequestConfig, ApiResponse } from '@/types/api.types';
 import { useCookies } from 'react-cookie';
+import EditIcon from '@mui/icons-material/Edit';
 
 interface Data {
   id: number;
@@ -131,10 +132,6 @@ interface EnhancedTableProps {
   rowCount: number;
 }
 
-const navigateToLink = (link: string) => {
-  const navigate = useNavigate();
-  navigate(link);
-}
 
 function EnhancedTableHead(props: EnhancedTableProps) {
   const { onSelectAllClick, order, orderBy, numSelected, rowCount, onRequestSort } =
@@ -292,6 +289,7 @@ export default function EnhancedTable({saveTrigger,}:Props) {
   const handleChangeDense = (event: React.ChangeEvent<HTMLInputElement>) => {
     setDense(event.target.checked);
   };
+  const navigate = useNavigate();
 
   // Avoid a layout jump when reaching the last page with empty rows.
   const emptyRows =
@@ -346,6 +344,15 @@ export default function EnhancedTable({saveTrigger,}:Props) {
                         scope="row"
                         padding="none"
                       >
+                        <EditIcon sx={{
+                            cursor: 'pointer',
+                            marginLeft: '5px',
+                            color: 'grey',
+                            width: '20px',
+                          }} onClick={() => { 
+                            navigate(`/mcq/dashboard/${row.link}`);
+                            navigator.clipboard.writeText(`${window.location.origin}/mcq/${row.link}`) 
+                          }} />
                         {row.name}
                       </TableCell>
                       <TableCell align="right">
