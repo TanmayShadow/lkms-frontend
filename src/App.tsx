@@ -7,6 +7,7 @@ import Profile from './pages/Home/Profile';
 import './App.css';
 import FileToMCQ from './pages/FileToMCQ/FileToMCQ';
 import Mcq from './pages/Mcq/Mcq';
+import TestDashboard from './pages/TestDashboard/TestDashboard';
 
 export default function App() {
   return (
@@ -17,11 +18,13 @@ export default function App() {
 
         {/* All Other Pages - With Sidebar */}
         <Route element={<Layout />}>
+          <Route path="/" element={<Home />} />
           <Route path="/home" element={<Home />} />
           <Route path="/profile" element={<Profile />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="/ppt-to-mcq" element={<FileToMCQ />} />
           <Route path="/mcq/:mcqId" element={<Mcq />} />
+          <Route path="/mcq/dashboard/:mcqId" element={<TestDashboard />} />
         </Route>
 
         {/* Default Route */}
