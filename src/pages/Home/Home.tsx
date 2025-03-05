@@ -4,6 +4,7 @@ import TaskCard from '@/components/ui/TaskCard';
 import { useState } from 'react';
 import { DecodedToken } from '@/types/auth.types';
 import useAuth from '@/hooks/useAuth';
+import SemesterClassroomList from '@/components/ui/ClassroomListWithAPI';
 
 export default function Home() {
   const [cookies] = useCookies();
@@ -59,6 +60,11 @@ export default function Home() {
           teacherName='Teacher Name'
           subjectName='Subject Name'
           dueDate='01/01/2025'/>
+      </Box>
+      <Box>
+        {/* <ClassroomList/> */}
+        {/* <ClassroomList2/> */}
+        <SemesterClassroomList></SemesterClassroomList>
       </Box>
     </div>
   )
