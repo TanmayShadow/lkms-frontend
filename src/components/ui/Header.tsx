@@ -203,7 +203,7 @@ const Header: React.FC<HeaderProps> = ({ handleToggle }) => {
                         <NotificationsOutlinedIcon />
                     </IconButton>
 
-                    <IconButton 
+                    {/* <IconButton 
                         color="inherit" 
                         onClick={handleClick}
                         sx={{ p: 0 }}
@@ -216,7 +216,7 @@ const Header: React.FC<HeaderProps> = ({ handleToggle }) => {
                                 height: { xs: 32, sm: 40 } 
                             }} 
                         />
-                    </IconButton>
+                    </IconButton> */}
 
                     <Menu
                         anchorEl={anchorEl}
@@ -231,7 +231,7 @@ const Header: React.FC<HeaderProps> = ({ handleToggle }) => {
                             vertical: 'bottom' 
                         }}
                     >
-                        <MenuItem onClick={handleClose}>
+                        {/* <MenuItem onClick={handleClose}>
                             <AccountCircle sx={{ mr: 1 }} />
                             Profile
                         </MenuItem>
@@ -241,7 +241,7 @@ const Header: React.FC<HeaderProps> = ({ handleToggle }) => {
                         >
                             <Logout sx={{ mr: 1 }} />
                             Logout
-                        </MenuItem>
+                        </MenuItem> */}
                     </Menu>
                 </Box>
             </Box>

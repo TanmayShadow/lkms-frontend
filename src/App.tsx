@@ -8,6 +8,9 @@ import './App.css';
 import FileToMCQ from './pages/FileToMCQ/FileToMCQ';
 import Mcq from './pages/Mcq/Mcq';
 import TestDashboard from './pages/TestDashboard/TestDashboard';
+import ClassroomActivities from './pages/ClassroomActivities/ClassroomActivities';
+import TeacherActivityManagement from './pages/TeacherActivityManagement/TeacherActivityManagement';
+import TeacherActivityManagement2 from './pages/TeacherActivityManagement/TeacherActivityManagement2';
 
 export default function App() {
   return (
@@ -25,6 +28,8 @@ export default function App() {
           <Route path="/ppt-to-mcq" element={<FileToMCQ />} />
           <Route path="/mcq/:mcqId" element={<Mcq />} />
           <Route path="/mcq/dashboard/:mcqId" element={<TestDashboard />} />
+          <Route path="/home/classroom/:subjectId" element={<ClassroomActivities />} />
+          <Route path="/home/teacher/classroom/:subjectId" element={<TeacherActivityManagement2 />} />
         </Route>
 
         {/* Default Route */}

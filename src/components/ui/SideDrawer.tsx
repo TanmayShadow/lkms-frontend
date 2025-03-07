@@ -98,18 +98,23 @@ function SideDrawer({ mobileViewOpen, handleToggle }: Props) {
                     </ListItemIcon>
                     <ListItemText primary={"Home"} />
                 </ListItemButton>
-                <ListItemButton sx={activeId === "2" ? selectedMenuItemStyle : defaultItemStyle} onClick={() => updateActiveId("2", "/free-certificate")}>
+                <ListItemButton sx={activeId === "2" ? selectedMenuItemStyle : defaultItemStyle} onClick={() => 
+                // updateActiveId("2", "/free-certificate")
+
+                {window.location.href= "https://airstotle.streamlit.app";}
+
+                }>
                     <ListItemIcon sx={activeId == "2" ? { color: "#1f4fd8" } : { color: "rgb(31,41,55)" }}>
                         {<CollectionsBookmark />}
                     </ListItemIcon>
                     <ListItemText primary={"Free Certification"} />
                 </ListItemButton>
-                <ListItemButton sx={activeId === "3" ? selectedMenuItemStyle : defaultItemStyle} onClick={() => updateActiveId("3", "/quick-learn")}>
+                {/* <ListItemButton sx={activeId === "3" ? selectedMenuItemStyle : defaultItemStyle} onClick={() => updateActiveId("3", "/quick-learn")}>
                     <ListItemIcon sx={activeId == "3" ? { color: "#1f4fd8" } : { color: "rgb(31,41,55)" }}>
                         {<UploadFile />}
                     </ListItemIcon>
                     <ListItemText primary={"Quick Learn"} />
-                </ListItemButton>
+                </ListItemButton> */}
                 {/* <ListItemButton sx={activeId === "4" ? selectedMenuItemStyle : defaultItemStyle} onClick={() => updateActiveId("4", "/find-expert")}>
                     <ListItemIcon sx={activeId == "4" ? { color: "#1f4fd8" } : { color: "rgb(31,41,55)" }}>
                         {<Edit />}
