@@ -459,7 +459,7 @@ const MCQDashboard = () => {
                         <Paper>
                             <Box p={2} display="flex" justifyContent="space-between" alignItems="center">
                                 <Typography variant="h6">Student Results</Typography>
-                                <Button variant="contained" size="small">Download CSV</Button>
+                                {/* <Button variant="contained" size="small">Download CSV</Button> */}
                             </Box>
                             <Divider />
                             <TableContainer sx={{ maxHeight: 400 }}>
@@ -486,9 +486,9 @@ const MCQDashboard = () => {
                                                         size="small"
                                                     />
                                                 </TableCell>
-                                                <TableCell align="right">
+                                                {/* <TableCell align="right">
                                                     <Button size="small" variant="outlined">View Details</Button>
-                                                </TableCell>
+                                                </TableCell> */}
                                             </TableRow>
                                         ))}
                                     </TableBody>

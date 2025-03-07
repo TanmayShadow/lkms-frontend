@@ -32,7 +32,7 @@ const Logo = () => {
                     fontSize: isMobile ? '1.2rem' : isTablet ? '1.5rem' : '1.8rem'
                 }}
             >
-                KnowSphere
+                Kshitij
             </Typography>
         </Box>
     );

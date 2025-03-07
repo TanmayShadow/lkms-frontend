@@ -28,7 +28,7 @@ export default function Home() {
   // },[])
   return (
     <div>
-      <Box style={{ marginLeft: "-180px" }}>
+      <Box>
         <Typography
           align="left"
           gutterBottom={true}
@@ -39,10 +39,11 @@ export default function Home() {
             fontWeight: 500
           }}
         >
-          Welcome back, {userName}!
+          Welcome back,
+           {/* {userName}! */}
         </Typography>
 
-        <Typography
+        {/* <Typography
           align="left"
           gutterBottom={true}
           component="p"
@@ -59,8 +60,8 @@ export default function Home() {
           teacherImg=""
           teacherName='Teacher Name'
           subjectName='Subject Name'
-          dueDate='01/01/2025'/>
-      </Box>
+          dueDate='01/01/2025'/>*/}
+      </Box> 
       <Box>
         {/* <ClassroomList/> */}
         {/* <ClassroomList2/> */}
