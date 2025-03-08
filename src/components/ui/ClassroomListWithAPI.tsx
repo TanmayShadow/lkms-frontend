@@ -406,7 +406,7 @@ const SemesterClassroomList: React.FC = () => {
             try {
                 setLoading(true);
                 const apiRequestConfig: ApiRequestConfig = {
-                    endpoint: `classroom/semesters/${selectedSemester.sem_id}`,
+                    endpoint: `classroom/semesters/${selectedSemester.sem}`,
                     method: 'GET',
                     headers: {
                         "X-Authorization": token
