@@ -24,7 +24,7 @@ import {
   Divider,
   Chip
 } from '@mui/material';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import DeleteIcon from '@mui/icons-material/Delete';
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import AddIcon from '@mui/icons-material/Add';
@@ -65,6 +65,7 @@ const TeacherActivityManagement2 = () => {
   const [snackbar, setSnackbar] = useState({ open: false, message: '', severity: 'success' as 'success' | 'error' });
   const fileInputRef = useRef<HTMLInputElement>(null);
    const [cookies] = useCookies(['token']);
+   const navigate = useNavigate();
 
   // Fetch activities on component load
   useEffect(() => {
@@ -75,6 +76,17 @@ const TeacherActivityManagement2 = () => {
     setLoading(true);
     try {
       const token = cookies.token; // Assuming you store JWT in localStorage
+      const validateTeacher:ApiRequestConfig = {
+        endpoint: 'api/user/isTeacher',
+        method: 'GET',
+        headers: {
+          'X-Authorization': token || '',
+        }
+      };
+      const validationResponse = await apiService(validateTeacher);
+      if(!validationResponse.data.success){
+        navigate(`/home/classroom/${subjectId}`);
+      }
       const apiRequestConfig:ApiRequestConfig = {
         endpoint: `api/classroom/activity/${subjectId}`,
         method: 'GET',
