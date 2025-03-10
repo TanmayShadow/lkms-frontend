@@ -142,7 +142,7 @@ const StudentsBySubject: React.FC<StudentsBySubjectProps> = ({ subjectId }) => {
   };
 
   const handleAddStudent = async () => {
-    if (!selectedSubjectId || selectedStudent === '' || semester === '' || division === '') {
+    if (!selectedSubjectId || selectedStudent === '' || division === '') {
       return;
     }
 
@@ -263,13 +263,13 @@ const StudentsBySubject: React.FC<StudentsBySubjectProps> = ({ subjectId }) => {
               </Select>
             </FormControl>
             
-            <TextField
+            {/* <TextField
               label="Semester"
               type="number"
               value={semester}
               onChange={handleSemesterChange}
               fullWidth
-            />
+            /> */}
             
             <FormControl fullWidth>
               <InputLabel id="division-select-label">Division</InputLabel>
@@ -293,7 +293,8 @@ const StudentsBySubject: React.FC<StudentsBySubjectProps> = ({ subjectId }) => {
             onClick={handleAddStudent} 
             variant="contained" 
             color="primary"
-            disabled={selectedStudent === '' || semester === '' || division === ''}
+            // disabled={selectedStudent === '' || semester === '' || division === ''}
+            disabled={selectedStudent === '' || division === ''}
           >
             Add
           </Button>
