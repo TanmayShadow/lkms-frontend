@@ -255,7 +255,9 @@ const StudentsBySubject: React.FC<StudentsBySubjectProps> = ({ subjectId }) => {
                 onChange={handleStudentChange}
                 label="Student"
               >
-                {students.map((student) => (
+                {students
+                .filter((student) => !subjectStudents.some((subjectStudent) => subjectStudent.studentId === student.id))
+                .map((student) => (
                   <MenuItem key={student.id} value={student.id}>
                     {student.fullName} ({student.email})
                   </MenuItem>
