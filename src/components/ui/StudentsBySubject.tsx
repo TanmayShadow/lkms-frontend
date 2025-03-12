@@ -174,7 +174,7 @@ const StudentsBySubject: React.FC<StudentsBySubjectProps> = ({ subjectId }) => {
   return (
     <Box sx={{ p: 2, maxWidth: '100%' }}>
       <Box sx={{ mb: 3, display: 'flex', flexDirection: isMobile ? 'column' : 'row', alignItems: isMobile ? 'flex-start' : 'center', gap: 2 }}>
-        <TextField
+        {/* <TextField
           label="Subject ID"
           type="number"
           value={selectedSubjectId || ''}
@@ -182,7 +182,7 @@ const StudentsBySubject: React.FC<StudentsBySubjectProps> = ({ subjectId }) => {
           variant="outlined"
           size="small"
           sx={{ width: isMobile ? '100%' : '200px' }}
-        />
+        /> */}
         
         <Button 
           variant="contained" 

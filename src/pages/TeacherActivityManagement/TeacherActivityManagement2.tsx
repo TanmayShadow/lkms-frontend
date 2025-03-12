@@ -96,7 +96,10 @@ const TeacherActivityManagement2 = () => {
       };
       const response = await apiService(apiRequestConfig);
       
-      if (!response.success) throw new Error('Failed to fetch activities');
+      if (!response.success) {
+        navigate(`/not found`);
+        throw new Error('Failed to fetch activities');
+      }
       console.log("Get Classroom Activities",response.data);
       const data = await response.data;
       setActivities(data.data || []);
