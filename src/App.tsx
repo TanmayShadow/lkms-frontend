@@ -11,6 +11,7 @@ import TestDashboard from './pages/TestDashboard/TestDashboard';
 import ClassroomActivities from './pages/ClassroomActivities/ClassroomActivities';
 import TeacherActivityManagement from './pages/TeacherActivityManagement/TeacherActivityManagement';
 import TeacherActivityManagement2 from './pages/TeacherActivityManagement/TeacherActivityManagement2';
+import NotFound from './pages/NotFound/NotFound';
 
 export default function App() {
   return (
@@ -33,7 +34,7 @@ export default function App() {
         </Route>
 
         {/* Default Route */}
-        <Route path="*" element={<Login />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </Router>
   );
