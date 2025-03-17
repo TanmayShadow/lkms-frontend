@@ -9,7 +9,6 @@ import FileToMCQ from './pages/FileToMCQ/FileToMCQ';
 import Mcq from './pages/Mcq/Mcq';
 import TestDashboard from './pages/TestDashboard/TestDashboard';
 import ClassroomActivities from './pages/ClassroomActivities/ClassroomActivities';
-import TeacherActivityManagement from './pages/TeacherActivityManagement/TeacherActivityManagement';
 import TeacherActivityManagement2 from './pages/TeacherActivityManagement/TeacherActivityManagement2';
 import NotFound from './pages/NotFound/NotFound';
 

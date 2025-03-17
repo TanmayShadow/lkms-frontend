@@ -28,6 +28,7 @@ import axios from 'axios';
 import { ApiRequestConfig } from '@/types/api.types';
 import { useCookies } from 'react-cookie';
 import apiService from '@/utils/apiService';
+import UploadButton from './UploadButton';
 
 
 interface Student {
@@ -61,10 +62,11 @@ const StudentsBySubject: React.FC<StudentsBySubjectProps> = ({ subjectId }) => {
   const [selectedStudent, setSelectedStudent] = useState<number | ''>('');
   const [semester, setSemester] = useState<number | ''>('');
   const [division, setDivision] = useState<string>('');
-    const [cookies] = useCookies(['token']);
+  const [cookies] = useCookies(['token']);
   
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+  const excelFileFormats = ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-excel'];
 
   // Fetch students enrolled in a specific subject
   const fetchSubjectStudents = async (sid: number) => {
@@ -170,6 +172,38 @@ const StudentsBySubject: React.FC<StudentsBySubjectProps> = ({ subjectId }) => {
       console.error('Failed to add student to subject', err);
     }
   };
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [isEnabled, setIsEnabled] = useState<boolean>(false);
+  const handleFileSelect = async (file: File | null) => {
+    if (file && excelFileFormats.includes(file.type)) {
+        console.log('Selected file:', file.name);
+        setSelectedFile(file);
+        setIsEnabled(true);
+        console.log("File : ", file);
+        const formData = new FormData();
+        formData.append('file', file);
+        formData.append('subjectId', selectedSubjectId?.toString() || '');
+        formData.append('division', division);
+        formData.append('semester', semester.toString() || '');
+    
+        const ApiRequestConfig:ApiRequestConfig = {
+          endpoint:"api/classroom/upload-students",
+          headers: {
+            'X-Authorization': cookies.token,
+            'Content-Type': 'multipart/form-data',
+          },
+          method:"POST",
+          body: formData
+        };
+        const response = await apiService(ApiRequestConfig);
+        console.log("Response : ", response);
+    }
+    else {
+        setSelectedFile(null);
+        setIsEnabled(false);
+        // setLoading(false);
+    }
+};
 
   return (
     <Box sx={{ p: 2, maxWidth: '100%' }}>
@@ -203,6 +237,10 @@ const StudentsBySubject: React.FC<StudentsBySubjectProps> = ({ subjectId }) => {
         >
           Add Student
         </Button>
+
+        <UploadButton 
+              onFileSelect={handleFileSelect} 
+              acceptedTypes={excelFileFormats}/>
       </Box>
 
       {loading ? (
