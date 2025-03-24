@@ -11,6 +11,7 @@ import TestDashboard from './pages/TestDashboard/TestDashboard';
 import ClassroomActivities from './pages/ClassroomActivities/ClassroomActivities';
 import TeacherActivityManagement2 from './pages/TeacherActivityManagement/TeacherActivityManagement2';
 import NotFound from './pages/NotFound/NotFound';
+import TeacherClassroom from './pages/TeacherClassroom/TeacherClassroom';
 
 export default function App() {
   return (
@@ -29,7 +30,8 @@ export default function App() {
           <Route path="/mcq/:mcqId" element={<Mcq />} />
           <Route path="/mcq/dashboard/:mcqId" element={<TestDashboard />} />
           <Route path="/home/classroom/:subjectId" element={<ClassroomActivities />} />
-          <Route path="/home/teacher/classroom/:subjectId" element={<TeacherActivityManagement2 />} />
+          <Route path="/teacher" element={<TeacherClassroom />} />
+          <Route path="/teacher/classroom/:subjectId" element={<TeacherActivityManagement2 />} />
         </Route>
 
         {/* Default Route */}
