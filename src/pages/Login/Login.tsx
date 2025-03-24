@@ -15,6 +15,7 @@ import { VisibilityOff, Visibility } from '@mui/icons-material';
 import { ApiRequestConfig } from '../../types/api.types';
 import apiService from '../../utils/apiService';
 import { useNavigate } from 'react-router-dom';
+import useAuth from '@/hooks/useAuth';
 
 export default function Login() {
 
@@ -27,6 +28,7 @@ export default function Login() {
 
   const [showPassword, setShowPassword] = useState<boolean>(false);
   const [isLoginClicked, setIsLoginClicked] = useState<boolean>(false);
+  const decodeToken = useAuth();
 
   const handleClickShowPassword = () => setShowPassword((show) => !show);
 
@@ -39,6 +41,7 @@ export default function Login() {
     const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
     setIsEmailValid(emailRegex.test(email));
   };
+
 
   const loginHandle = async () => {
     if (isEmailValid && password.length > 0) {
@@ -62,7 +65,14 @@ export default function Login() {
           let d = new Date();
           d.setTime(d.getTime() + (600 * 60 * 1000));
           setCookie("token", response.data.token, { path: "/", expires: d });
-          navigate("/home");
+          const decodedUserToken =decodeToken;
+          console.log("Decoded User Token: ", decodedUserToken);
+          if(decodedUserToken?.role.toUpperCase().includes("TEACHER")) {
+            navigate("/teacher");
+          }
+          else{
+            navigate("/home");
+          }
         } else {
           console.log('Login failed');
           toast.error("Login Failed : Invalid Email or Password");
