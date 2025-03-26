@@ -30,7 +30,7 @@ export default function App() {
           <Route path="/mcq/:mcqId" element={<Mcq />} />
           <Route path="/mcq/dashboard/:mcqId" element={<TestDashboard />} />
           <Route path="/home/classroom/:subjectId" element={<ClassroomActivities />} />
-          <Route path="/teacher" element={<TeacherClassroom />} />
+          <Route path="/teacher" element={<Home />} />
           <Route path="/teacher/classroom/:subjectId" element={<TeacherActivityManagement2 />} />
         </Route>
 

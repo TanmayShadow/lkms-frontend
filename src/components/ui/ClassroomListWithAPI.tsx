@@ -255,7 +255,7 @@
 //                                             borderRadius: '50%',
 //                                             border: `4px solid ${colorPalettes[classroom.subject_id].accent}`,
 //                                             // border : `4px solid ${COLOR_PALETTES[classroom.subject_id % COLOR_PALETTES.length]}`,
-                                            
+
 //                                         }}
 //                                     />
 //                                 </Box>
@@ -317,6 +317,8 @@ import { getCookie } from '@/utils/commonService';
 import apiService from '@/utils/apiService';
 import { useCookies } from 'react-cookie';
 import { useNavigate } from 'react-router-dom';
+import useAuth from '@/hooks/useAuth';
+import { DecodedToken } from '@/types/auth.types';
 
 // Interfaces (kept the same as original)
 interface Semester {
@@ -335,6 +337,20 @@ interface Classroom {
     teacher_id: number;
     teacher_name: string;
     img_blob: string;
+}
+
+interface TeacherClassroom {
+    id: number;
+    code: string;
+    name: string;
+    type: number;
+    sem: string;
+}
+
+interface TeacherSemester {
+    semId: number;
+    sem: number;
+    year: number;
 }
 
 interface SemestersResponse {
@@ -358,8 +374,11 @@ const COLOR_PALETTES = [
 
 const SemesterClassroomList: React.FC = () => {
     const [semesters, setSemesters] = useState<Semester[]>([]);
+    const [teacherSemester, setTeacherSemester] = useState<TeacherSemester[]>([]);
     const [selectedSemester, setSelectedSemester] = useState<Semester | null>(null);
+    const [selectedTeacherSemester, setSelectedTeacherSemester] = useState<TeacherSemester>();
     const [classrooms, setClassrooms] = useState<Classroom[]>([]);
+    const [teacherClassroom, setTeacherClassroom] = useState<TeacherClassroom[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
@@ -369,6 +388,13 @@ const SemesterClassroomList: React.FC = () => {
 
     const [cookies] = useCookies();
     const token: string = cookies.token;
+    const [isTeacher, setIsTeacher] = useState<boolean>(false);
+    let decodedToken: DecodedToken | null = useAuth();
+    useEffect(() => {
+        if (decodedToken?.role.toUpperCase().includes("TEACHER")) {
+            setIsTeacher(true);
+        }
+    }, [decodedToken]);
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -383,9 +409,17 @@ const SemesterClassroomList: React.FC = () => {
                 };
                 const response = await apiService(apiRequestConfig);
                 if (response.data.isSuccess) {
-                    setSemesters(response.data.semesters);
-                    if (response.data.semesters.length > 0) {
-                        setSelectedSemester(response.data.semesters[0]);
+                    if (isTeacher) {
+                        setTeacherSemester(response.data.semesters);
+                        if (response.data.semesters.length > 0) {
+                            setSelectedTeacherSemester(response.data.semesters[0]);
+                        }
+                    }
+                    else {
+                        setSemesters(response.data.semesters);
+                        if (response.data.semesters.length > 0) {
+                            setSelectedSemester(response.data.semesters[0]);
+                        }
                     }
                 } else {
                     setError('Failed to fetch semesters');
@@ -401,12 +435,12 @@ const SemesterClassroomList: React.FC = () => {
 
     useEffect(() => {
         const fetchClassrooms = async () => {
-            if (!selectedSemester) return;
+            if (!selectedSemester && !selectedTeacherSemester) return;
 
             try {
                 setLoading(true);
                 const apiRequestConfig: ApiRequestConfig = {
-                    endpoint: `classroom/semesters/${selectedSemester.sem}`,
+                    endpoint: `classroom/semesters/${selectedSemester?selectedSemester.sem:selectedTeacherSemester?.semId}`,
                     method: 'GET',
                     headers: {
                         "X-Authorization": token
@@ -414,7 +448,12 @@ const SemesterClassroomList: React.FC = () => {
                 };
                 const response = await apiService(apiRequestConfig);
                 if (response.data.success) {
-                    setClassrooms(response.data.classrooms);
+                    if (isTeacher) {
+                        setTeacherClassroom(response.data.classrooms);
+                    }
+                    else {
+                        setClassrooms(response.data.classrooms);
+                    }
                 } else {
                     setError('Failed to fetch classrooms');
                 }
@@ -432,6 +471,10 @@ const SemesterClassroomList: React.FC = () => {
 
     const formatSemesterDisplay = (semester: Semester) => {
         return `Semester ${semester.sem} (${semester.year})`;
+    };
+
+    const formatTeacherSemesterDisplay = (semester: TeacherSemester) => {
+        return `Semester ${semester.semId} (${semester.year})`;
     };
 
     const colorPalettes = useMemo(() => {
@@ -452,13 +495,13 @@ const SemesterClassroomList: React.FC = () => {
     }
 
     return (
-        <Container 
-            maxWidth="xl" 
-            sx={{ 
+        <Container
+            maxWidth="xl"
+            sx={{
                 py: { xs: 2, sm: 4 },
                 px: { xs: 1, sm: 2, md: 4 }
             }}
-            style={{width: "69vw",marginLeft: "-8%"}}
+            style={{ width: "69vw", marginLeft: "-8%" }}
         >
             <Box
                 sx={{
@@ -472,19 +515,19 @@ const SemesterClassroomList: React.FC = () => {
                     color: 'white',
                 }}
             >
-                <Typography 
-                    variant={isSmallScreen ? "h5" : "h4"} 
-                    component="h1" 
-                    sx={{ 
-                        mb: 2, 
+                <Typography
+                    variant={isSmallScreen ? "h5" : "h4"}
+                    component="h1"
+                    sx={{
+                        mb: 2,
                         textAlign: 'center',
-                        fontWeight: 600 
+                        fontWeight: 600
                     }}
                 >
                     My Classrooms
                 </Typography>
-                {selectedSemester && (
-                    <Stack 
+                {!isTeacher && selectedSemester && (
+                    <Stack
                         direction={isSmallScreen ? "column" : "row"}
                         alignItems="center"
                         spacing={2}
@@ -502,11 +545,20 @@ const SemesterClassroomList: React.FC = () => {
                                 border: '2px solid white'
                             }}
                         />
-                        <Typography 
+                        <Typography
                             variant={isSmallScreen ? "body2" : "subtitle1"}
                         >
                             Class Teacher: {selectedSemester.teacherName}
                         </Typography>
+                    </Stack>
+                )}
+                {isTeacher && selectedTeacherSemester && (
+                    <Stack
+                        direction={isSmallScreen ? "column" : "row"}
+                        alignItems="center"
+                        spacing={2}
+                        sx={{ textAlign: 'center' }}
+                    >
                     </Stack>
                 )}
             </Box>
@@ -543,24 +595,39 @@ const SemesterClassroomList: React.FC = () => {
                         }}
                     />
                 ))}
+                {isTeacher && teacherSemester.map((semester) => (
+                    <Chip
+                        key={semester.semId}
+                        label={formatTeacherSemesterDisplay(semester)}
+                        color={selectedTeacherSemester?.semId === semester.semId ? 'primary' : 'default'}
+                        onClick={() => setSelectedTeacherSemester(semester)}
+                        sx={{
+                            fontSize: { xs: '0.7rem', sm: '0.9rem' },
+                            transition: 'all 0.3s ease',
+                            '&:hover': {
+                                transform: 'scale(1.05)'
+                            }
+                        }}
+                    />
+                ))}
             </Box>
 
             {loading ? (
                 <Grid container spacing={3}>
                     {[...Array(6)].map((_, index) => (
                         <Grid item xs={12} sm={6} md={4} key={index}>
-                            <Skeleton 
-                                variant="rectangular" 
-                                width="100%" 
-                                height={300} 
-                                sx={{ borderRadius: 2 }} 
+                            <Skeleton
+                                variant="rectangular"
+                                width="100%"
+                                height={300}
+                                sx={{ borderRadius: 2 }}
                             />
                         </Grid>
                     ))}
                 </Grid>
             ) : (
                 <Grid container spacing={3}>
-                    {classrooms.map((classroom) => {
+                    {!isTeacher && classrooms.map((classroom) => {
                         const palette = COLOR_PALETTES[classroom.subject_id % COLOR_PALETTES.length];
                         return (
                             <Grid item xs={12} sm={6} md={4} key={classroom.subject_id}>
@@ -603,10 +670,10 @@ const SemesterClassroomList: React.FC = () => {
                                         />
                                     </Box>
                                     <CardContent sx={{ flexGrow: 1, p: { xs: 1.5, sm: 2 } }}>
-                                        <Stack 
-                                            direction="row" 
-                                            justifyContent="space-between" 
-                                            alignItems="center" 
+                                        <Stack
+                                            direction="row"
+                                            justifyContent="space-between"
+                                            alignItems="center"
                                             sx={{ mb: 1 }}
                                         >
                                             <Chip
@@ -624,9 +691,9 @@ const SemesterClassroomList: React.FC = () => {
                                                 variant="outlined"
                                             />
                                         </Stack>
-                                        <Typography 
-                                            gutterBottom 
-                                            variant={isSmallScreen ? "h6" : "h5"} 
+                                        <Typography
+                                            gutterBottom
+                                            variant={isSmallScreen ? "h6" : "h5"}
                                             component="div"
                                         >
                                             {classroom.subject_name}
@@ -636,6 +703,83 @@ const SemesterClassroomList: React.FC = () => {
                             </Grid>
                         );
                     })}
+                    {
+                        isTeacher && teacherClassroom.map((classroom) => {
+                            const palette = COLOR_PALETTES[classroom.id % COLOR_PALETTES.length];
+                            return (
+                                <Grid item xs={12} sm={6} md={4} key={classroom.id}>
+                                    <Card
+                                        sx={{
+                                            height: '100%',
+                                            display: 'flex',
+                                            flexDirection: 'column',
+                                            transition: 'transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out',
+                                            '&:hover': {
+                                                transform: 'translateY(-10px)',
+                                                boxShadow: theme.shadows[12]
+                                            },
+                                            borderRadius: 3
+                                        }}
+                                    >
+                                        <Box
+                                            sx={{
+                                                height: { xs: 150, sm: 200 },
+                                                background: palette.background,
+                                                display: 'flex',
+                                                justifyContent: 'center',
+                                                alignItems: 'center',
+                                                position: 'relative',
+                                                p: 2
+                                            }}
+                                            onClick={() => navigate(`/teacher/classroom/${classroom.id}`)}
+                                        >
+                                            {/* <Box
+                                            component="img"
+                                            src={classroom.img_blob}
+                                            alt={classroom.teacher_name}
+                                            sx={{
+                                                width: { xs: 80, sm: 100 },
+                                                height: { xs: 80, sm: 100 },
+                                                borderRadius: '50%',
+                                                border: `4px solid ${palette.accent}`,
+                                                objectFit: 'cover'
+                                            }}
+                                        /> */}
+                                            <Typography
+                                                gutterBottom
+                                                variant={isSmallScreen ? "h6" : "h5"}
+                                                component="div"
+                                            >
+                                                {classroom.code}
+                                            </Typography>
+                                        </Box>
+                                        <CardContent sx={{ flexGrow: 1, p: { xs: 1.5, sm: 2 } }}>
+                                            <Stack
+                                                direction="row"
+                                                justifyContent="space-between"
+                                                alignItems="center"
+                                                sx={{ mb: 1 }}
+                                            >
+                                                <Chip
+                                                    icon={<ClassIcon />}
+                                                    label={classroom.type}
+                                                    size={isSmallScreen ? "small" : "medium"}
+                                                    color="info"
+                                                    variant="outlined"
+                                                />
+                                            </Stack>
+                                            <Typography
+                                                gutterBottom
+                                                variant={isSmallScreen ? "h6" : "h5"}
+                                                component="div"
+                                            >
+                                                {classroom.name}
+                                            </Typography>
+                                        </CardContent>
+                                    </Card>
+                                </Grid>
+                            );
+                        })}
                 </Grid>
             )}
         </Container>
