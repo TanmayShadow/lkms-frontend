@@ -322,6 +322,7 @@ import { DecodedToken } from '@/types/auth.types';
 
 // Interfaces (kept the same as original)
 interface Semester {
+    semId: number;
     sem_id: number;
     sem: number;
     year: number;
@@ -439,8 +440,10 @@ const SemesterClassroomList: React.FC = () => {
 
             try {
                 setLoading(true);
+                console.log("Selected Semester: ", selectedSemester);
+                console.log("Selected Teacher Semester: ", selectedTeacherSemester);
                 const apiRequestConfig: ApiRequestConfig = {
-                    endpoint: `classroom/semesters/${selectedSemester?selectedSemester.sem:selectedTeacherSemester?.semId}`,
+                    endpoint: `classroom/semesters/${isTeacher?(selectedSemester?selectedSemester?.semId:selectedTeacherSemester?.semId):selectedSemester?.sem_id}`,
                     method: 'GET',
                     headers: {
                         "X-Authorization": token
