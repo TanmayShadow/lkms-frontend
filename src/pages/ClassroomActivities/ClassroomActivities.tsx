@@ -34,7 +34,7 @@ import {
   Search as SearchIcon,
   Close as CloseIcon
 } from '@mui/icons-material';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import axios from 'axios';
 import { useCookies } from 'react-cookie';
 import apiService from '@/utils/apiService';
@@ -101,6 +101,8 @@ const ClassroomActivities: React.FC = () => {
   const [previewOpen, setPreviewOpen] = useState<boolean>(false);
   const [previewFile, setPreviewFile] = useState<{ url: string, type: string, name: string } | null>(null);
   const [cookies] = useCookies(['token']);
+  const navigate = useNavigate();
+  const urlRegex = /^(https?:\/\/)?((localhost|\b[\w-]+(\.[\w-]+)+\b)(:\d{1,5})?)(\/\S*)?$/;
   
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
@@ -287,6 +289,14 @@ const ClassroomActivities: React.FC = () => {
     wordWrap: 'break-word', // Ensures long words break into the next line
     overflowWrap: 'break-word', // Ensures proper text wrapping
     maxWidth: '100%', // Adjust as needed
+                cursor:activity.type=="test"?"pointer":"default",
+                color: activity.type=="test"?"#0000ff":"#333333",
+                textDecorationLine: activity.type=="test"?"underline":"none",
+              }}
+              onClick={() => {
+                if (activity.type === 'test' && urlRegex.test(activity.description)) {
+                  window.location.href = activity.description;
+                }
               }}
             >
               {activity.description}

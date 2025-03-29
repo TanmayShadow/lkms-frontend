@@ -66,7 +66,7 @@ const TeacherActivityManagement2 = () => {
   const fileInputRef = useRef<HTMLInputElement>(null);
    const [cookies] = useCookies(['token']);
    const navigate = useNavigate();
-
+  const urlRegex = /^(https?:\/\/)?((localhost|\b[\w-]+(\.[\w-]+)+\b)(:\d{1,5})?)(\/\S*)?$/;
   // Fetch activities on component load
   useEffect(() => {
     fetchActivities();
@@ -349,7 +349,24 @@ const TeacherActivityManagement2 = () => {
                     {activity.title}
                   </Typography>
                   
-                  <Typography variant="body2" color="text.secondary" sx={{ mt: 1, mb: 2, flex: 1 }}>
+                  <Typography 
+                    variant="body2" 
+                    color="text.secondary" 
+                    sx={{ 
+                      mt: 1, 
+                      mb: 2, 
+                      flex: 1,
+                      overflowWrap: "break-word",
+                      cursor:activity.type=="test"?"pointer":"default",
+                      color: activity.type=="test"?"#0000ff":"#333333",
+                      textDecorationLine: activity.type=="test"?"underline":"none",
+                    }}
+                    onClick={() => {
+                      if (activity.type === 'test' && urlRegex.test(activity.description)) {
+                        navigate(`/mcq/dashboard/${activity.description.split("/").pop()}`,{replace:true});
+                      }
+                    }}
+                    >
                     {activity.description}
                   </Typography>
                   
@@ -421,13 +438,15 @@ const TeacherActivityManagement2 = () => {
             <Grid item xs={12}>
               <TextField
                 fullWidth
-                label="Description"
+                label={formData.type=="test"?"Test List":"Description"}
                 name="description"
                 value={formData.description}
                 onChange={handleInputChange}
                 required
-                multiline
+                multiline={formData.type!="test"}
                 rows={4}
+                error={(formData.type==="test" && !urlRegex.test(formData.description))}
+                helperText="Incorrect test URL"
               />
             </Grid>
             
@@ -470,7 +489,7 @@ const TeacherActivityManagement2 = () => {
             onClick={handleSubmit} 
             variant="contained" 
             color="primary"
-            disabled={loading || !formData.title || !formData.description}
+            disabled={loading || !formData.title || !formData.description || (formData.type=="test" && !urlRegex.test(formData.description))}
           >
             {loading ? <CircularProgress size={24} /> : 'Create Activity'}
           </Button>
