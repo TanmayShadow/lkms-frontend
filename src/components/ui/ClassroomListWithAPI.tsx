@@ -117,6 +117,7 @@ const SemesterClassroomList: React.FC = () => {
                 };
                 const response = await apiService(apiRequestConfig);
                 if (response.data.isSuccess) {
+                    console.log("Is Teacher Before : ",isTeacher);
                     if (isTeacher) {
                         setTeacherSemester(response.data.semesters);
                         if (response.data.semesters.length > 0) {
@@ -139,7 +140,7 @@ const SemesterClassroomList: React.FC = () => {
         };
 
         fetchSemesters();
-    }, []);
+    }, [isTeacher]);
 
     useEffect(() => {
         const fetchClassrooms = async () => {
@@ -290,7 +291,8 @@ const SemesterClassroomList: React.FC = () => {
                     }
                 }}
             >
-                {!isTeacher ? semesters.map((semester) => (
+                {
+                !isTeacher ? semesters.map((semester) => (
                     console.log("selectedSemester.sem_id : ",selectedSemester?.sem_id),
                     console.log("semester.sem_id : ",semester.sem_id),
                     <Chip

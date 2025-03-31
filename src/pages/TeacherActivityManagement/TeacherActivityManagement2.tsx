@@ -438,7 +438,7 @@ const TeacherActivityManagement2 = () => {
             <Grid item xs={12}>
               <TextField
                 fullWidth
-                label={formData.type=="test"?"Test List":"Description"}
+                label={formData.type=="test"?"Test Link":"Description"}
                 name="description"
                 value={formData.description}
                 onChange={handleInputChange}

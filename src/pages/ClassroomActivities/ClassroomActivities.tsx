@@ -246,6 +246,9 @@ const ClassroomActivities: React.FC = () => {
             position: 'relative',
             overflow: 'visible'
           }}
+          onClick={() => {
+            navigate(`/home/classroom/activity`, {replace: true, state: activity});
+          }}
         >
           <Box
             sx={{
