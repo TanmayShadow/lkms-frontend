@@ -12,6 +12,7 @@ import ClassroomActivities from './pages/ClassroomActivities/ClassroomActivities
 import TeacherActivityManagement2 from './pages/TeacherActivityManagement/TeacherActivityManagement2';
 import NotFound from './pages/NotFound/NotFound';
 import TeacherClassroom from './pages/TeacherClassroom/TeacherClassroom';
+import ActivityViewer from './pages/ActivityViewer/ActivityViewer';
 
 export default function App() {
   return (
@@ -32,6 +33,7 @@ export default function App() {
           <Route path="/home/classroom/:subjectId" element={<ClassroomActivities />} />
           <Route path="/teacher" element={<Home />} />
           <Route path="/teacher/classroom/:subjectId" element={<TeacherActivityManagement2 />} />
+          <Route path="/home/classroom/activity" element={<ActivityViewer activityId={1}/>}/>
         </Route>
 
         {/* Default Route */}

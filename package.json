@@ -31,6 +31,7 @@
     "lucide-react": "^0.477.0",
     "material-icons": "^1.13.13",
     "mdb-react-ui-kit": "^9.0.0",
+    "mui-markdown": "^1.2.6",
     "react": "^18.3.1",
     "react-cookie": "^7.2.2",
     "react-dom": "^18.3.1",
