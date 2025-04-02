@@ -35,7 +35,7 @@ import {
 } from 'recharts';
 import { FileText, User, School, AlertTriangle } from 'lucide-react';
 import { ApiRequestConfig } from '@/types/api.types';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import apiService from '@/utils/apiService';
 import { useCookies } from 'react-cookie';
 
@@ -142,6 +142,7 @@ const MCQDashboard = () => {
     const { mcqId } = useParams();
     const [cookies] = useCookies();
     const token: string = cookies.token;
+    const navigate = useNavigate();
 
     // Fetch mcqs
     const getAllMcqs = async () => {
@@ -163,6 +164,7 @@ const MCQDashboard = () => {
         }
         else {
             console.error("Error fetching MCQ test data:", response.message);
+            throw new Error(response.message);
         }
     }
 
@@ -185,6 +187,7 @@ const MCQDashboard = () => {
         }
         else {
             console.error("Error fetching MCQ test data:", response.message);
+            throw new Error(response.message);
         }
     }
     
@@ -207,18 +210,24 @@ const MCQDashboard = () => {
         }
         else {
             console.error("Error fetching MCQ test data:", response.message);
+            throw new Error(response.message);
         }
     }
 
     useEffect(() => {
         const fetchData = async () => {
             setLoading(true);
-
-            await getAllMcqs();
-            await getAllSolutions();
-            await getUsers();
-
-            setLoading(false);
+            try{
+                await getAllMcqs();
+                await getAllSolutions();
+                await getUsers();
+            }
+            catch(error){
+                navigate("/not-found", { replace: true });
+            }
+            finally{
+                setLoading(false);
+            }
         };
         fetchData();
     }, []);
