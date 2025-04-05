@@ -185,7 +185,7 @@ const SemesterClassroomList: React.FC = () => {
     };
 
     const formatTeacherSemesterDisplay = (semester: TeacherSemester) => {
-        return `Semester ${semester.semId} (${semester.year})`;
+        return `Semester ${semester.sem} (${semester.year})`;
     };
 
     const colorPalettes = useMemo(() => {

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import useAuth from '@/hooks/useAuth';
 import {
   Box,
   Container,
@@ -39,6 +40,7 @@ import axios from 'axios';
 import { useCookies } from 'react-cookie';
 import apiService from '@/utils/apiService';
 import { ApiRequestConfig } from "@/types/api.types";
+import ChatComponent from '@/components/ui/ChatComponent';
 
 // Type definitions
 interface ClassroomActivity {
@@ -107,6 +109,65 @@ const ClassroomActivities: React.FC = () => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   const isTablet = useMediaQuery(theme.breakpoints.between('sm', 'md'));
+
+  // const { subjectId } = useParams<{ subjectId: string }>();
+    console.log("Classroom ID:", subjectId); // Log the classroom ID to verify it's being passed correctly
+        const token: string = cookies.token;
+
+
+    const [socket, setSocket] = useState<WebSocket | null>(null);
+    const [messages, setMessages] = useState<{ senderId: number; message: string,senderType:string,timestamp:string }[]>([]);
+    const [newMessage, setNewMessage] = useState("");
+    let decodedToken: DecodedToken | null = useAuth();
+
+    useEffect( () => {
+        const fetchData = async () => {
+            const apiRequestConfig:ApiRequestConfig={
+                endpoint: 'api/chat/'+subjectId,//classroom id
+                method: 'GET',
+                headers: {
+                    "X-Authorization": token
+                }
+            };
+
+            const response = await apiService(apiRequestConfig);
+            if(response.data.success){
+                console.log("Response Data : ",response.data);
+                setMessages(response.data.data);
+            }
+        }
+
+        fetchData();
+
+        const ws = new WebSocket(`ws://localhost:8080/ws/chat?classroomId=${subjectId}&token=${token}`);
+
+        ws.onopen = () => console.log("Connected to WebSocket");
+        ws.onmessage = (event) => {
+            const msg = JSON.parse(event.data);
+            setMessages((prev) => [...prev, msg]);
+        };
+        ws.onclose = () => console.log("WebSocket closed");
+
+        setSocket(ws);
+
+        return () => {
+            ws.close();
+        };
+    }, []);
+
+    const sendMessage = (message) => {
+        if (socket && message.trim()) {
+            const messageData = {
+                senderId: decodedToken?.sub,  // Replace with logged-in user ID
+                senderType: decodedToken?.role,
+                message: message,
+                classroomId: subjectId, // Replace with actual classroom ID
+                timestamp: new Date().toISOString()
+            };
+            socket.send(JSON.stringify(messageData));
+            setNewMessage("");
+        }
+    };
 
   useEffect(() => {
     const fetchActivities = async () => {
@@ -342,6 +403,7 @@ const ClassroomActivities: React.FC = () => {
             )}
           </CardActions>
         </Card>
+        <ChatComponent currentUserId={decodedToken?.sub} currentUserType={decodedToken?.role.toLowerCase()} onSendMessage={sendMessage} messages={messages}/>
       </Grid>
     ));
   };
