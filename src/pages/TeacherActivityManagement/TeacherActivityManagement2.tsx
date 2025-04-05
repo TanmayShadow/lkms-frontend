@@ -114,6 +114,20 @@ const TeacherActivityManagement2 = () => {
       };
   }, []);
 
+  const  getLocalISODateTime = ()=> {
+    const now = new Date();
+  
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    const seconds = String(now.getSeconds()).padStart(2, '0');
+  
+    return `${year}-${month}-${day}T${hours}:${minutes}:${seconds}`;
+  }
+  
+
   const sendMessage = (message) => {
       if (socket && message.trim()) {
           const messageData = {
@@ -121,12 +135,15 @@ const TeacherActivityManagement2 = () => {
               senderType: decodedToken?.role,
               message: message,
               classroomId: subjectId, // Replace with actual classroom ID
-              timestamp: new Date().toISOString()
+              timestamp: getLocalISODateTime(),
+              senderName:decodedToken?.name
           };
           socket.send(JSON.stringify(messageData));
           setNewMessage("");
       }
   };
+
+
 
   // Fetch activities on component load
   useEffect(() => {
