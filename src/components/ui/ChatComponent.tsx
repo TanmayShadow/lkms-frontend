@@ -26,6 +26,7 @@ interface Message {
   message: string;
   senderType: string;
   timestamp: string;
+  senderName : string
 }
 
 interface ChatComponentProps {
@@ -105,12 +106,16 @@ const ChatComponent: React.FC<ChatComponentProps> = ({
   };
 
   const formatTime = (timestamp: string) => {
+    const date = new Date(timestamp);
+    if(date=="Invalid Date"){
         let month = `0${timestamp[1]}`.slice(0,2);
         let day = `0${timestamp[2]}`.slice(0,2);
         let hour = timestamp[3]%12;
         let minute = timestamp[4];
         let amPm = timestamp[3]>=12?"PM":"AM";
         return `${month}/${day}, ${hour}:${minute} ${amPm}`;
+    }
+        return date.toLocaleTimeString([], { day:'2-digit',month:'2-digit',hour: '2-digit', minute: '2-digit' });
   };
 
   return (
@@ -213,6 +218,20 @@ const ChatComponent: React.FC<ChatComponentProps> = ({
                       <Typography variant="body2">{msg.message}</Typography>
                     </MessageBubble>
                   </Box>
+                  <Box sx={{ 
+                    display: 'flex', 
+                  }}>
+                  <Typography 
+                    variant="caption" 
+                    color="text.secondary"
+                    sx={{ 
+                      ml: isCurrentUser ? 0 : 4,
+                      mr: isCurrentUser ? 4 : 0,
+                      mb: 1
+                    }}
+                  >
+                    {msg?.senderName}
+                  </Typography>
                   <Typography 
                     variant="caption" 
                     color="text.secondary"
@@ -224,6 +243,7 @@ const ChatComponent: React.FC<ChatComponentProps> = ({
                   >
                     {formatTime(msg.timestamp)}
                   </Typography>
+                  </Box>
                 </StyledMessageBox>
               );
             })
