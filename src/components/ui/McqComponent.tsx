@@ -30,6 +30,8 @@ import {
 } from '@mui/icons-material';
 import { styled } from '@mui/material/styles';
 import { useNavigate } from 'react-router-dom';
+import "../css/McqComponent.css";
+import { toast, ToastContainer } from 'react-toastify';
 
 // Types
 interface MCQQuestion {
@@ -42,6 +44,7 @@ interface ExamProps {
   mcqs: MCQQuestion[];
   timeLimit: number; // in minutes
   onSave: (answers: Record<number, number>,setExamCompleted:React.Dispatch<React.SetStateAction<boolean>>) => void;
+  isPopupOpen:boolean
 }
 
 // Styled components
@@ -64,7 +67,7 @@ const OptionCard = styled(Card)(({ theme }) => ({
   }
 }));
 
-const McqComponent: React.FC<ExamProps> = ({ mcqs, timeLimit, onSave }) => {
+const McqComponent: React.FC<ExamProps> = ({ mcqs, timeLimit, onSave, isPopupOpen}) => {
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [currentQuestion, setCurrentQuestion] = useState<number>(0);
   const [timeRemaining, setTimeRemaining] = useState<number>(timeLimit * 60);
@@ -73,6 +76,36 @@ const McqComponent: React.FC<ExamProps> = ({ mcqs, timeLimit, onSave }) => {
   
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+
+  const [isTabVisible, setIsTabVisible] = useState(true);
+  
+  const [pageChangeCount,setPageChangeCount] = useState<number>(0);
+  
+  {console.log("isPopupOpen",isPopupOpen);}
+
+    useEffect(() => {
+      if(!isPopupOpen){
+      toast.error("Test will be automaticcaly submitted if you switch the tab/window one more time");}
+        const handleVisibilityChange = () => {
+          setIsTabVisible(document.visibilityState === 'visible');
+          console.log("Visibility of page : ",isTabVisible);
+        }
+        onSave(answers,setExamCompleted); 
+        if (document.exitFullscreen)
+          document.exitFullscreen();
+        else if (document.mozCancelFullScreen)
+          document.mozCancelFullScreen();
+        else if (document.webkitExitFullscreen)
+          document.webkitExitFullscreen();
+        else if (document.msExitFullscreen)
+          document.msExitFullscreen();  
+        document.addEventListener('visibilitychange', handleVisibilityChange);
+    
+        return () => {
+          document.removeEventListener('visibilitychange', handleVisibilityChange);
+        }
+      }, []);
+
 
   // Format time as MM:SS
   const formatTime = (seconds: number): string => {
@@ -111,17 +144,17 @@ const McqComponent: React.FC<ExamProps> = ({ mcqs, timeLimit, onSave }) => {
 
   // Timer countdown effect
   useEffect(() => {
+    console.log("isPopupOpen : ",isPopupOpen);
     if (timeRemaining <= 0) {
       handleSaveExam();
       return;
     }
-
     const timer = setInterval(() => {
       setTimeRemaining(prev => prev - 1);
     }, 1000);
-
     return () => clearInterval(timer);
-  }, [timeRemaining]);
+
+  }, [timeRemaining,!isPopupOpen]);
 
   // Auto-save when time expires
   useEffect(() => {
@@ -138,7 +171,7 @@ const McqComponent: React.FC<ExamProps> = ({ mcqs, timeLimit, onSave }) => {
 
   return (
     <Container maxWidth="lg">
-      <Paper elevation={3} sx={{ py: 4, px: { xs: 2, md: 4 }, my: 2 }}>
+      <Paper elevation={3} sx={{ py: 4, px: { xs: 2, md: 4 }, my: 2 }}  id="mcqComponent">
         {/* Header */}
         <Box sx={{ mb: 4, textAlign: 'center' }}>
           <Typography variant="h4" component="h1" gutterBottom>
@@ -177,7 +210,7 @@ const McqComponent: React.FC<ExamProps> = ({ mcqs, timeLimit, onSave }) => {
 
         {/* Question Navigator */}
         <Box sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', mb: 4 }}>
-          {mcqs.map((_, index) => (
+          { mcqs.map((_, index) => (
             <QuestionNavigatorButton
               key={index}
               variant={index === currentQuestion ? "contained" : "outlined"}
@@ -192,6 +225,7 @@ const McqComponent: React.FC<ExamProps> = ({ mcqs, timeLimit, onSave }) => {
         <Divider sx={{ mb: 4 }} />
 
         {/* Question Container */}
+        {!isPopupOpen && 
         <Paper elevation={1} sx={{ p: 3, mb: 4 }}>
           <Typography variant="h6" color="primary" gutterBottom>
             Question {currentQuestion + 1}
@@ -238,6 +272,7 @@ const McqComponent: React.FC<ExamProps> = ({ mcqs, timeLimit, onSave }) => {
             </RadioGroup>
           </Box>
         </Paper>
+}
 
         {/* Navigation Buttons */}
         <Grid container spacing={2} justifyContent="space-between">
