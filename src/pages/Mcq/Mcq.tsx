@@ -7,6 +7,7 @@ import React, { useEffect, useState } from 'react'
 import { useCookies } from 'react-cookie';
 import { useNavigate, useParams } from 'react-router-dom';
 import { toast, ToastContainer } from 'react-toastify';
+import TestPopupComponent from '@/components/ui/TestPopupComponent';
 import {
     CheckCircle as CheckCircleIcon,
 } from '@mui/icons-material';
@@ -201,8 +202,50 @@ export default function Mcq() {
     const token: string = cookies.token;
     const [isTestAlreadySubmitted, setIsTestAlreadySubmitted] = useState<boolean>(false);
     const navigate = useNavigate();
+    const [isPopupOpen, setIsPopupOpen] = useState(false);
+    const [isTestStarted,setIsTestStarted] = useState(false);
+    // const [isFullScreen, setIsFullScreen] = useState(false);
+
+    const fullScreenHandler = (ele)=>{
+        let element = document.getElementById("mcqComponent");
+        console.log("Element : ",element);
+        let isFullScreen = document.fullScreenElement;
+        console.log("is full screen : ",isFullScreen);
+        // console.log("IsTestSubmitted : ",isTestSubmitted);
+        if(isFullScreen)
+        {
+            console.log("E : ",e);
+            
+            if (document.exitFullscreen)
+                document.exitFullscreen();
+              else if (document.mozCancelFullScreen)
+                document.mozCancelFullScreen();
+              else if (document.webkitExitFullscreen)
+                document.webkitExitFullscreen();
+              else if (document.msExitFullscreen)
+                document.msExitFullscreen();
+            // setIsFullScreen(true);
+            console.log("isFullScreen : ",isFullScreen);
+        }
+        else
+        {
+            if (element.requestFullscreen)
+                element.requestFullscreen();
+              else if (element.mozRequestFullScreen)
+                element.mozRequestFullScreen();
+              else if (element.webkitRequestFullscreen)
+                element.webkitRequestFullscreen(Element.ALLOW_KEYBOARD_INPUT);
+              else if (element.msRequestFullscreen)
+                element.msRequestFullscreen();
+            // setIsFullScreen(false);
+            console.log("isFullScreen : ",isFullScreen);
+        }
+        console.log("isFullScreen : ",isFullScreen);
+    }
 
     useEffect(() => {
+        // document.addEventListener('fullscreenchange',fullScreenHandler);
+        document.body.request
         // Fetch MCQs from API
         console.log('Fetching data for MCQ ID:', mcqId);
         const fetchData = async () => {
@@ -217,6 +260,7 @@ export default function Mcq() {
             if (response.success) {
                 setMcqData(response.data.data);
                 setTestTime(response.data.metadata.testTime);
+                setIsPopupOpen(true);
                 console.log('MCQ Data:', response.data.data);
             }
             else {
@@ -274,18 +318,44 @@ export default function Mcq() {
             console.log("Test Submission Failed | error:", response.message);
             toast.error(response.message);
         }
+        setIsTestSubmitted(true);
 
     };
+    
+  
+  const handleStartTest = () => {
+    console.log('Test started!');
+    fullScreenHandler(null);
+    setIsPopupOpen(false);
+    // Add your test initialization logic here
+  };
     return (
         <div>
+            <TestPopupComponent
+        open={isPopupOpen}
+        onClose={() => {
+            navigate("/home");
+            setIsPopupOpen(false);
+        } }
+        onStart={handleStartTest}
+        totalQuestions={mcqData.length}
+        totalTime={`${testTime} Minutes`}
+        rules={[
+          "1. 1 mark per question",
+          "2. Once Started, the Test Cannot Be Paused or Resumed",
+          "3. Window Switching is Not Allowed"
+        ]}
+      />
             <ThemeProvider theme={theme}>
                 <CssBaseline />
                 {
-                    mcqData.length > 0 &&
+                    mcqData.length > 0 && 
                     <McqComponent
                         mcqs={mcqData}
                         timeLimit={testTime} 
                         onSave={saveTest}
+                        isPopupOpen={isPopupOpen}
+                        id="mcqComponent"
                     />
                 }
                 {/* Completion Modal */}
