@@ -38,6 +38,7 @@ import { ApiRequestConfig } from '@/types/api.types';
 import { useNavigate, useParams } from 'react-router-dom';
 import apiService from '@/utils/apiService';
 import { useCookies } from 'react-cookie';
+import { toast, ToastContainer } from 'react-toastify';
 
 interface QuestionStats {
     totalAttempts: number;
@@ -311,6 +312,26 @@ const MCQDashboard = () => {
 
     const analytics = analyzeData();
 
+    //handle publish result
+    const handlePublishResult = async () => {
+        const apiRequestConfig: ApiRequestConfig = {
+            method: 'POST',
+            endpoint: `api/test/publishResult/${mcqId}`,
+            headers: {
+                'X-Authorization': token
+            }
+        };
+
+        const response = await apiService(apiRequestConfig);
+        if (response.success) {
+            console.log("Result published successfully:", response.data);
+            toast.success("Result published successfully!");
+        } else {
+            console.error("Error publishing result:", response.message);
+            toast.error("Error publishing result: " + response.message);
+        }
+    };
+
     // Prepare chart data
     const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#8884d8'];
 
@@ -334,6 +355,7 @@ const MCQDashboard = () => {
                         <Typography variant="subtitle1" color="text.secondary">
                             {mcqData.fileName} • Created on {mcqData.createdAt}
                         </Typography>
+                        <Button variant="outlined" onClick={handlePublishResult}>Publish Result</Button>
                         <Divider sx={{ my: 2 }} />
                     </Grid>
 
@@ -558,6 +580,15 @@ const MCQDashboard = () => {
                     </Grid>
                 </Grid>
             )}
+            <ToastContainer 
+            position="bottom-left" 
+            autoClose={3000} 
+            hideProgressBar={false} 
+            newestOnTop={false} 
+            closeOnClick rtl={false} 
+            pauseOnFocusLoss 
+            draggable 
+            pauseOnHover />
         </Box>
     );
 };
