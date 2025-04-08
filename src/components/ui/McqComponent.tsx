@@ -80,31 +80,42 @@ const McqComponent: React.FC<ExamProps> = ({ mcqs, timeLimit, onSave, isPopupOpe
   const [isTabVisible, setIsTabVisible] = useState(true);
   
   const [pageChangeCount,setPageChangeCount] = useState<number>(0);
-  
-  {console.log("isPopupOpen",isPopupOpen);}
+
+  const handleCopyAndCut = (e: ClipboardEvent<HtmlDivEvent>) => {
+    e.preventDefault();
+    toast.error("Copying is disabled during the exam.");
+  };
 
     useEffect(() => {
       if(!isPopupOpen){
-      toast.error("Test will be automaticcaly submitted if you switch the tab/window one more time");}
+        toast.error("Test will be automaticcaly submitted if you switch the tab/window");
+      }
         const handleVisibilityChange = () => {
           setIsTabVisible(document.visibilityState === 'visible');
-          console.log("Visibility of page : ",isTabVisible);
+          if(pageChangeCount>=2){
+            onSave(answers,setExamCompleted); 
+            if (document.exitFullscreen)
+              document.exitFullscreen();
+            else if (document.mozCancelFullScreen)
+              document.mozCancelFullScreen();
+            else if (document.webkitExitFullscreen)
+              document.webkitExitFullscreen();
+            else if (document.msExitFullscreen)
+              document.msExitFullscreen();  
         }
-        onSave(answers,setExamCompleted); 
-        if (document.exitFullscreen)
-          document.exitFullscreen();
-        else if (document.mozCancelFullScreen)
-          document.mozCancelFullScreen();
-        else if (document.webkitExitFullscreen)
-          document.webkitExitFullscreen();
-        else if (document.msExitFullscreen)
-          document.msExitFullscreen();  
+        else{
+          let count = pageChangeCount;
+          count++;
+          setPageChangeCount(count);
+        }
+      
+      }
         document.addEventListener('visibilitychange', handleVisibilityChange);
     
         return () => {
           document.removeEventListener('visibilitychange', handleVisibilityChange);
         }
-      }, []);
+      }, [pageChangeCount,isTabVisible]);
 
 
   // Format time as MM:SS
@@ -144,7 +155,6 @@ const McqComponent: React.FC<ExamProps> = ({ mcqs, timeLimit, onSave, isPopupOpe
 
   // Timer countdown effect
   useEffect(() => {
-    console.log("isPopupOpen : ",isPopupOpen);
     if (timeRemaining <= 0) {
       handleSaveExam();
       return;
@@ -170,8 +180,20 @@ const McqComponent: React.FC<ExamProps> = ({ mcqs, timeLimit, onSave, isPopupOpe
   const isTimeWarning = timeRemaining < 60;
 
   return (
+    <div onCopy={handleCopyAndCut} onCut={handleCopyAndCut}>
     <Container maxWidth="lg">
       <Paper elevation={3} sx={{ py: 4, px: { xs: 2, md: 4 }, my: 2 }}  id="mcqComponent">
+      <ToastContainer 
+        position="top-right" 
+        autoClose={3000} 
+        hideProgressBar={false} 
+        newestOnTop={false} 
+        closeOnClick 
+        rtl={false} 
+        pauseOnFocusLoss 
+        draggable 
+        pauseOnHover
+      />
         {/* Header */}
         <Box sx={{ mb: 4, textAlign: 'center' }}>
           <Typography variant="h4" component="h1" gutterBottom>
@@ -345,6 +367,7 @@ const McqComponent: React.FC<ExamProps> = ({ mcqs, timeLimit, onSave, isPopupOpe
         </Modal>
       </Paper>
     </Container>
+    </div>
   );
 };
 
