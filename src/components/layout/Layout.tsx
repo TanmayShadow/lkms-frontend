@@ -8,6 +8,7 @@ const Layout = () => {
 
     // Hide sidebar for login page
     const isLoginPage = location.pathname === "/login";
+    const isRegisterPage = location.pathname === "/register";
     const [mobileViewOpen, setMobileViewOpen] = useState(false);
 
     const handleToggle = () => {
@@ -16,8 +17,8 @@ const Layout = () => {
 
     return (
         <div className="app-container" style={{ display: "flex", background:"#F9FAFB" }}>
-            {!isLoginPage && <Header handleToggle={handleToggle}/>}
-            {!isLoginPage && <SideDrawer mobileViewOpen={mobileViewOpen} handleToggle={handleToggle}/>}
+            {!isLoginPage && !isRegisterPage && <Header handleToggle={handleToggle}/>}
+            {!isLoginPage && !isRegisterPage && <SideDrawer mobileViewOpen={mobileViewOpen} handleToggle={handleToggle}/>}
             <div className="content-container" style={{ flex: 1, padding: "20px", margin:"20px" }}>
                 <Outlet /> {/* This will render the pages based on the route */}
             </div>

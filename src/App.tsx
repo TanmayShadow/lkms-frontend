@@ -13,6 +13,8 @@ import TeacherActivityManagement2 from './pages/TeacherActivityManagement/Teache
 import NotFound from './pages/NotFound/NotFound';
 import TeacherClassroom from './pages/TeacherClassroom/TeacherClassroom';
 import ActivityViewer from './pages/ActivityViewer/ActivityViewer';
+import RegistrationForm from './pages/Admin/RegistrationForm';
+import RegistrationFormUpdated from './pages/Admin/RegistrationFormUpdated';
 
 export default function App() {
   return (
@@ -34,7 +36,11 @@ export default function App() {
           <Route path="/teacher" element={<Home />} />
           <Route path="/teacher/classroom/:subjectId" element={<TeacherActivityManagement2 />} />
           <Route path="/home/classroom/activity" element={<ActivityViewer activityId={1}/>}/>
+
         </Route>
+        
+        {/* Admin Registration */}
+        <Route path="/register" element={<RegistrationFormUpdated />} />
 
         {/* Default Route */}
         <Route path="*" element={<NotFound />} />
