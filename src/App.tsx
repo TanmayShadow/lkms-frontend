@@ -14,7 +14,6 @@ import NotFound from './pages/NotFound/NotFound';
 import TeacherClassroom from './pages/TeacherClassroom/TeacherClassroom';
 import ActivityViewer from './pages/ActivityViewer/ActivityViewer';
 import RegistrationForm from './pages/Admin/RegistrationForm';
-import RegistrationFormUpdated from './pages/Admin/RegistrationFormUpdated';
 
 export default function App() {
   return (
@@ -40,7 +39,7 @@ export default function App() {
         </Route>
         
         {/* Admin Registration */}
-        <Route path="/register" element={<RegistrationFormUpdated />} />
+        <Route path="/register" element={<RegistrationForm />} />
 
         {/* Default Route */}
         <Route path="*" element={<NotFound />} />
