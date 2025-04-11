@@ -11,9 +11,13 @@ import {
   Box,
   Button,
   Avatar,
+  InputAdornment,
+  Tooltip,
+  IconButton,
 } from '@mui/material';
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
-import { Organization, orgTypeOptions } from '../../../types/organization.types';
+import HelpOutlineIcon from '@mui/icons-material/HelpOutline';
+import { Organization, orgTypeOptions } from '../../../types/organization';
 
 interface BasicInfoFormProps {
   orgData: Organization;
@@ -45,28 +49,36 @@ const BasicInfoForm: React.FC<BasicInfoFormProps> = ({
   return (
     <Grid container spacing={3}>
       <Grid item xs={12}>
-        <Typography variant="h6">Basic Organization Information</Typography>
+        <Box sx={{ 
+          display: 'flex', 
+          alignItems: 'center', 
+          mb: 2, 
+          pb: 2, 
+          borderBottom: '1px solid #f0f0f0' 
+        }}>
+          <Typography variant="h6" sx={{ fontWeight: 600 }}>Basic Organization Information</Typography>
+        </Box>
       </Grid>
 
-      <Grid item xs={12} md={4}>
-        <TextField
-          required
-          fullWidth
-          label="Organization ID"
-          value={orgData.org_id}
-          onChange={(e) => onChange('org_id', e.target.value)}
-          helperText="Unique identifier for your organization"
-        />
-      </Grid>
-
-      <Grid item xs={12} md={8}>
+      <Grid item xs={12}>
         <TextField
           required
           fullWidth
           label="Organization Name"
           value={orgData.org_name}
           onChange={(e) => onChange('org_name', e.target.value)}
-          helperText="Official name of your organization"
+          placeholder="e.g., Acme Corporation"
+          InputProps={{
+            endAdornment: (
+              <InputAdornment position="end">
+                <Tooltip title="Official legal name of your organization">
+                  <IconButton edge="end">
+                    <HelpOutlineIcon fontSize="small" />
+                  </IconButton>
+                </Tooltip>
+              </InputAdornment>
+            ),
+          }}
         />
       </Grid>
 
@@ -77,7 +89,18 @@ const BasicInfoForm: React.FC<BasicInfoFormProps> = ({
           label="Organization Code"
           value={orgData.org_code}
           onChange={(e) => onChange('org_code', e.target.value)}
-          helperText="Short code or abbreviation for your organization"
+          placeholder="e.g., ACME"
+          InputProps={{
+            endAdornment: (
+              <InputAdornment position="end">
+                <Tooltip title="Short code or abbreviation for your organization (used for URLs and references)">
+                  <IconButton edge="end">
+                    <HelpOutlineIcon fontSize="small" />
+                  </IconButton>
+                </Tooltip>
+              </InputAdornment>
+            ),
+          }}
         />
       </Grid>
 
@@ -100,13 +123,15 @@ const BasicInfoForm: React.FC<BasicInfoFormProps> = ({
 
       <Grid item xs={12} md={6}>
         <TextField
-          required
           fullWidth
           label="Domain Email Suffix"
           value={orgData.domain_email_suffix}
           onChange={(e) => onChange('domain_email_suffix', e.target.value)}
-          helperText="e.g., pccoe.ac.in, company.com"
-          placeholder="yourdomain.com"
+          placeholder="e.g., company.com"
+          helperText="Users with this email domain can join your organization automatically. Leave empty if you don’t have a custom email domain."
+          InputProps={{
+            startAdornment: <InputAdornment position="start">@</InputAdornment>,
+          }}
         />
       </Grid>
 
@@ -118,70 +143,105 @@ const BasicInfoForm: React.FC<BasicInfoFormProps> = ({
           label="Admin Email"
           value={orgData.admin_email}
           onChange={(e) => onChange('admin_email', e.target.value)}
-          helperText="Primary admin email for verification"
+          placeholder="e.g., admin@company.com"
+          helperText="Email for verification and admin access"
         />
       </Grid>
 
       <Grid item xs={12}>
-        <Typography variant="subtitle1" gutterBottom>
-          Organization Logo
-        </Typography>
-        <Box
-          sx={{
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            p: 2,
-            border: '1px dashed #ccc',
-            borderRadius: 1,
-          }}
-        >
-          {orgData.logo_url ? (
-            <Box sx={{ mb: 2, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-              <Avatar
-                src={orgData.logo_url}
-                alt="Organization Logo"
-                sx={{ width: 100, height: 100, mb: 2 }}
-              />
-              <Typography variant="body2" color="textSecondary">
-                {logoFile?.name}
-              </Typography>
-              <Button 
-                size="small" 
-                onClick={() => {
-                  setLogoFile(null);
-                  onChange('logo_url', '');
-                }}
-                sx={{ mt: 1 }}
-              >
-                Remove
-              </Button>
-            </Box>
-          ) : (
-            <Box sx={{ textAlign: 'center' }}>
-              <CloudUploadIcon sx={{ fontSize: 48, color: 'text.secondary', mb: 1 }} />
-              <Typography variant="body2" color="textSecondary" gutterBottom>
-                Drag and drop or click to upload your organization logo
-              </Typography>
-              <Typography variant="caption" color="textSecondary">
-                Recommended size: 512x512px, Max 2MB
-              </Typography>
-            </Box>
-          )}
+        <Box sx={{ 
+          mt: 2, 
+          p: 3, 
+          borderRadius: 2, 
+          backgroundColor: '#f9f9f9',
+          border: '1px dashed #ccc' 
+        }}>
+          <Typography variant="subtitle1" gutterBottom fontWeight={500}>
+            Organization Logo
+          </Typography>
           
-          <Button
-            component="label"
-            variant="outlined"
-            sx={{ mt: 2 }}
-          >
-            Upload Logo
-            <input
-              type="file"
-              hidden
-              accept="image/*"
-              onChange={handleLogoChange}
-            />
-          </Button>
+          <Box sx={{ 
+            display: 'flex',
+            flexDirection: { xs: 'column', sm: 'row' },
+            alignItems: 'center',
+            gap: 3
+          }}>
+            <Box sx={{ 
+              width: { xs: '100%', sm: 150 }, 
+              height: 150, 
+              borderRadius: 2,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              backgroundColor: 'white',
+              border: '1px solid #e0e0e0',
+            }}>
+              {orgData.logo_url ? (
+                <Avatar
+                  src={orgData.logo_url}
+                  alt="Organization Logo"
+                  variant="rounded"
+                  sx={{ width: '90%', height: '90%' }}
+                />
+              ) : (
+                <Box sx={{ textAlign: 'center', color: 'text.secondary' }}>
+                  <CloudUploadIcon sx={{ fontSize: 40, mb: 1 }} />
+                  <Typography variant="caption" display="block">
+                    No logo uploaded
+                  </Typography>
+                </Box>
+              )}
+            </Box>
+            
+            <Box sx={{ flex: 1 }}>
+              <Typography variant="body2" color="textSecondary" paragraph>
+                Upload your organization logo. This will be displayed on your organization's profile and in various places across the platform.
+              </Typography>
+              
+              <Typography variant="caption" color="textSecondary" display="block" gutterBottom>
+                Recommended size: 512x512px, Max 2MB, Formats: PNG, JPG
+              </Typography>
+              
+              <Box sx={{ mt: 2, display: 'flex', gap: 2 }}>
+                <Button
+                  component="label"
+                  variant="contained"
+                  startIcon={<CloudUploadIcon />}
+                  sx={{ 
+                    background: 'linear-gradient(45deg, #667eea 30%, #764ba2 90%)',
+                    boxShadow: '0 3px 5px 2px rgba(102, 126, 234, .3)',
+                  }}
+                >
+                  Upload Logo
+                  <input
+                    type="file"
+                    hidden
+                    accept="image/*"
+                    onChange={handleLogoChange}
+                  />
+                </Button>
+                
+                {orgData.logo_url && (
+                  <Button 
+                    variant="outlined"
+                    color="error"
+                    onClick={() => {
+                      setLogoFile(null);
+                      onChange('logo_url', '');
+                    }}
+                  >
+                    Remove
+                  </Button>
+                )}
+              </Box>
+              
+              {logoFile && (
+                <Typography variant="caption" color="textSecondary" sx={{ display: 'block', mt: 1 }}>
+                  Selected file: {logoFile.name}
+                </Typography>
+              )}
+            </Box>
+          </Box>
         </Box>
       </Grid>
     </Grid>

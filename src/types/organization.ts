@@ -19,11 +19,8 @@ export interface Organization {
   }
   
   export const orgTypeOptions = [
-    { value: 'corporation', label: 'Corporation' },
-    { value: 'educational', label: 'Educational Institution' },
-    { value: 'nonprofit', label: 'Non-Profit Organization' },
-    { value: 'government', label: 'Government Agency' },
-    { value: 'healthcare', label: 'Healthcare Provider' },
-    { value: 'startup', label: 'Startup' },
+    { value: 'college', label: 'College/University' },
+    { value: 'school', label: 'School' },
+    { value: 'coaching', label: 'Coaching Center' },
     { value: 'other', label: 'Other' },
   ];
