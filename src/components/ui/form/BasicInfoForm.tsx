@@ -40,7 +40,7 @@ const BasicInfoForm: React.FC<BasicInfoFormProps> = ({
       // Create a temporary URL for preview
       const reader = new FileReader();
       reader.onload = (e) => {
-        onChange('logo_url', e.target?.result as string);
+        onChange('logoUrl', e.target?.result as string);
       };
       reader.readAsDataURL(file);
     }
@@ -65,8 +65,8 @@ const BasicInfoForm: React.FC<BasicInfoFormProps> = ({
           required
           fullWidth
           label="Organization Name"
-          value={orgData.org_name}
-          onChange={(e) => onChange('org_name', e.target.value)}
+          value={orgData.orgName}
+          onChange={(e) => onChange('orgName', e.target.value)}
           placeholder="e.g., Acme Corporation"
           InputProps={{
             endAdornment: (
@@ -87,8 +87,8 @@ const BasicInfoForm: React.FC<BasicInfoFormProps> = ({
           required
           fullWidth
           label="Organization Code"
-          value={orgData.org_code}
-          onChange={(e) => onChange('org_code', e.target.value)}
+          value={orgData.orgCode}
+          onChange={(e) => onChange('orgCode', e.target.value)}
           placeholder="e.g., ACME"
           InputProps={{
             endAdornment: (
@@ -108,9 +108,9 @@ const BasicInfoForm: React.FC<BasicInfoFormProps> = ({
         <FormControl fullWidth required>
           <InputLabel>Organization Type</InputLabel>
           <Select
-            value={orgData.org_type}
+            value={orgData.orgType}
             label="Organization Type"
-            onChange={(e) => onChange('org_type', e.target.value)}
+            onChange={(e) => onChange('orgType', e.target.value)}
           >
             {orgTypeOptions.map((option) => (
               <MenuItem key={option.value} value={option.value}>
@@ -125,8 +125,8 @@ const BasicInfoForm: React.FC<BasicInfoFormProps> = ({
         <TextField
           fullWidth
           label="Domain Email Suffix"
-          value={orgData.domain_email_suffix}
-          onChange={(e) => onChange('domain_email_suffix', e.target.value)}
+          value={orgData.domainEmailSuffix}
+          onChange={(e) => onChange('domainEmailSuffix', e.target.value)}
           placeholder="e.g., company.com"
           helperText="Users with this email domain can join your organization automatically. Leave empty if you don’t have a custom email domain."
           InputProps={{
@@ -141,8 +141,8 @@ const BasicInfoForm: React.FC<BasicInfoFormProps> = ({
           fullWidth
           type="email"
           label="Admin Email"
-          value={orgData.admin_email}
-          onChange={(e) => onChange('admin_email', e.target.value)}
+          value={orgData.adminEmail}
+          onChange={(e) => onChange('adminEmail', e.target.value)}
           placeholder="e.g., admin@company.com"
           helperText="Email for verification and admin access"
         />
@@ -176,9 +176,9 @@ const BasicInfoForm: React.FC<BasicInfoFormProps> = ({
               backgroundColor: 'white',
               border: '1px solid #e0e0e0',
             }}>
-              {orgData.logo_url ? (
+              {orgData.logoUrl ? (
                 <Avatar
-                  src={orgData.logo_url}
+                  src={orgData.logoUrl}
                   alt="Organization Logo"
                   variant="rounded"
                   sx={{ width: '90%', height: '90%' }}
@@ -221,13 +221,13 @@ const BasicInfoForm: React.FC<BasicInfoFormProps> = ({
                   />
                 </Button>
                 
-                {orgData.logo_url && (
+                {orgData.logoUrl && (
                   <Button 
                     variant="outlined"
                     color="error"
                     onClick={() => {
                       setLogoFile(null);
-                      onChange('logo_url', '');
+                      onChange('logoUrl', '');
                     }}
                   >
                     Remove
