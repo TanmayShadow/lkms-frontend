@@ -104,22 +104,22 @@ function ColorlibStepIcon(props: StepIconProps) {
 const steps = ['Basic Information', 'Contact Details', 'Subscription Details', 'Review'];
 
 const initialOrgState: Organization = {
-  org_name: '',
-  org_code: '',
-  domain_email_suffix: '',
-  admin_email: '',
-  is_verified: false,
-  contact_number: '',
+  orgName: '',
+  orgCode: '',
+  domainEmailSuffix: '',
+  adminEmail: '',
+  isVerified: false,
+  contactNumber: '',
   address: '',
-  created_at: new Date(),
-  verified_at: null,
-  logo_url: '',
-  org_type: '',
-  created_by_user_email: '',
-  org_status: 'pending',
-  org_subscription: 'free',
-  org_plan_expiry: new Date(new Date().setFullYear(new Date().getFullYear() + 1)),
-  allow_external_emails: false
+  createdAt: new Date(),
+  verifiedAt: null,
+  logoUrl: '',
+  orgType: '',
+  createdByUserEmail: '',
+  orgStatus: 'pending',
+  orgSubscription: 'free',
+  orgPlanExpiry: new Date(new Date().setFullYear(new Date().getFullYear() + 1)),
+  allowExternalEmails: false
 };
 
 const RegistrationForm: React.FC = () => {
@@ -138,43 +138,43 @@ const RegistrationForm: React.FC = () => {
     console.log("Org Data : ",JSON.stringify(orgData, null, 2));
 
     if(activeStep == 0){
-      if(!orgData.org_name || !orgData.org_code || !orgData.org_type || !orgData.admin_email){
+      if(!orgData.orgName || !orgData.orgCode || !orgData.orgType || !orgData.adminEmail){
         toast.error("Please fill all required fields.");
         return false;
       }
-      else if(!emailRegex.test(orgData.admin_email)){
+      else if(!emailRegex.test(orgData.adminEmail)){
         toast.error("Admin email is not valid.");
         return false;
       }
-      else if(orgData.domain_email_suffix.length>0 && !emailSuffixRegex.test(orgData.domain_email_suffix)){
+      else if(orgData.domainEmailSuffix.length>0 && !emailSuffixRegex.test(orgData.domainEmailSuffix)){
         toast.error("Domain email suffix is not valid.");
         return false;
       }
-      else if(orgData.domain_email_suffix.length>0 && orgData.admin_email.split('@')[1]!=orgData.domain_email_suffix){
+      else if(orgData.domainEmailSuffix.length>0 && orgData.adminEmail.split('@')[1]!=orgData.domainEmailSuffix){
           toast.error("Admin email must end with the domain email suffix.");
           return false;
       }
     }
     else if(activeStep == 1){
-      if(!orgData.contact_number || !orgData.address){
+      if(!orgData.contactNumber || !orgData.address){
         toast.error("Please fill all required fields.");
         return false;
       }
-      else if(!phoneRegex.test(orgData.contact_number) || orgData.contact_number.length<10 || (!orgData.contact_number.includes("+") && orgData.contact_number.length>10)){
+      else if(!phoneRegex.test(orgData.contactNumber) || orgData.contactNumber.length<10 || (!orgData.contactNumber.includes("+") && orgData.contactNumber.length>10)){
         toast.error("Contact number is not valid.");
         return false;
       }
-      else if(orgData.created_by_user_email.length> 0 && !emailRegex.test(orgData.created_by_user_email)){
+      else if(orgData.createdByUserEmail.length> 0 && !emailRegex.test(orgData.createdByUserEmail)){
         toast.error("Contact email is not valid.");
         return false;
       }
-      else if(orgData.created_by_user_email.length> 0 && orgData.created_by_user_email.split('@')[1]!=orgData.domain_email_suffix){
-        toast.error(`Email must end with the domain email suffix. (${orgData.domain_email_suffix})`);
+      else if(orgData.createdByUserEmail.length> 0 && orgData.createdByUserEmail.split('@')[1]!=orgData.domainEmailSuffix){
+        toast.error(`Email must end with the domain email suffix. (${orgData.domainEmailSuffix})`);
         return false;
       }
     }
     else if(activeStep == 2){
-      if(!orgData.org_subscription){
+      if(!orgData.orgSubscription){
         toast.error("Please select a subscription plan.");
         return false;
       }
@@ -226,8 +226,8 @@ const RegistrationForm: React.FC = () => {
 
   const handleReset = () => {
     setActiveStep(0);
-    setOrgData(initialOrgState);
-    setLogoFile(null);
+    // setOrgData(initialOrgState);
+    // setLogoFile(null);
     setRegistrationSuccess(null);
     setErrorMessage('');
   };

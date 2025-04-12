@@ -46,7 +46,7 @@ const SuccessRegistration: React.FC<SuccessRegistrationProps> = ({ orgData }) =>
       </Typography>
       
       <Typography variant="body1" sx={{ mb: 4 }}>
-        Your organization "{orgData.org_name}" has been registered successfully.
+        Your organization "{orgData.orgName}" has been registered successfully.
       </Typography>
       
       <Alert 
@@ -62,7 +62,7 @@ const SuccessRegistration: React.FC<SuccessRegistrationProps> = ({ orgData }) =>
         icon={<EmailIcon fontSize="inherit" />}
       >
         <Typography variant="body2">
-          <strong>Next steps:</strong> We've sent a verification email to <strong>{orgData.admin_email}</strong>.
+          <strong>Next steps:</strong> We've sent a verification email to <strong>{orgData.adminEmail}</strong>.
           Please check your inbox and click the verification link to complete the setup process.
         </Typography>
       </Alert>
@@ -87,10 +87,10 @@ const SuccessRegistration: React.FC<SuccessRegistrationProps> = ({ orgData }) =>
           alignItems: 'center',
           gap: 2
         }}>
-          {orgData.logo_url ? (
+          {orgData.logoUrl ? (
             <Avatar 
-              src={orgData.logo_url} 
-              alt={orgData.org_name}
+              src={orgData.logoUrl} 
+              alt={orgData.orgName}
               variant="rounded"
               sx={{ width: 40, height: 40 }}
             />
@@ -102,11 +102,11 @@ const SuccessRegistration: React.FC<SuccessRegistrationProps> = ({ orgData }) =>
                 height: 40,
                 bgcolor: 'rgba(255, 255, 255, 0.2)'
               }}>
-              {orgData.org_name.charAt(0).toUpperCase()}
+              {orgData.orgName.charAt(0).toUpperCase()}
             </Avatar>
           )}
           <Typography variant="h6" sx={{ fontWeight: 600 }}>
-            {orgData.org_name}
+            {orgData.orgName}
           </Typography>
         </Box>
         
@@ -117,20 +117,20 @@ const SuccessRegistration: React.FC<SuccessRegistrationProps> = ({ orgData }) =>
           
           <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
             <Typography variant="body2" color="textSecondary">Organization Code:</Typography>
-            <Typography variant="body2" fontWeight={500}>{orgData.org_code}</Typography>
+            <Typography variant="body2" fontWeight={500}>{orgData.orgCode}</Typography>
           </Box>
           
           <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
             <Typography variant="body2" color="textSecondary">Domain:</Typography>
-            <Typography variant="body2" fontWeight={500}>@{orgData.domain_email_suffix}</Typography>
+            <Typography variant="body2" fontWeight={500}>@{orgData.domainEmailSuffix}</Typography>
           </Box>
           
           <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
             <Typography variant="body2" color="textSecondary">Plan:</Typography>
             <Typography variant="body2" fontWeight={500} sx={{ 
-              color: orgData.org_subscription === 'premium' ? 'primary.main' : 'inherit' 
+              color: orgData.orgSubscription === 'premium' ? 'primary.main' : 'inherit' 
             }}>
-              {orgData.org_subscription === 'premium' ? 'Premium' : 'Free'}
+              {orgData.orgSubscription === 'premium' ? 'Premium' : 'Free'}
             </Typography>
           </Box>
           
@@ -139,7 +139,7 @@ const SuccessRegistration: React.FC<SuccessRegistrationProps> = ({ orgData }) =>
           <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <EmailIcon sx={{ mr: 1, fontSize: 16, color: 'primary.main' }} />
             <Typography variant="body2" color="primary">
-              Verification email sent to {orgData.admin_email}
+              Verification email sent to {orgData.adminEmail}
             </Typography>
           </Box>
         </Box>

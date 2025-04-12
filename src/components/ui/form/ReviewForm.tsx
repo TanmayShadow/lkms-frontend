@@ -77,10 +77,10 @@ const ReviewForm: React.FC<ReviewFormProps> = ({ orgData, logoFile }) => {
             alignItems: 'center',
             gap: 2
           }}>
-            {orgData.logo_url ? (
+            {orgData.logoUrl ? (
               <Avatar 
-                src={orgData.logo_url} 
-                alt={orgData.org_name}
+                src={orgData.logoUrl} 
+                alt={orgData.orgName}
                 variant="rounded"
                 sx={{ width: 60, height: 60 }}
               />
@@ -93,15 +93,15 @@ const ReviewForm: React.FC<ReviewFormProps> = ({ orgData, logoFile }) => {
                   bgcolor: 'rgba(255, 255, 255, 0.2)'
                 }}
               >
-                {orgData.org_name.charAt(0).toUpperCase()}
+                {orgData.orgName.charAt(0).toUpperCase()}
               </Avatar>
             )}
             <Box>
               <Typography variant="h5" sx={{ fontWeight: 600 }}>
-                {orgData.org_name}
+                {orgData.orgName}
               </Typography>
               <Typography variant="body2">
-                Code: {orgData.org_code}
+                Code: {orgData.orgCode}
               </Typography>
             </Box>
           </Box>
@@ -118,7 +118,7 @@ const ReviewForm: React.FC<ReviewFormProps> = ({ orgData, logoFile }) => {
                 </ListItemIcon>
                 <ListItemText 
                   primary="Organization Type" 
-                  secondary={orgData.org_type.charAt(0).toUpperCase() + orgData.org_type.slice(1)} 
+                  secondary={orgData.orgType.charAt(0).toUpperCase() + orgData.orgType.slice(1)} 
                 />
               </ListItem>
               
@@ -128,7 +128,7 @@ const ReviewForm: React.FC<ReviewFormProps> = ({ orgData, logoFile }) => {
                 </ListItemIcon>
                 <ListItemText 
                   primary="Domain Email Suffix" 
-                  secondary={`@${orgData.domain_email_suffix}`} 
+                  secondary={`@${orgData.domainEmailSuffix}`} 
                 />
               </ListItem>
               
@@ -140,7 +140,7 @@ const ReviewForm: React.FC<ReviewFormProps> = ({ orgData, logoFile }) => {
                   primary="Allow External Emails" 
                   secondary={
                     <>
-                      {orgData.allow_external_emails ? (
+                      {orgData.allowExternalEmails ? (
                         <Box sx={{ display: 'flex', alignItems: 'center' }}>
                           <CheckCircleIcon color="success" fontSize="small" sx={{ mr: 0.5 }} />
                           Enabled
@@ -170,18 +170,18 @@ const ReviewForm: React.FC<ReviewFormProps> = ({ orgData, logoFile }) => {
                 </ListItemIcon>
                 <ListItemText 
                   primary="Admin Email" 
-                  secondary={orgData.admin_email} 
+                  secondary={orgData.adminEmail} 
                 />
               </ListItem>
               
-              {orgData.created_by_user_email && (
+              {orgData.createdByUserEmail && (
                 <ListItem disableGutters>
                   <ListItemIcon sx={{ minWidth: 36 }}>
                     <EmailIcon color="primary" fontSize="small" />
                   </ListItemIcon>
                   <ListItemText 
                     primary="Contact Email" 
-                    secondary={orgData.created_by_user_email} 
+                    secondary={orgData.createdByUserEmail} 
                   />
                 </ListItem>
               )}
@@ -192,7 +192,7 @@ const ReviewForm: React.FC<ReviewFormProps> = ({ orgData, logoFile }) => {
                 </ListItemIcon>
                 <ListItemText 
                   primary="Contact Number" 
-                  secondary={orgData.contact_number || "Not provided"} 
+                  secondary={orgData.contactNumber || "Not provided"} 
                 />
               </ListItem>
               
@@ -223,7 +223,7 @@ const ReviewForm: React.FC<ReviewFormProps> = ({ orgData, logoFile }) => {
                 </ListItemIcon>
                 <ListItemText 
                   primary="Subscription Plan" 
-                  secondary={orgData.org_subscription.charAt(0).toUpperCase() + orgData.org_subscription.slice(1)} 
+                  secondary={orgData.orgSubscription.charAt(0).toUpperCase() + orgData.orgSubscription.slice(1)} 
                 />
               </ListItem>
               

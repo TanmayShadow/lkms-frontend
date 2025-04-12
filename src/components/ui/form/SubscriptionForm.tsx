@@ -131,20 +131,20 @@ const SubscriptionForm: React.FC<SubscriptionFormProps> = ({ orgData, onChange }
 
       <Grid item xs={12}>
         <RadioGroup
-          value={orgData.org_subscription}
-          onChange={(e) => onChange('org_subscription', e.target.value)}
+          value={orgData.orgSubscription}
+          onChange={(e) => onChange('orgSubscription', e.target.value)}
         >
           <Grid container spacing={3}>
             {subscriptionPlans.map((plan) => (
               <Grid item xs={12} md={6} key={plan.value}>
                 <Paper 
-                  elevation={orgData.org_subscription === plan.value ? 3 : 1}
+                  elevation={orgData.orgSubscription === plan.value ? 3 : 1}
                   sx={{ 
                     p: 0,
                     borderRadius: 2,
                     position: 'relative',
                     transition: 'all 0.3s ease',
-                    border: orgData.org_subscription === plan.value 
+                    border: orgData.orgSubscription === plan.value 
                       ? '2px solid #667eea' 
                       : '1px solid #e0e0e0',
                     height: '100%',
@@ -177,7 +177,7 @@ const SubscriptionForm: React.FC<SubscriptionFormProps> = ({ orgData, onChange }
                   
                   <Box sx={{ 
                     p: 3,
-                    bgcolor: orgData.org_subscription === plan.value 
+                    bgcolor: orgData.orgSubscription === plan.value 
                       ? 'rgba(102, 126, 234, 0.05)' 
                       : 'transparent'
                   }}>
@@ -228,18 +228,18 @@ const SubscriptionForm: React.FC<SubscriptionFormProps> = ({ orgData, onChange }
                     
                     <Box sx={{ mt: 3, textAlign: 'center' }}>
                       <Button 
-                        variant={orgData.org_subscription === plan.value ? "contained" : "outlined"}
+                        variant={orgData.orgSubscription === plan.value ? "contained" : "outlined"}
                         fullWidth
-                        onClick={() => onChange('org_subscription', plan.value)}
+                        onClick={() => onChange('orgSubscription', plan.value)}
                         sx={{ 
                           borderRadius: 2, 
-                          ...(orgData.org_subscription === plan.value && {
+                          ...(orgData.orgSubscription === plan.value && {
                             background: 'linear-gradient(45deg, #667eea 30%, #764ba2 90%)',
                             boxShadow: '0 3px 5px 2px rgba(102, 126, 234, .3)',
                           })
                         }}
                       >
-                        {orgData.org_subscription === plan.value ? 'Selected' : 'Select Plan'}
+                        {orgData.orgSubscription === plan.value ? 'Selected' : 'Select Plan'}
                       </Button>
                     </Box>
                   </Box>

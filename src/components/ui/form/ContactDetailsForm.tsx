@@ -44,8 +44,8 @@ const ContactDetailsForm: React.FC<ContactDetailsFormProps> = ({ orgData, onChan
           required
           fullWidth
           label="Contact Number"
-          value={orgData.contact_number}
-          onChange={(e) => onChange('contact_number', e.target.value)}
+          value={orgData.contactNumber}
+          onChange={(e) => onChange('contactNumber', e.target.value)}
           placeholder="e.g., +1 (123) 456-7890"
           InputProps={{
             startAdornment: (
@@ -62,8 +62,8 @@ const ContactDetailsForm: React.FC<ContactDetailsFormProps> = ({ orgData, onChan
           fullWidth
           type="email"
           label="Contact Email (if different from admin email)"
-          value={orgData.created_by_user_email}
-          onChange={(e) => onChange('created_by_user_email', e.target.value)}
+          value={orgData.createdByUserEmail}
+          onChange={(e) => onChange('createdByUserEmail', e.target.value)}
           placeholder="e.g., contact@company.com"
           InputProps={{
             startAdornment: (
@@ -116,8 +116,8 @@ const ContactDetailsForm: React.FC<ContactDetailsFormProps> = ({ orgData, onChan
           <FormControlLabel
             control={
               <Switch
-                checked={orgData.allow_external_emails}
-                onChange={(e) => onChange('allow_external_emails', e.target.checked)}
+                checked={orgData.allowExternalEmails}
+                onChange={(e) => onChange('allowExternalEmails', e.target.checked)}
                 color="primary"
               />
             }
@@ -126,7 +126,7 @@ const ContactDetailsForm: React.FC<ContactDetailsFormProps> = ({ orgData, onChan
           
           <Box sx={{ mt: 2 }}>
             <Typography variant="body2" color="textSecondary">
-              By default, only users with your domain email suffix (@{orgData.domain_email_suffix}) can join your organization. 
+              By default, only users with your domain email suffix (@{orgData.domainEmailSuffix}) can join your organization. 
               Enable this option to allow external email addresses to be invited.
             </Typography>
           </Box>
