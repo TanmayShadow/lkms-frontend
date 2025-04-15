@@ -1,5 +1,5 @@
 // App.tsx
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { 
   Container, 
   Paper, 
@@ -32,6 +32,8 @@ import "./Regitration.module.css";
 import { ToastContainer, toast } from 'react-toastify';
 import { ApiRequestConfig } from '@/types/api.types';
 import apiService from '@/utils/apiService';
+import backgroundDesktop from "../../assets/lkms-backrgound-desktop.png";
+
 
 // Custom styled StepConnector
 const ColorlibConnector = styled(StepConnector)(({ theme }) => ({
@@ -133,6 +135,18 @@ const RegistrationForm: React.FC = () => {
   const emailSuffixRegex = /^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
   const phoneRegex = /^\+?[0-9]{1,4}?[-. ]?\(?[0-9]{1,4}?\)?[-. ]?[0-9]{1,4}[-. ]?[0-9]{1,9}$/;
 
+  useEffect(() => {
+  console.log("Background image set to: ", backgroundDesktop);
+    document.body.style.backgroundImage = `url(${backgroundDesktop})`; 
+    document.body.style.backgroundSize = 'cover';
+    document.body.style.backgroundRepeat = 'no-repeat';
+
+    return () => {
+      // Clean up when leaving the page
+      document.body.style.background = '';
+      document.body.style.backgroundImage = '';
+    };
+  }, []);
   const handleNext = () => {
     console.log("Current step : "+ activeStep);
     console.log("Org Data : ",JSON.stringify(orgData, null, 2));

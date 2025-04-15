@@ -13,7 +13,7 @@ export interface Organization {
     orgType: string;
     createdByUserEmail: string;
     orgStatus: 'active' | 'pending' | 'suspended' | 'deleted';
-    orgSubscription: 'free' | 'basic' | 'standard' | 'premium' | 'enterprise';
+    orgSubscription: 'free' | 'basic' | 'standard' | 'premium' | 'enterprise' | 'demo';
     orgPlanExpiry: Date;
     allowExternalEmails: boolean;
   }
