@@ -1,5 +1,11 @@
-body{
+/* body{
     background-image: url('/src/assets/lkms\ backrgound\ desktop.png');
     background-repeat: no-repeat;
     background-size: cover;
-}
+} */
+
+html, body {
+    height: 100%;
+    margin: 0;
+  }
+  
