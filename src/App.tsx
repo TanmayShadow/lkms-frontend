@@ -14,6 +14,7 @@ import NotFound from './pages/NotFound/NotFound';
 import TeacherClassroom from './pages/TeacherClassroom/TeacherClassroom';
 import ActivityViewer from './pages/ActivityViewer/ActivityViewer';
 import RegistrationForm from './pages/Admin/RegistrationForm';
+import EmailValidationPage from './pages/EmailValidationPage/EmailValidationPage';
 
 export default function App() {
   return (
@@ -40,6 +41,9 @@ export default function App() {
         
         {/* Admin Registration */}
         <Route path="/register" element={<RegistrationForm />} />
+
+        {/* Email Validation */}
+        <Route path="/validate" element={<EmailValidationPage />} />
 
         {/* Default Route */}
         <Route path="*" element={<NotFound />} />
