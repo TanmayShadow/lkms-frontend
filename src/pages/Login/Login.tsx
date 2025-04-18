@@ -70,6 +70,9 @@ export default function Login() {
           if(decodedUserToken?.role.toUpperCase().includes("TEACHER")) {
             navigate("/teacher");
           }
+          else if(decodedUserToken?.role.toUpperCase().includes("ADMIN")) {
+            navigate("/admin");
+          }
           else{
             navigate("/home");
           }
