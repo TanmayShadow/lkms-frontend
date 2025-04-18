@@ -15,6 +15,7 @@ import TeacherClassroom from './pages/TeacherClassroom/TeacherClassroom';
 import ActivityViewer from './pages/ActivityViewer/ActivityViewer';
 import RegistrationForm from './pages/Admin/RegistrationForm';
 import EmailValidationPage from './pages/EmailValidationPage/EmailValidationPage';
+import AdminDashboard from './pages/AdminDashboard/AdminDashboard';
 
 export default function App() {
   return (
@@ -28,7 +29,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/home" element={<Home />} />
           <Route path="/profile" element={<Profile />} />
-          <Route path="/settings" element={<Settings />} />
+          {/* <Route path="/settings" element={<Settings />} /> */}
           <Route path="/ppt-to-mcq" element={<FileToMCQ />} />
           <Route path="/mcq/:mcqId" element={<Mcq />} />
           <Route path="/mcq/dashboard/:mcqId" element={<TestDashboard />} />
@@ -44,6 +45,9 @@ export default function App() {
 
         {/* Email Validation */}
         <Route path="/validate" element={<EmailValidationPage />} />
+
+        {/* Admin Dashboard */}
+        <Route path="/admin" element={<AdminDashboard />} />
 
         {/* Default Route */}
         <Route path="*" element={<NotFound />} />

@@ -39,6 +39,7 @@ import { ApiRequestConfig } from '@/types/api.types';
 import apiService from '@/utils/apiService';
 import StudentsBySubject from '@/components/ui/StudentsBySubject';
 import ChatComponent from '@/components/ui/ChatComponent';
+import { DecodedToken } from '@/types/auth.types';
 
 // Types
 interface ClassroomActivityModel {

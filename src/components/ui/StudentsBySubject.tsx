@@ -258,7 +258,7 @@ const StudentsBySubject: React.FC<StudentsBySubjectProps> = ({ subjectId }) => {
                 <TableCell>Student Name</TableCell>
                 <TableCell>Email</TableCell>
                 <TableCell>Semester</TableCell>
-                <TableCell>Division</TableCell>
+                {/* <TableCell>Division</TableCell> */}
               </TableRow>
             </TableHead>
             <TableBody>
@@ -268,7 +268,7 @@ const StudentsBySubject: React.FC<StudentsBySubjectProps> = ({ subjectId }) => {
                   <TableCell>{row.studentName}</TableCell>
                   <TableCell>{row.studentEmail}</TableCell>
                   <TableCell>{row.semester}</TableCell>
-                  <TableCell>{row.division}</TableCell>
+                  {/* <TableCell>{row.division}</TableCell> */}
                 </TableRow>
               ))}
             </TableBody>
