@@ -67,6 +67,7 @@ export default function Login() {
           setCookie("token", response.data.token, { path: "/", expires: d });
           const decodedUserToken =decodeToken;
           console.log("Decoded User Token: ", decodedUserToken);
+          console.log("Role ", decodedUserToken?.role);
           if(decodedUserToken?.role.toUpperCase().includes("TEACHER")) {
             navigate("/teacher");
           }

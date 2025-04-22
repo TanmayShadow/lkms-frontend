@@ -41,6 +41,10 @@ export default function Home() {
         console.log("Teacher");
         navigate("/teacher");
       }
+      else if (decodedToken2?.role.toUpperCase().includes("ADMIN")) {
+        console.log("admin");
+        navigate("/admin");
+      }
 
     }, [])
   } catch (e) {
