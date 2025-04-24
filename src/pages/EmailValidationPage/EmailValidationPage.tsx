@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useSearchParams, useNavigate } from 'react-router-dom';
+import { useSearchParams, useNavigate, useLocation } from 'react-router-dom';
 import { CircularProgress, Container, Typography, Box, Snackbar, Alert } from '@mui/material';
 import axios from 'axios';
 import { ApiRequestConfig } from '@/types/api.types';
@@ -11,14 +11,27 @@ const EmailValidationPage = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
+  const location = useLocation();
+  const currentEndpoint = location.pathname;
+  console.log(currentEndpoint);
+  let message = 'Email verified successfully! Redirecting to login...';
+  let message2 = 'Your email has been verified successfully!';
 
   useEffect(() => {
     const token = searchParams.get('token');
-
+    let endPoint='api/organization/validate';
+    if(currentEndpoint.includes('reject')) {
+      endPoint='api/user/rejectRequest';
+      message = 'Invitation Declined! Redirecting to login...';
+      message2 = 'Your invitation has been declined successfully!';
+    }
+    else if(currentEndpoint.includes('validateUser')) {
+      endPoint='api/user/validate';
+    }
     const validateEmail = async () => {
       try {
         const apiRequestConfig:ApiRequestConfig={
-            endpoint: 'api/organization/validate',
+            endpoint: endPoint,
             method: 'POST',
             body: {},
             headers: {
@@ -61,13 +74,13 @@ const EmailValidationPage = () => {
         </Box>
       ) : (
         <Typography variant="h6">
-          {success ? 'Email verified successfully! Redirecting to login...' : error}
+          {success ? message : error}
         </Typography>
       )}
 
       <Snackbar open={!!error || success} autoHideDuration={6000}>
         <Alert severity={success ? 'success' : 'error'} sx={{ width: '100%' }}>
-          {success ? 'Your email has been verified successfully!' : error}
+          {success ? message2 : error}
         </Alert>
       </Snackbar>
     </Container>

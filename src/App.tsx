@@ -45,6 +45,8 @@ export default function App() {
 
         {/* Email Validation */}
         <Route path="/validate" element={<EmailValidationPage />} />
+        <Route path="/validateUser" element={<EmailValidationPage />} />
+        <Route path="/reject" element={<EmailValidationPage />} />
 
         {/* Admin Dashboard */}
         <Route path="/admin" element={<AdminDashboard />} />
