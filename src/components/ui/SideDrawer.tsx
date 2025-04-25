@@ -19,6 +19,7 @@ import {
     Quiz,
     UploadFile,
 } from "@mui/icons-material";
+import useAuth from "@/hooks/useAuth";
 
 const drawWidth = 220;
 
@@ -28,6 +29,8 @@ type Props = {
 }
 
 function SideDrawer({ mobileViewOpen, handleToggle }: Props) {
+    const decodedUserToken = useAuth();
+    console.log("Decoded User Token: ", decodedUserToken);
     const navigate = useNavigate();
     const selectedMenuItemStyle = {
         height: "2.8rem;",
@@ -121,12 +124,16 @@ function SideDrawer({ mobileViewOpen, handleToggle }: Props) {
                     </ListItemIcon>
                     <ListItemText primary={"Find Expert"} />
                 </ListItemButton> */}
-                <ListItemButton sx={activeId === "5" ? selectedMenuItemStyle : defaultItemStyle} onClick={() => updateActiveId("5", "/ppt-to-mcq")}>
-                    <ListItemIcon sx={activeId == "5" ? { color: "#1f4fd8" } : { color: "rgb(31,41,55)" }}>
-                        {<Quiz />}
-                    </ListItemIcon>
-                    <ListItemText primary={"PPT to MCQ"} />
-                </ListItemButton>
+                {
+                    decodedUserToken?.role.toUpperCase().includes("TEACHER") 
+                    &&
+                    <ListItemButton sx={activeId === "5" ? selectedMenuItemStyle : defaultItemStyle} onClick={() => updateActiveId("5", "/ppt-to-mcq")}>
+                        <ListItemIcon sx={activeId == "5" ? { color: "#1f4fd8" } : { color: "rgb(31,41,55)" }}>
+                            {<Quiz />}
+                        </ListItemIcon>
+                        <ListItemText primary={"PPT to MCQ"} />
+                    </ListItemButton>
+                }
             </List><Divider />
             {/* <List>
                 <ListItemButton sx={{ color: "rgb(31,41,55)" }}>

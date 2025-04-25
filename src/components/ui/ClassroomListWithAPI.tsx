@@ -131,7 +131,7 @@ const SemesterClassroomList: React.FC = () => {
                         }
                     }
                 } else {
-                    setError('Failed to fetch semesters');
+                    setError('Classroom not allocated yet!');
                 }
             } catch (error) {
                 console.error('Error fetching semesters:', error);
@@ -166,7 +166,7 @@ const SemesterClassroomList: React.FC = () => {
                         setClassrooms(response.data.classrooms);
                     }
                 } else {
-                    setError('Failed to fetch classrooms');
+                    setError('Classroom not created yet!');
                 }
             } catch (error) {
                 console.error('Error fetching classrooms:', error);
@@ -244,7 +244,7 @@ const SemesterClassroomList: React.FC = () => {
                         spacing={2}
                         sx={{ textAlign: 'center' }}
                     >
-                        <Box
+                        {/* <Box
                             component="img"
                             src={selectedSemester.classTeacherImg}
                             alt={selectedSemester.teacherName}
@@ -260,7 +260,7 @@ const SemesterClassroomList: React.FC = () => {
                             variant={isSmallScreen ? "body2" : "subtitle1"}
                         >
                             Class Teacher: {selectedSemester.teacherName}
-                        </Typography>
+                        </Typography> */}
                     </Stack>
                 )}
                 {isTeacher && selectedTeacherSemester && (

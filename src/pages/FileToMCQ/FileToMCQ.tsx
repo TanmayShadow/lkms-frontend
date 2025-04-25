@@ -14,6 +14,7 @@ import { MCQ } from '@/types/mcq.types';
 import { ApiRequestConfig } from '@/types/api.types';
 import apiService from '@/utils/apiService';
 import ListingComponent from '@/components/ui/ListingComponent';
+import { useNavigate } from 'react-router-dom';
 
 // interface MCQ {
 //     id: number;
@@ -26,9 +27,13 @@ export default function FileToMCQ() {
     const [saveTrigger, setSaveTrigger] = useState<number>(1);
     const [cookies] = useCookies();
     const token: string = cookies.token;
+    const navigate = useNavigate();
     // console.log("Token : ", token);
 
     let decodedToken: DecodedToken | null = useAuth();
+    if(decodedToken==null || decodedToken?.role.toUpperCase()!="TEACHER"){
+        navigate("/home");
+    }
     // const fileInputRef = useRef<HTMLInputElement | null>(null);
     const [selectedFile, setSelectedFile] = useState<File | null>(null);
     const [isEnabled, setIsEnabled] = useState<boolean>(false);

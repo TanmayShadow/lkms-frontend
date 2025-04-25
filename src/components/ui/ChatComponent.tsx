@@ -73,6 +73,7 @@ const ChatComponent: React.FC<ChatComponentProps> = ({
   const [newMessage, setNewMessage] = useState('');
   const messageEndRef = useRef<HTMLDivElement>(null);
   const [localUnreadCount, setLocalUnreadCount] = useState(unreadCount);
+  console.log("Local Unread Count: ", localUnreadCount);
   
   // Scroll to bottom when messages change or when chat is opened
   useEffect(() => {
@@ -122,7 +123,7 @@ const ChatComponent: React.FC<ChatComponentProps> = ({
     <>
       <Box sx={{ position: 'fixed', bottom: 20, right: 20, zIndex: 1000 }}>
         <Badge badgeContent={localUnreadCount} color="error">
-          <Fab x
+          <Fab 
             color="primary" 
             onClick={toggleDrawer} 
             aria-label="chat"
