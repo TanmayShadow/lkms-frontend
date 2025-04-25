@@ -122,7 +122,7 @@ const ChatComponent: React.FC<ChatComponentProps> = ({
     <>
       <Box sx={{ position: 'fixed', bottom: 20, right: 20, zIndex: 1000 }}>
         <Badge badgeContent={localUnreadCount} color="error">
-          <Fab x
+          <Fab 
             color="primary" 
             onClick={toggleDrawer} 
             aria-label="chat"

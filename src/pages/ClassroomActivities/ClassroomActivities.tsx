@@ -41,6 +41,7 @@ import { useCookies } from 'react-cookie';
 import apiService from '@/utils/apiService';
 import { ApiRequestConfig } from "@/types/api.types";
 import ChatComponent from '@/components/ui/ChatComponent';
+import { DecodedToken } from '@/types/auth.types';
 
 // Type definitions
 interface ClassroomActivity {
@@ -116,7 +117,7 @@ const ClassroomActivities: React.FC = () => {
 
 
     const [socket, setSocket] = useState<WebSocket | null>(null);
-    const [messages, setMessages] = useState<{ senderId: number; message: string,senderType:string,timestamp:string }[]>([]);
+    const [messages, setMessages] = useState<{ senderId: number; message: string,senderType:string,timestamp:string,senderName:string }[]>([]);
     const [newMessage, setNewMessage] = useState("");
     let decodedToken: DecodedToken | null = useAuth();
 
@@ -168,7 +169,7 @@ const ClassroomActivities: React.FC = () => {
       return `${year}-${month}-${day}T${hours}:${minutes}:${seconds}`;
     }
 
-    const sendMessage = (message) => {
+    const sendMessage = (message:string) => {
         if (socket && message.trim()) {
             const messageData = {
                 senderId: decodedToken?.sub,  // Replace with logged-in user ID
@@ -363,10 +364,10 @@ const ClassroomActivities: React.FC = () => {
               color="text.secondary"
               sx={{
                 display: 'block',
-    whiteSpace: 'normal',
-    wordWrap: 'break-word', // Ensures long words break into the next line
-    overflowWrap: 'break-word', // Ensures proper text wrapping
-    maxWidth: '100%', // Adjust as needed
+                whiteSpace: 'normal',
+                wordWrap: 'break-word', // Ensures long words break into the next line
+                overflowWrap: 'break-word', // Ensures proper text wrapping
+                maxWidth: '100%', // Adjust as needed
                 cursor:activity.type=="test"?"pointer":"default",
                 color: activity.type=="test"?"#0000ff":"#333333",
                 textDecorationLine: activity.type=="test"?"underline":"none",
@@ -417,7 +418,7 @@ const ClassroomActivities: React.FC = () => {
             )}
           </CardActions>
         </Card>
-        <ChatComponent currentUserId={decodedToken?.sub} currentUserType={decodedToken?.role.toLowerCase()} onSendMessage={sendMessage} messages={messages}/>
+        {/* <ChatComponent currentUserId={Number(decodedToken?.sub)} currentUserType={decodedToken ? decodedToken?.role.toLowerCase() : ""} onSendMessage={sendMessage} messages={messages}/> */}
       </Grid>
     ));
   };
@@ -606,6 +607,8 @@ const ClassroomActivities: React.FC = () => {
       </Grid>
       
       {renderFilePreview()}
+      <ChatComponent currentUserId={Number(decodedToken?.sub)} currentUserType={decodedToken ? decodedToken?.role.toLowerCase() : ""} onSendMessage={sendMessage} messages={messages}/>
+      
     </Container>
   );
 };

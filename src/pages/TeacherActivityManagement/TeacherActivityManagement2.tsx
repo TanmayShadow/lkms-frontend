@@ -76,7 +76,7 @@ const TeacherActivityManagement2 = () => {
 
 
   const [socket, setSocket] = useState<WebSocket | null>(null);
-  const [messages, setMessages] = useState<{ senderId: number; message: string,senderType:string,timestamp:string }[]>([]);
+  const [messages, setMessages] = useState<{ senderId: number; message: string,senderType:string,timestamp:string,senderName:string }[]>([]);
   const [newMessage, setNewMessage] = useState("");
   let decodedToken: DecodedToken | null = useAuth();
 
@@ -129,7 +129,7 @@ const TeacherActivityManagement2 = () => {
   }
   
 
-  const sendMessage = (message) => {
+  const sendMessage = (message:string) => {
       if (socket && message.trim()) {
           const messageData = {
               senderId: decodedToken?.sub,  // Replace with logged-in user ID
@@ -590,7 +590,7 @@ const TeacherActivityManagement2 = () => {
         </Alert>
       </Snackbar>
       <StudentsBySubject subjectId={Number(subjectId)}/>
-      <ChatComponent currentUserId={decodedToken?.sub} currentUserType={decodedToken?.role.toLowerCase()} onSendMessage={sendMessage} messages={messages}/>
+      <ChatComponent currentUserId={Number(decodedToken?.sub)} currentUserType={decodedToken ? decodedToken?.role.toLowerCase():""} onSendMessage={sendMessage} messages={messages}/>
         
     </Box>
   );
