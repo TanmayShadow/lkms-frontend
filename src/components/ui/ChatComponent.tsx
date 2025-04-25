@@ -73,7 +73,6 @@ const ChatComponent: React.FC<ChatComponentProps> = ({
   const [newMessage, setNewMessage] = useState('');
   const messageEndRef = useRef<HTMLDivElement>(null);
   const [localUnreadCount, setLocalUnreadCount] = useState(unreadCount);
-  console.log("Local Unread Count: ", localUnreadCount);
   
   // Scroll to bottom when messages change or when chat is opened
   useEffect(() => {
