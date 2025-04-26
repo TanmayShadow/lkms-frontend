@@ -16,6 +16,7 @@ import ActivityViewer from './pages/ActivityViewer/ActivityViewer';
 import RegistrationForm from './pages/Admin/RegistrationForm';
 import EmailValidationPage from './pages/EmailValidationPage/EmailValidationPage';
 import AdminDashboard from './pages/AdminDashboard/AdminDashboard';
+import StudentProgressDashboard from './pages/StudentProgress/StudentProgressDashboard';
 
 export default function App() {
   return (
@@ -30,14 +31,18 @@ export default function App() {
           <Route path="/home" element={<Home />} />
           <Route path="/profile" element={<Profile />} />
           {/* <Route path="/settings" element={<Settings />} /> */}
+
+          {/* Teacher urls */}
           <Route path="/ppt-to-mcq" element={<FileToMCQ />} />
-          <Route path="/mcq/:mcqId" element={<Mcq />} />
           <Route path="/mcq/dashboard/:mcqId" element={<TestDashboard />} />
-          <Route path="/home/classroom/:subjectId" element={<ClassroomActivities />} />
           <Route path="/teacher" element={<Home />} />
           <Route path="/teacher/classroom/:subjectId" element={<TeacherActivityManagement2 />} />
-          <Route path="/home/classroom/activity" element={<ActivityViewer activityId={1}/>}/>
+          <Route path="/teacher/student-progress/:studentId" element={<StudentProgressDashboard />} />
 
+          {/* Student urls */}
+          <Route path="/home/classroom/:subjectId" element={<ClassroomActivities />} />
+          <Route path="/home/classroom/activity" element={<ActivityViewer activityId={1}/>}/>
+          <Route path="/mcq/:mcqId" element={<Mcq />} />
         </Route>
         
         {/* Admin Registration */}
