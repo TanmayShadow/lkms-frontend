@@ -29,6 +29,8 @@ import { ApiRequestConfig } from '@/types/api.types';
 import { useCookies } from 'react-cookie';
 import apiService from '@/utils/apiService';
 import UploadButton from './UploadButton';
+import { VisibilityOutlined } from '@mui/icons-material';
+import { useNavigate } from 'react-router-dom';
 
 
 interface Student {
@@ -52,6 +54,7 @@ interface StudentsBySubjectProps {
 }
 
 const StudentsBySubject: React.FC<StudentsBySubjectProps> = ({ subjectId }) => {
+  const navigate = useNavigate();
   const [students, setStudents] = useState<Student[]>([]);
   const [subjectStudents, setSubjectStudents] = useState<SubjectStudent[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
@@ -254,20 +257,32 @@ const StudentsBySubject: React.FC<StudentsBySubjectProps> = ({ subjectId }) => {
           <Table sx={{ minWidth: isMobile ? 300 : 650 }}>
             <TableHead>
               <TableRow>
-                <TableCell>ID</TableCell>
+                {/* <TableCell>ID</TableCell> */}
                 <TableCell>Student Name</TableCell>
                 <TableCell>Email</TableCell>
-                <TableCell>Semester</TableCell>
+                <TableCell>View Progress</TableCell>
+                {/* <TableCell>Semester</TableCell> */}
                 {/* <TableCell>Division</TableCell> */}
               </TableRow>
             </TableHead>
             <TableBody>
               {subjectStudents.map((row) => (
                 <TableRow key={row.id}>
-                  <TableCell>{row.id}</TableCell>
+                  {/* <TableCell>{row.id}</TableCell> */}
                   <TableCell>{row.studentName}</TableCell>
                   <TableCell>{row.studentEmail}</TableCell>
-                  <TableCell>{row.semester}</TableCell>
+                  <TableCell>
+                    <Button 
+                      variant="outlined" 
+                      endIcon={<VisibilityOutlined />} 
+                      onClick={()=>{
+                        navigate(`/teacher/student-progress/${row.studentId}`, { state: { studentId: row.studentId, studentName: row.studentName, subjectId: selectedSubjectId } });
+                      }}
+                    >
+                    View Progress
+                    </Button>
+                  </TableCell>
+                  {/* <TableCell>{row.semester}</TableCell> */}
                   {/* <TableCell>{row.division}</TableCell> */}
                 </TableRow>
               ))}
