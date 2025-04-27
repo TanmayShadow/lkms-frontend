@@ -56,6 +56,7 @@ interface StudentsBySubjectProps {
 const StudentsBySubject: React.FC<StudentsBySubjectProps> = ({ subjectId }) => {
   const navigate = useNavigate();
   const [students, setStudents] = useState<Student[]>([]);
+  const [allStudents, setAllStudents] = useState<Student[]>([]);
   const [subjectStudents, setSubjectStudents] = useState<SubjectStudent[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
@@ -85,6 +86,15 @@ const StudentsBySubject: React.FC<StudentsBySubjectProps> = ({ subjectId }) => {
       };
       const response = await apiService(apiRequestConfig);
       setSubjectStudents(response.data);
+      subjectStudents.map((student: SubjectStudent) => {
+        const studentData:Student = {
+          id: student.studentId,
+          fullName: student.studentName || '',
+          email: student.studentEmail || ''
+        }
+        setAllStudents((prevStudents) => [...prevStudents, studentData]);
+      }
+      );
     } catch (err) {
       setError('Failed to fetch students for this subject');
       console.error(err);
@@ -104,6 +114,7 @@ const StudentsBySubject: React.FC<StudentsBySubjectProps> = ({ subjectId }) => {
         method:"GET"
       };
       const response = await apiService(apiRequestConfig);
+      console.log("All Students : ", response.data);
       setStudents(response.data);
     } catch (err) {
       console.error('Failed to fetch all students', err);
@@ -260,7 +271,18 @@ const StudentsBySubject: React.FC<StudentsBySubjectProps> = ({ subjectId }) => {
                 {/* <TableCell>ID</TableCell> */}
                 <TableCell>Student Name</TableCell>
                 <TableCell>Email</TableCell>
-                <TableCell>View Progress</TableCell>
+                <TableCell>
+                  <Button 
+                        variant="text" 
+                        endIcon={<VisibilityOutlined />} 
+                        onClick={()=>{
+                          console.log("Students : ", allStudents);
+                          console.log("Selected Subject ID : ", selectedSubjectId);
+                          navigate(`/teacher/classroom/results/${selectedSubjectId}`, { state: { students: allStudents } });
+                        }}
+                      >View Progress (All) 
+                    </Button>
+                </TableCell>
                 {/* <TableCell>Semester</TableCell> */}
                 {/* <TableCell>Division</TableCell> */}
               </TableRow>
