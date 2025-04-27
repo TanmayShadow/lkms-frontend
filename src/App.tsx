@@ -17,6 +17,7 @@ import RegistrationForm from './pages/Admin/RegistrationForm';
 import EmailValidationPage from './pages/EmailValidationPage/EmailValidationPage';
 import AdminDashboard from './pages/AdminDashboard/AdminDashboard';
 import StudentProgressDashboard from './pages/StudentProgress/StudentProgressDashboard';
+import TestResultsDashboard from './pages/TestResultsDashboard/TestResultsDashboard';
 
 export default function App() {
   return (
@@ -38,6 +39,7 @@ export default function App() {
           <Route path="/teacher" element={<Home />} />
           <Route path="/teacher/classroom/:subjectId" element={<TeacherActivityManagement2 />} />
           <Route path="/teacher/student-progress/:studentId" element={<StudentProgressDashboard />} />
+          <Route path="/teacher/classroom/results/:subjectId" element={<TestResultsDashboard />} />
 
           {/* Student urls */}
           <Route path="/home/classroom/:subjectId" element={<ClassroomActivities />} />
