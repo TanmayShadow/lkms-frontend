@@ -86,7 +86,7 @@ const StudentsBySubject: React.FC<StudentsBySubjectProps> = ({ subjectId }) => {
       };
       const response = await apiService(apiRequestConfig);
       setSubjectStudents(response.data);
-      subjectStudents.map((student: SubjectStudent) => {
+      response.data.map((student: SubjectStudent) => {
         const studentData:Student = {
           id: student.studentId,
           fullName: student.studentName || '',
@@ -278,6 +278,7 @@ const StudentsBySubject: React.FC<StudentsBySubjectProps> = ({ subjectId }) => {
                         onClick={()=>{
                           console.log("Students : ", allStudents);
                           console.log("Selected Subject ID : ", selectedSubjectId);
+                          console.log("All Subject ID : ", allStudents);
                           navigate(`/teacher/classroom/results/${selectedSubjectId}`, { state: { students: allStudents } });
                         }}
                       >View Progress (All) 
