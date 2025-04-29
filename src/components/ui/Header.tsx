@@ -83,7 +83,8 @@ import {
   useTheme, 
   useMediaQuery,
   Menu,
-  MenuItem
+  MenuItem,
+  Button
 } from '@mui/material'
 import MenuIcon from '@mui/icons-material/Menu'
 import NotificationsOutlinedIcon from '@mui/icons-material/NotificationsOutlined';
@@ -93,6 +94,8 @@ import { AccountCircle, Logout } from '@mui/icons-material';
 import logo from "../../assets/logo.svg"
 import user_profile from "../../assets/user_profile.jpg";
 import Logo from "./Logo";
+import { useCookies } from 'react-cookie';
+import { useNavigate } from 'react-router-dom';
 
 type HeaderProps = {
     handleToggle: () => void
@@ -105,6 +108,14 @@ const Header: React.FC<HeaderProps> = ({ handleToggle }) => {
 
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
     const open = Boolean(anchorEl);
+
+    const [cookie,setCookie,removeCookie] = useCookies(["token"]);
+    const navigate = useNavigate();
+
+    const handleLogout = () => {
+        removeCookie("token", { path: "/" });
+        navigate("/login");
+    }
 
     const handleClick = (event: React.MouseEvent<HTMLElement>) => {
         setAnchorEl(event.currentTarget);
@@ -202,6 +213,23 @@ const Header: React.FC<HeaderProps> = ({ handleToggle }) => {
                     >
                         <NotificationsOutlinedIcon />
                     </IconButton>
+
+                    <Button 
+                        variant="outlined" 
+                        color="inherit" 
+                        size={isMobile ? "small" : "medium"} 
+                        onClick={() => handleLogout()}
+                        sx={{ 
+                            textTransform: 'none', 
+                            fontSize: { xs: '0.75rem', sm: '0.875rem' }, 
+                            px: { xs: 1.5, sm: 3 }, 
+                            color: 'white',
+                            backgroundColor: '#ff5858',
+                            border:"none"
+                        }}
+                    >
+                        Logout
+                    </Button>
 
                     {/* <IconButton 
                         color="inherit" 
