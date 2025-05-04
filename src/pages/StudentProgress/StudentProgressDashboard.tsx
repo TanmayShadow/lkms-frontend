@@ -1,5 +1,6 @@
 // src/components/StudentProgressDashboard.tsx
 import React, { useState, useEffect } from 'react';
+import url from '@/utils/url.constants.json';
 import { 
   Box, 
   Container, 
@@ -112,7 +113,7 @@ const StudentProgressDashboard: React.FC = () => {
             };
             
             const feedbackResponse = await axios.post(
-              'http://127.0.0.1:8000/result-feedback/',
+              `http://${url.BASE_URL}${url.AI_PATH}/result-feedback/`,
               feedbackRequest,
               {
                 headers: { 'Content-Type': 'application/json', 'X-Authorization': cookies.token }

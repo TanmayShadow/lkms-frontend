@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react'
+import url from '@/utils/url.constants.json';
 import Button from '@mui/material/Button';
 import "./FileToMCQ.module.css";
 import axios from 'axios';
@@ -67,7 +68,7 @@ export default function FileToMCQ() {
             formData.append("difficultyLevel", selectedDifficulty)
 
             try {
-                const response = await axios.post('http://127.0.0.1:8000/upload/', formData, {
+                const response = await axios.post(`http://${url.BASE_URL}${url.AI_PATH}/upload/`, formData, {
                     headers: { 'Content-Type': 'multipart/form-data', 'X-Authorization': token ? token : "" },
                     onUploadProgress: (progressEvent) => {
                         //   const percentCompleted = Math.round((progressEvent.loaded * 100) / progressEvent.total);

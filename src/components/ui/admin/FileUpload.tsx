@@ -17,6 +17,7 @@ import {
   TableRow,
   TableContainer
 } from '@mui/material';
+import { saveAs } from 'file-saver';
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import ErrorIcon from '@mui/icons-material/Error';
@@ -63,6 +64,41 @@ const FileUploader: React.FC = () => {
   const [excelFile, setExcelFile] = useState<File | undefined>(undefined);
   const [cookies] = useCookies();
   const token: string = cookies.token;
+
+  const exportEmptyTemplate = (type:string='teacher') => {
+    // Define columns with one empty row
+    let excelData = [{}];
+    if(type=='teacher'){
+      excelData = [{
+      teacher_name: '',
+      teacher_email: '',
+      teacher_phone: '',
+      experience: '',
+      img_blob: ''
+    }];
+  }
+  else{
+    excelData = [{
+      email: '',
+      name: '',
+      roll_no: ''
+    }];
+  }
+  
+    // Create worksheet and workbook
+    const ws = XLSX.utils.json_to_sheet(excelData);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, `${type} Data`);
+  
+    // Save to file
+    const excelBuffer = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+    const data = new Blob([excelBuffer], {
+      type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    });
+  
+    saveAs(data, `${type}_Data_Template.xlsx`);
+  };
+  
 
   const handleTabChange = (event: React.SyntheticEvent, newValue: number) => {
     setTabValue(newValue);
@@ -326,7 +362,6 @@ const FileUploader: React.FC = () => {
             </Typography>
             <Typography variant="body2" color="text.secondary" paragraph>
               Upload an Excel file with student data. Required columns: email, name, roll_no.
-              Optional columns: password (if not provided, will be auto-generated).
             </Typography>
           </Box>
           
@@ -412,6 +447,7 @@ const FileUploader: React.FC = () => {
               variant="outlined" 
               fullWidth
               sx={{ py: 1.5 }}
+              onClick={() => exportEmptyTemplate('teacher')}
             >
               Download Teacher Template
             </Button>
@@ -421,6 +457,7 @@ const FileUploader: React.FC = () => {
               variant="outlined" 
               fullWidth
               sx={{ py: 1.5 }}
+              onClick={() => exportEmptyTemplate('student')}
             >
               Download Student Template
             </Button>

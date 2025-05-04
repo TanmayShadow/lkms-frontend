@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import useAuth from '@/hooks/useAuth';
+import url from '@/utils/url.constants.json';
 import { 
   Box, 
   TextField, 
@@ -99,7 +100,7 @@ const TeacherActivityManagement2 = () => {
 
       fetchData();
 
-      const ws = new WebSocket(`ws://localhost:8080/ws/chat?classroomId=${subjectId}&token=${token}`);
+      const ws = new WebSocket(`ws://${url.BASE_URL}${url.SPRING_PATH}/ws/chat?classroomId=${subjectId}&token=${token}`);
 
       ws.onopen = () => console.log("Connected to WebSocket");
       ws.onmessage = (event) => {
