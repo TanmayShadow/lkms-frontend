@@ -39,6 +39,10 @@ import StudentsList from '@/components/ui/admin/StudentList';
 import TeachersList from '@/components/ui/admin/TeacherList';
 import Dashboard from '@/components/ui/admin/Dashboard';
 import Settings from '@/components/ui/admin/Settings';
+import { useCookies } from 'react-cookie';
+import { useNavigate } from 'react-router-dom';
+import useAuth from '@/hooks/useAuth';
+import { DecodedToken } from '@/types/auth.types';
 
 // Dashboard components
 
@@ -58,7 +62,13 @@ const theme = createTheme({
 
 const AdminDashboard: React.FC = () => {
   const [open, setOpen] = useState(true);
-  const [currentPage, setCurrentPage] = useState('dashboard');
+  const [currentPage, setCurrentPage] = useState('upload');
+  const [cookie,setCookie,removeCookie] = useCookies(["token"]);
+  const navigate = useNavigate();
+  const decodedToken:DecodedToken|null = useAuth();
+  if(decodedToken?.role !== "admin"){
+    navigate("/login");
+  }
   
   const handleDrawerOpen = () => {
     setOpen(true);
@@ -67,6 +77,12 @@ const AdminDashboard: React.FC = () => {
   const handleDrawerClose = () => {
     setOpen(false);
   };
+
+  
+      const handleLogout = () => {
+          removeCookie("token", { path: "/" });
+          navigate("/login");
+      }
 
   return (
     <ThemeProvider theme={theme}>
@@ -106,7 +122,7 @@ const AdminDashboard: React.FC = () => {
               <MenuIcon />
             </IconButton>
             <Typography variant="h6" noWrap component="div">
-              School Admin Dashboard
+              Admin Dashboard
             </Typography>
           </Toolbar>
         </AppBar>
@@ -136,7 +152,7 @@ const AdminDashboard: React.FC = () => {
           </Toolbar>
           <Divider />
           <List>
-            <ListItemButton onClick={() => setCurrentPage('dashboard')}>
+            {/* <ListItemButton onClick={() => setCurrentPage('dashboard')}>
               <ListItemIcon>
                 <DashboardIcon />
               </ListItemIcon>
@@ -153,7 +169,7 @@ const AdminDashboard: React.FC = () => {
                 <SchoolIcon />
               </ListItemIcon>
               <ListItemText primary="Students" />
-            </ListItemButton>
+            </ListItemButton> */}
             <ListItemButton onClick={() => setCurrentPage('upload')}>
               <ListItemIcon>
                 <UploadFileIcon />
@@ -163,13 +179,13 @@ const AdminDashboard: React.FC = () => {
           </List>
           <Divider />
           <List>
-            <ListItemButton onClick={() => setCurrentPage('settings')}>
+            {/* <ListItemButton onClick={() => setCurrentPage('settings')}>
               <ListItemIcon>
                 <SettingsIcon />
               </ListItemIcon>
               <ListItemText primary="Settings" />
-            </ListItemButton>
-            <ListItemButton >
+            </ListItemButton> */}
+            <ListItemButton onClick={() =>handleLogout()}>
               <ListItemIcon>
                 <LogoutIcon />
               </ListItemIcon>
@@ -191,10 +207,10 @@ const AdminDashboard: React.FC = () => {
         >
           <Toolbar />
           <Container maxWidth="lg" sx={{ mt: 4, mb: 4 }}>
+            {currentPage === 'upload' && <FileUploader />}
             {currentPage === 'dashboard' && <Dashboard />}
             {currentPage === 'teachers' && <TeachersList />}
             {currentPage === 'students' && <StudentsList />}
-            {currentPage === 'upload' && <FileUploader />}
             {currentPage === 'settings' && <Settings />}
           </Container>
         </Box>

@@ -1,7 +1,8 @@
 import axios, { AxiosRequestConfig } from "axios";
 import { ApiRequestConfig, ApiResponse } from "../types/api.types";
+import url from './url.constants.json';
 
-const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080';
+const BASE_URL = import.meta.env.VITE_API_URL || `${url.BASE_URL}${url.SPRING_PATH}`;
 
 export default async function apiService(ApiRequestConfig: ApiRequestConfig): Promise<ApiResponse> {
     const { endpoint, method = 'GET', body, headers } = ApiRequestConfig;

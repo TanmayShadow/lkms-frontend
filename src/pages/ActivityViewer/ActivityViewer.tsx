@@ -1,5 +1,6 @@
 // ActivityDetails.tsx
 import React, { useState, useEffect } from 'react';
+import url from '@/utils/url.constants.json';
 import {
   Container,
   Paper,
@@ -193,7 +194,7 @@ const ActivityViewer: React.FC<{ activityId: number }> = ({ activityId }) => {
             const feedbackRequest={
               "testResponses":response.data.data.testResponses
             }
-            const feedbackResponse = await axios.post('http://127.0.0.1:8000/result-feedback//', 
+            const feedbackResponse = await axios.post(`http://${url.BASE_URL}${url.AI_PATH}/result-feedback/`, 
               feedbackRequest, 
               {
                 headers: { 'Content-Type': 'application/json', 'X-Authorization': cookies.token },

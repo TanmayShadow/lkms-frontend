@@ -1,0 +1,5 @@
+{
+    "BASE_URL": "https://api.kshitijedu.com",
+    "SPRING_PATH":"/app/",
+    "AI_PATH":"/ai/"
+}
