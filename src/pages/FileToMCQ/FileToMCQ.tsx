@@ -68,7 +68,7 @@ export default function FileToMCQ() {
             formData.append("difficultyLevel", selectedDifficulty)
 
             try {
-                const response = await axios.post(`http://${url.BASE_URL}${url.AI_PATH}/upload/`, formData, {
+                const response = await axios.post(`${url.BASE_URL}${url.AI_PATH}/upload/`, formData, {
                     headers: { 'Content-Type': 'multipart/form-data', 'X-Authorization': token ? token : "" },
                     onUploadProgress: (progressEvent) => {
                         //   const percentCompleted = Math.round((progressEvent.loaded * 100) / progressEvent.total);

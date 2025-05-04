@@ -141,7 +141,7 @@ const ClassroomActivities: React.FC = () => {
 
         fetchData();
 
-        const ws = new WebSocket(`ws://${url.BASE_URL}${url.SPRING_PATH}/ws/chat?classroomId=${subjectId}&token=${token}`);
+        const ws = new WebSocket(`${url.CHAT_WEBSOCKET}/chat?classroomId=${subjectId}&token=${token}`);
 
         ws.onopen = () => console.log("Connected to WebSocket");
         ws.onmessage = (event) => {
