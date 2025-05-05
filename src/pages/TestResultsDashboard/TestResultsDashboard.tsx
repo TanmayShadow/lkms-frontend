@@ -85,7 +85,7 @@ const TestResultsDashboard: React.FC = () => {
         setLoading(true);
         
         // In a real application, you would get the subjectId from props or URL
-        const subjectId = '14';
+        const subjectId = location.pathname.split('/').pop() || '0';
         const [testResultsResponse] = await Promise.all([
           fetchTestResults(subjectId,token),
           // fetchStudents()

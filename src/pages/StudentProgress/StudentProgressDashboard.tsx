@@ -113,7 +113,7 @@ const StudentProgressDashboard: React.FC = () => {
             };
             
             const feedbackResponse = await axios.post(
-              `http://${url.BASE_URL}${url.AI_PATH}/result-feedback/`,
+              `${url.BASE_URL}${url.AI_PATH}/result-feedback/`,
               feedbackRequest,
               {
                 headers: { 'Content-Type': 'application/json', 'X-Authorization': cookies.token }

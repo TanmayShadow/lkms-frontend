@@ -194,7 +194,7 @@ const ActivityViewer: React.FC<{ activityId: number }> = ({ activityId }) => {
             const feedbackRequest={
               "testResponses":response.data.data.testResponses
             }
-            const feedbackResponse = await axios.post(`http://${url.BASE_URL}${url.AI_PATH}/result-feedback/`, 
+            const feedbackResponse = await axios.post(`${url.BASE_URL}${url.AI_PATH}/result-feedback/`, 
               feedbackRequest, 
               {
                 headers: { 'Content-Type': 'application/json', 'X-Authorization': cookies.token },
