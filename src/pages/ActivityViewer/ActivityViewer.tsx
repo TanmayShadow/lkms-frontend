@@ -194,7 +194,7 @@ const ActivityViewer: React.FC<{ activityId: number }> = ({ activityId }) => {
             const feedbackRequest={
               "testResponses":response.data.data.testResponses
             }
-            const feedbackResponse = await axios.post(`${url.BASE_URL}${url.AI_PATH}/result-feedback/`, 
+            const feedbackResponse = await axios.post(`${url.BASE_URL}${url.AI_PATH}/result-feedback`, 
               feedbackRequest, 
               {
                 headers: { 'Content-Type': 'application/json', 'X-Authorization': cookies.token },
@@ -232,6 +232,8 @@ const ActivityViewer: React.FC<{ activityId: number }> = ({ activityId }) => {
   };
 
   const renderFileViewer = (filePath: string) => {
+    console.log(`File Path: ${filePath}`);
+    if(filePath.endsWith('.pdf') || filePath.endsWith('.png') || filePath.endsWith('.jpg') || filePath.endsWith('.jpeg')){
     return (
       <Box sx={{ mt: 3 }}>
         <Paper
@@ -246,16 +248,22 @@ const ActivityViewer: React.FC<{ activityId: number }> = ({ activityId }) => {
             bgcolor: '#f5f5f5'
           }}
         >
-          <iframe
-            src={filePath}
-            width="100%"
-            height="100%"
-            style={{ border: 'none' }}
-            title="Activity Document"
-          />
+          {
+          (filePath.endsWith('.pdf') || filePath.endsWith('.png') || filePath.endsWith('.jpg') || filePath.endsWith('.jpeg')) && (
+              <iframe
+                src={filePath}
+                width="100%"
+                height="100%"
+                style={{ border: 'none' }}
+                title="Activity Document"
+              />
+          )
+          }
         </Paper>
       </Box>
     );
+  }
+  <></>
   };
 
   const renderTestResults = () => {
@@ -263,7 +271,7 @@ const ActivityViewer: React.FC<{ activityId: number }> = ({ activityId }) => {
       return (
         <Box sx={{ mt: 3, textAlign: 'center', py: 4 }}>
           <Alert severity="info" sx={{ mb: 3 }}>You haven't attempted this test yet</Alert>
-          <Button variant="contained" color="primary" size="large">
+          <Button variant="contained" color="primary" size="large" onClick={() => window.location.href = `${activity?.description}`}>
             Attempt Test Now
           </Button>
         </Box>
