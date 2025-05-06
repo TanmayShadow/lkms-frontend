@@ -26,6 +26,7 @@ import { useCookies } from 'react-cookie';
 import { useNavigate } from 'react-router-dom';
 import useAuth from '@/hooks/useAuth';
 import { DecodedToken } from '@/types/auth.types';
+import default_user from '../../assets/default_user.jpg';
 
 // Interfaces (kept the same as original)
 interface Semester {
@@ -372,9 +373,10 @@ const SemesterClassroomList: React.FC = () => {
                                         }}
                                         onClick={() => navigate(`/home/classroom/${classroom.subject_id}`)}
                                     >
+                                        {/* {{console.log("Teacher Img : ",classroom.img_blob);}} */}
                                         <Box
                                             component="img"
-                                            src={classroom.img_blob}
+                                            src={classroom.img_blob? classroom.img_blob:default_user}
                                             alt={classroom.teacher_name}
                                             sx={{
                                                 width: { xs: 80, sm: 100 },

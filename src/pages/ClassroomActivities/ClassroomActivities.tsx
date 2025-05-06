@@ -323,9 +323,6 @@ const ClassroomActivities: React.FC = () => {
             position: 'relative',
             overflow: 'visible'
           }}
-          onClick={() => {
-            navigate(`/home/classroom/activity`, {replace: true, state: activity});
-          }}
         >
           <Box
             sx={{
@@ -347,7 +344,7 @@ const ClassroomActivities: React.FC = () => {
             avatar={
               <Avatar 
                 src={activity.teacherAvatar} 
-                alt={activity.teacherName || `Teacher ${activity.teacher_id}`}
+                alt={activity.teacherName}
               >
                 {activity.teacherName ? activity.teacherName.charAt(0) : 'T'}
               </Avatar>
@@ -357,6 +354,9 @@ const ClassroomActivities: React.FC = () => {
             titleTypographyProps={{ variant: isMobile ? 'subtitle1' : 'h6' }}
             subheaderTypographyProps={{ variant: isMobile ? 'caption' : 'body2' }}
             sx={{ pt: 3 }}
+            onClick={() => {
+            navigate(`/home/classroom/activity`, {replace: true, state: activity});
+          }}
           />
           
           <CardContent sx={{ flexGrow: 1 }}>
@@ -428,7 +428,8 @@ const ClassroomActivities: React.FC = () => {
     if (!previewFile) return null;
 
     let previewContent;
-    
+    console.log("Preview File: ",previewFile);
+    console.log("Preview File Type: ",previewFile.type);
     switch (previewFile.type) {
       case 'application/pdf':
         previewContent = (
