@@ -73,7 +73,7 @@ const Dashboard: React.FC<dashboardProps> = ({teachersCount,studentsCount}) => {
               backgroundColor: '#e8f5e9',
             }}
           >
-            <Box sx={{ display: 'flex', justifyContent: 'space-betwee</Box>n' }}>
+            <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
               <Typography component="h2" variant="h6" color="primary" gutterBottom>
                 Students
               </Typography>
