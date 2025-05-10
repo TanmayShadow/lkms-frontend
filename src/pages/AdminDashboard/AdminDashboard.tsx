@@ -242,7 +242,7 @@ const AdminDashboard: React.FC = () => {
             {currentPage === 'upload' && <FileUploader />}
             {currentPage === 'dashboard' && <Dashboard teachersCount={orgData?.teachers.length} studentsCount={orgData?.students.length}/>}
             {currentPage === 'teachers' && <TeachersList teachers={orgData?.teachers} toast={toast}/>}
-            {currentPage === 'students' && <StudentsList />}
+            {currentPage === 'students' && <StudentsList studentData={orgData?.students} toast={toast}/>}
             {currentPage === 'settings' && <Settings />}
           </Container>
         </Box>

@@ -3,7 +3,7 @@ export interface students{
     userId: number;
     email: string;
     name: string;
-    roll_no: string;
+    rollNo: string;
 }
 
 export interface teachers{

@@ -23,6 +23,10 @@ import {
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 import AddIcon from '@mui/icons-material/Add';
+import { students } from '@/types/adminAllData.types';
+import { ApiRequestConfig } from '@/types/api.types';
+import apiService from '@/utils/apiService';
+import { useCookies } from 'react-cookie';
 
 // Dummy data for students
 const dummyStudents = [
@@ -38,14 +42,20 @@ const dummyStudents = [
   { id: 10, name: 'Julia Anderson', email: 'julia.a@school.edu', roll_no: 'S2023010', password: 'temp_pass890' },
 ];
 
-const StudentsList: React.FC = () => {
+interface StudentProps{
+  studentData:students[];
+  toast:any;
+}
+
+const StudentsList: React.FC<StudentProps> = ({studentData,toast}) => {
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(5);
-  const [students, setStudents] = useState(dummyStudents);
+  const [students, setStudents] = useState(studentData);
   const [openDialog, setOpenDialog] = useState(false);
   const [currentStudent, setCurrentStudent] = useState<any>(null);
   const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
   const [studentToDelete, setStudentToDelete] = useState<number | null>(null);
+  const [cookie] = useCookies();
 
   const handleChangePage = (_event: unknown, newPage: number) => {
     setPage(newPage);
@@ -57,7 +67,7 @@ const StudentsList: React.FC = () => {
   };
 
   const handleOpenDialog = (student: any = null) => {
-    setCurrentStudent(student || { name: '', email: '', roll_no: '', password: '' });
+    setCurrentStudent(student || { name: '', email: '', rollNo: '', password: '' });
     setOpenDialog(true);
   };
 
@@ -65,11 +75,11 @@ const StudentsList: React.FC = () => {
     setOpenDialog(false);
   };
 
-  const handleSaveStudent = () => {
-    if (currentStudent.id) {
+  const handleSaveStudent = async () => {
+    if (currentStudent.userId) {
       // Update existing student
       setStudents(students.map(s => 
-        s.id === currentStudent.id ? currentStudent : s
+        s.id === currentStudent.userId ? currentStudent : s
       ));
     } else {
       // Add new student
@@ -77,6 +87,36 @@ const StudentsList: React.FC = () => {
         ...currentStudent,
         id: Math.max(...students.map(s => s.id)) + 1
       };
+      if(newStudent.name === "" || newStudent.roleNo === "" || newStudent.email === "") {
+              toast.error("Please fill all the fields!");
+              return;
+            }
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(newStudent.email)) {
+              toast.error("Please enter a valid email address!");
+              return;
+            }
+            if(isNaN(newStudent.rollNo)){
+              toast.error("Please enter a valid roll number!");
+              return;
+            }
+            const apiRequestConfig: ApiRequestConfig = {
+              endpoint: 'api/organization/student',
+              method: 'POST',
+              body: newStudent,
+              headers: {
+                "X-Authorization": `${cookie.token}`,
+              }
+            };
+            const response = await apiService(apiRequestConfig);
+            if(response.status !== 201) {
+              console.error("Error adding teacher:", response.data.message);
+              toast.error("Error adding teacher:", response.data.message);
+              return;
+            }
+            newStudent.userId = response.data.data.id;
+            console.log("New Student:", newStudent);
+            toast.success("Student added successfully!");
       setStudents([...students, newStudent]);
     }
     setOpenDialog(false);
@@ -87,8 +127,21 @@ const StudentsList: React.FC = () => {
     setDeleteConfirmOpen(true);
   };
 
-  const handleDeleteStudent = () => {
+  const handleDeleteStudent = async () => {
     if (studentToDelete) {
+      const apiRequestConfig: ApiRequestConfig = {
+              endpoint: `api/organization/student/${studentToDelete}`,
+              method: 'DELETE',
+              headers: {
+                "X-Authorization": `${cookie.token}`,
+              }
+            };
+            const response = await apiService(apiRequestConfig);
+            if(response.status !== 200) {
+              console.error("Error deleting teacher:", response.data.message);
+              return;
+            }
+            console.log("Teacher deleted successfully:", response.data.message);
       setStudents(students.filter(s => s.id !== studentToDelete));
     }
     setDeleteConfirmOpen(false);
@@ -127,7 +180,6 @@ const StudentsList: React.FC = () => {
                 <TableCell>Name</TableCell>
                 <TableCell>Email</TableCell>
                 <TableCell>Roll Number</TableCell>
-                <TableCell>Password</TableCell>
                 <TableCell align="right">Actions</TableCell>
               </TableRow>
             </TableHead>
@@ -135,26 +187,23 @@ const StudentsList: React.FC = () => {
               {students
                 .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
                 .map((student) => (
-                  <TableRow hover key={student.id}>
+                  <TableRow hover key={student.userId}>
                     <TableCell component="th" scope="row">
-                      {student.id}
+                      {student.userId}
                     </TableCell>
                     <TableCell>{student.name}</TableCell>
                     <TableCell>{student.email}</TableCell>
-                    <TableCell>{student.roll_no}</TableCell>
-                    <TableCell>
-                      {student.password.replace(/./g, '•')}
-                    </TableCell>
+                    <TableCell>{student.rollNo}</TableCell>
                     <TableCell align="right">
-                      <IconButton 
+                      {/* <IconButton 
                         color="primary"
                         onClick={() => handleOpenDialog(student)}
                       >
                         <EditIcon />
-                      </IconButton>
+                      </IconButton> */}
                       <IconButton 
                         color="error"
-                        onClick={() => handleDeleteConfirm(student.id)}
+                        onClick={() => handleDeleteConfirm(student.userId)}
                       >
                         <DeleteIcon />
                       </IconButton>
@@ -205,12 +254,13 @@ const StudentsList: React.FC = () => {
               <TextField
                 fullWidth
                 label="Roll Number"
-                name="roll_no"
-                value={currentStudent?.roll_no || ''}
+                name="rollNo"
+                type="number"
+                value={currentStudent?.rollNo || ''}
                 onChange={handleInputChange}
               />
             </Grid>
-            <Grid item xs={12} sm={6}>
+            {/* <Grid item xs={12} sm={6}>
               <TextField
                 fullWidth
                 label="Password"
@@ -219,7 +269,7 @@ const StudentsList: React.FC = () => {
                 value={currentStudent?.password || ''}
                 onChange={handleInputChange}
               />
-            </Grid>
+            </Grid> */}
           </Grid>
         </DialogContent>
         <DialogActions>
