@@ -13,13 +13,18 @@ import SchoolIcon from '@mui/icons-material/School';
 import EventNoteIcon from '@mui/icons-material/EventNote';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 
-const Dashboard: React.FC = () => {
+interface dashboardProps{
+  teachersCount: number;
+  studentsCount: number;
+}
+
+const Dashboard: React.FC<dashboardProps> = ({teachersCount,studentsCount}) => {
   // Dummy data for dashboard stats
   const stats = {
-    totalTeachers: 32,
-    totalStudents: 450,
-    pendingAccounts: 8,
-    activeCourses: 24
+    totalTeachers: teachersCount,
+    totalStudents: studentsCount,
+    // pendingAccounts: 8,
+    // activeCourses: 24
   };
   console.log('Dashboard stats:', stats);
 
@@ -83,7 +88,7 @@ const Dashboard: React.FC = () => {
           </Paper>
         </Grid>
         
-        <Grid item xs={12} sm={6} md={3}>
+        {/* <Grid item xs={12} sm={6} md={3}>
           <Paper
             elevation={3}
             sx={{
@@ -107,9 +112,9 @@ const Dashboard: React.FC = () => {
               Accounts awaiting activation
             </Typography>
           </Paper>
-        </Grid>
+        </Grid> */}
         
-        <Grid item xs={12} sm={6} md={3}>
+        {/* <Grid item xs={12} sm={6} md={3}>
           <Paper
             elevation={3}
             sx={{
@@ -133,7 +138,7 @@ const Dashboard: React.FC = () => {
               Active courses
             </Typography>
           </Paper>
-        </Grid>
+        </Grid> */}
 
         {/* Recent activity chart */}
         <Grid item xs={12} md={8}>
@@ -172,7 +177,7 @@ const Dashboard: React.FC = () => {
               Recent Notifications
             </Typography>
             <Box sx={{ mt: 2 }}>
-              <Typography variant="body2" gutterBottom>
+              {/* <Typography variant="body2" gutterBottom>
                 • 5 new student accounts created
               </Typography>
               <Typography variant="body2" gutterBottom>
@@ -186,7 +191,7 @@ const Dashboard: React.FC = () => {
               </Typography>
               <Typography variant="body2" gutterBottom>
                 • New semester registration opened
-              </Typography>
+              </Typography> */}
             </Box>
           </Paper>
         </Grid>

@@ -24,6 +24,11 @@ import {
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 import AddIcon from '@mui/icons-material/Add';
+import { teachers } from '@/types/adminAllData.types';
+import { ApiRequestConfig } from '@/types/api.types';
+import { useCookies } from 'react-cookie';
+import apiService from '@/utils/apiService';
+import {toast } from 'react-toastify';
 
 // Dummy data for teachers
 const dummyTeachers = [
@@ -37,14 +42,20 @@ const dummyTeachers = [
   { id: 8, name: 'Jennifer Moore', experience: '6 years', phone: '555-111-2222', email: 'j.moore@school.edu', imgUrl: 'https://randomuser.me/api/portraits/women/8.jpg' },
 ];
 
-const TeachersList: React.FC = () => {
+interface TeachersListProps {
+  teachers: teachers[];
+  toast:toast;
+}
+
+const TeachersList: React.FC<TeachersListProps> = ({teachers,toast}) => {
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(5);
-  const [teachers, setTeachers] = useState(dummyTeachers);
+  const [teachersData, setTeachersData] = useState(teachers);
   const [openDialog, setOpenDialog] = useState(false);
   const [currentTeacher, setCurrentTeacher] = useState<any>(null);
   const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
   const [teacherToDelete, setTeacherToDelete] = useState<number | null>(null);
+  const [cookie] = useCookies();
 
   const handleChangePage = (event: unknown, newPage: number) => {
     setPage(newPage);
@@ -56,7 +67,7 @@ const TeachersList: React.FC = () => {
   };
 
   const handleOpenDialog = (teacher: any = null) => {
-    setCurrentTeacher(teacher || { name: '', experience: '', phone: '', email: '', imgUrl: '' });
+    setCurrentTeacher(teacher || { teacherName: '', experience: '', teacherPhone: '', teacherEmail: '', imgBlob: '' });
     setOpenDialog(true);
   };
 
@@ -64,19 +75,50 @@ const TeachersList: React.FC = () => {
     setOpenDialog(false);
   };
 
-  const handleSaveTeacher = () => {
+  const handleSaveTeacher = async () => {
     if (currentTeacher.id) {
       // Update existing teacher
-      setTeachers(teachers.map(t => 
+      setTeachersData(teachersData.map(t => 
         t.id === currentTeacher.id ? currentTeacher : t
       ));
     } else {
       // Add new teacher
       const newTeacher = {
         ...currentTeacher,
-        id: Math.max(...teachers.map(t => t.id)) + 1
+        id: Math.max(...teachersData.map(t => t.id)) + 1
       };
-      setTeachers([...teachers, newTeacher]);
+      if(newTeacher.teacherName === "" || newTeacher.teacherPhone === "" || newTeacher.teacherEmail === "") {
+        toast.error("Please fill all the fields!");
+        return;
+      }
+      const phoneRegex = /^[0-9]{10,15}$/;
+      if (!phoneRegex.test(newTeacher.teacherPhone)) {
+        toast.error("Please enter a valid phone number!");
+        return;
+      }
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(newTeacher.teacherEmail)) {
+        toast.error("Please enter a valid email address!");
+        return;
+      }
+      const apiRequestConfig: ApiRequestConfig = {
+        endpoint: 'api/organization/teacher',
+        method: 'POST',
+        body: newTeacher,
+        headers: {
+          "X-Authorization": `${cookie.token}`,
+        }
+      };
+      const response = await apiService(apiRequestConfig);
+      if(response.status !== 201) {
+        console.error("Error adding teacher:", response.data.message);
+        toast.error("Error adding teacher:", response.data.message);
+        return;
+      }
+      newTeacher.id = response.data.data.id;
+      console.log("New Teacher:", newTeacher);
+      toast.success("Teacher added successfully!");
+      setTeachersData([...teachersData, newTeacher]);
     }
     setOpenDialog(false);
   };
@@ -86,9 +128,23 @@ const TeachersList: React.FC = () => {
     setDeleteConfirmOpen(true);
   };
 
-  const handleDeleteTeacher = () => {
+  const handleDeleteTeacher = async () => {
     if (teacherToDelete) {
-      setTeachers(teachers.filter(t => t.id !== teacherToDelete));
+      // Delete teacher
+      const apiRequestConfig: ApiRequestConfig = {
+        endpoint: `api/organization/teacher/${teacherToDelete}`,
+        method: 'DELETE',
+        headers: {
+          "X-Authorization": `${cookie.token}`,
+        }
+      };
+      const response = await apiService(apiRequestConfig);
+      if(response.status !== 200) {
+        console.error("Error deleting teacher:", response.data.message);
+        return;
+      }
+      console.log("Teacher deleted successfully:", response.data.message);
+      setTeachersData(teachersData.filter(t => t.id !== teacherToDelete));
     }
     setDeleteConfirmOpen(false);
   };
@@ -131,7 +187,7 @@ const TeachersList: React.FC = () => {
               </TableRow>
             </TableHead>
             <TableBody>
-              {teachers
+              {teachersData
                 .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
                 .map((teacher) => (
                   <TableRow hover key={teacher.id}>
@@ -141,23 +197,23 @@ const TeachersList: React.FC = () => {
                     <TableCell>
                       <Box sx={{ display: 'flex', alignItems: 'center' }}>
                         <Avatar 
-                          src={teacher.imgUrl || undefined} 
-                          alt={teacher.name}
+                          src={teacher.imgBlob || undefined} 
+                          alt={teacher.teacherName}
                           sx={{ mr: 2 }}
                         />
-                        {teacher.name}
+                        {teacher.teacherName}
                       </Box>
                     </TableCell>
                     <TableCell>{teacher.experience || 'N/A'}</TableCell>
-                    <TableCell>{teacher.phone}</TableCell>
-                    <TableCell>{teacher.email}</TableCell>
+                    <TableCell>{teacher.teacherPhone}</TableCell>
+                    <TableCell>{teacher.teacherEmail}</TableCell>
                     <TableCell align="right">
-                      <IconButton 
+                      {/* <IconButton 
                         color="primary"
                         onClick={() => handleOpenDialog(teacher)}
                       >
                         <EditIcon />
-                      </IconButton>
+                      </IconButton> */}
                       <IconButton 
                         color="error"
                         onClick={() => handleDeleteConfirm(teacher.id)}
@@ -173,7 +229,7 @@ const TeachersList: React.FC = () => {
         <TablePagination
           rowsPerPageOptions={[5, 10, 25]}
           component="div"
-          count={teachers.length}
+          count={teachersData.length}
           rowsPerPage={rowsPerPage}
           page={page}
           onPageChange={handleChangePage}
@@ -192,8 +248,8 @@ const TeachersList: React.FC = () => {
               <TextField
                 fullWidth
                 label="Name"
-                name="name"
-                value={currentTeacher?.name || ''}
+                name="teacherName"
+                value={currentTeacher?.teacherName || ''}
                 onChange={handleInputChange}
               />
             </Grid>
@@ -202,6 +258,7 @@ const TeachersList: React.FC = () => {
                 fullWidth
                 label="Experience"
                 name="experience"
+                type="number"
                 value={currentTeacher?.experience || ''}
                 onChange={handleInputChange}
                 placeholder="e.g. 5 years"
@@ -211,8 +268,9 @@ const TeachersList: React.FC = () => {
               <TextField
                 fullWidth
                 label="Phone"
-                name="phone"
-                value={currentTeacher?.phone || ''}
+                name="teacherPhone"
+                type="tel"
+                value={currentTeacher?.teacherPhone || ''}
                 onChange={handleInputChange}
               />
             </Grid>
@@ -220,9 +278,9 @@ const TeachersList: React.FC = () => {
               <TextField
                 fullWidth
                 label="Email"
-                name="email"
+                name="teacherEmail"
                 type="email"
-                value={currentTeacher?.email || ''}
+                value={currentTeacher?.teacherEmail || ''}
                 onChange={handleInputChange}
               />
             </Grid>
@@ -230,8 +288,9 @@ const TeachersList: React.FC = () => {
               <TextField
                 fullWidth
                 label="Profile Image URL"
-                name="imgUrl"
-                value={currentTeacher?.imgUrl || ''}
+                name="imgBlob"
+                type="url"
+                value={currentTeacher?.imgBlob || ''}
                 onChange={handleInputChange}
                 placeholder="https://example.com/image.jpg"
               />
