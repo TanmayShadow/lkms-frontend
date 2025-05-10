@@ -43,6 +43,10 @@ import { useCookies } from 'react-cookie';
 import { useNavigate } from 'react-router-dom';
 import useAuth from '@/hooks/useAuth';
 import { DecodedToken } from '@/types/auth.types';
+import { orgData } from '@/types/adminAllData.types';
+import { ApiRequestConfig } from '@/types/api.types';
+import apiService from '@/utils/apiService';
+import { ToastContainer, toast } from 'react-toastify';
 
 // Dashboard components
 
@@ -61,14 +65,42 @@ const theme = createTheme({
 });
 
 const AdminDashboard: React.FC = () => {
+  const [orgData, setOrgData] = useState<orgData | null>(null);
   const [open, setOpen] = useState(true);
-  const [currentPage, setCurrentPage] = useState('upload');
+  const [currentPage, setCurrentPage] = useState('dashboard');
   const [cookie,setCookie,removeCookie] = useCookies(["token"]);
   const navigate = useNavigate();
   const decodedToken:DecodedToken|null = useAuth();
-  if(decodedToken?.role !== "admin"){
+  if(decodedToken?.role?.toLowerCase() !== "admin"){
+    console.log("Decoded token role:", decodedToken?.role);
     navigate("/login");
   }
+
+  useEffect(() => {
+    // Fetch organization data from the API or local storage
+    const fetchOrgData = async () => {
+      try {
+        const apiRequestConfig: ApiRequestConfig = {
+          endpoint: 'api/organization/allData',
+          method: 'GET',  
+          headers: {
+            "X-Authorization": `${cookie.token}`,
+          }
+        };
+        const response = await apiService(apiRequestConfig);
+        if (response.status !== 200) {
+          throw new Error('Failed to fetch organization data');
+        }
+        console.log("Organization data:", response.data);
+        setOrgData(response.data.data);
+      } catch (error) {
+        console.error('Error fetching organization data:', error);
+      }
+    };
+
+    fetchOrgData();
+  }, []);
+
   
   const handleDrawerOpen = () => {
     setOpen(true);
@@ -152,7 +184,7 @@ const AdminDashboard: React.FC = () => {
           </Toolbar>
           <Divider />
           <List>
-            {/* <ListItemButton onClick={() => setCurrentPage('dashboard')}>
+            <ListItemButton onClick={() => setCurrentPage('dashboard')}>
               <ListItemIcon>
                 <DashboardIcon />
               </ListItemIcon>
@@ -169,7 +201,7 @@ const AdminDashboard: React.FC = () => {
                 <SchoolIcon />
               </ListItemIcon>
               <ListItemText primary="Students" />
-            </ListItemButton> */}
+            </ListItemButton>
             <ListItemButton onClick={() => setCurrentPage('upload')}>
               <ListItemIcon>
                 <UploadFileIcon />
@@ -208,13 +240,25 @@ const AdminDashboard: React.FC = () => {
           <Toolbar />
           <Container maxWidth="lg" sx={{ mt: 4, mb: 4 }}>
             {currentPage === 'upload' && <FileUploader />}
-            {currentPage === 'dashboard' && <Dashboard />}
-            {currentPage === 'teachers' && <TeachersList />}
+            {currentPage === 'dashboard' && <Dashboard teachersCount={orgData?.teachers.length} studentsCount={orgData?.students.length}/>}
+            {currentPage === 'teachers' && <TeachersList teachers={orgData?.teachers} toast={toast}/>}
             {currentPage === 'students' && <StudentsList />}
             {currentPage === 'settings' && <Settings />}
           </Container>
         </Box>
       </Box>
+      <ToastContainer
+              position="bottom-left"
+              autoClose={5000}
+              hideProgressBar={false}
+              newestOnTop={false}
+              closeOnClick={false}
+              rtl={false}
+              pauseOnFocusLoss
+              draggable
+              pauseOnHover
+              theme="light"
+      />
     </ThemeProvider>
   );
 };

@@ -1,6 +1,6 @@
 {
-    "BASE_URL": "https://api.kshitijedu.com",
-    "SPRING_PATH":"/app/",
-    "AI_PATH":"/ai/",
-    "CHAT_WEBSOCKET":"wss://api.kshitijedu.com/app/ws"
+    "BASE_URL": "http://localhost",
+    "SPRING_PATH":":8080",
+    "AI_PATH":":8000",
+    "CHAT_WEBSOCKET":"ws://localhost:8080/ws"
 }
