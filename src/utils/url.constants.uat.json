@@ -1,0 +1,6 @@
+{
+    "BASE_URL": "http://localhost",
+    "SPRING_PATH":":8080",
+    "AI_PATH":":8000",
+    "CHAT_WEBSOCKET":"ws://localhost:8080/ws"
+}

@@ -44,7 +44,7 @@ const dummyTeachers = [
 
 interface TeachersListProps {
   teachers: teachers[];
-  toast:toast;
+  toast:any;
 }
 
 const TeachersList: React.FC<TeachersListProps> = ({teachers,toast}) => {
