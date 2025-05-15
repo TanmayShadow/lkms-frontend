@@ -19,7 +19,6 @@ import AdminDashboard from './pages/AdminDashboard/AdminDashboard';
 import StudentProgressDashboard from './pages/StudentProgress/StudentProgressDashboard';
 import TestResultsDashboard from './pages/TestResultsDashboard/TestResultsDashboard';
 import LearningPathPage from './pages/LearningPath/LearningPathPage';
-import ResearchPapersPage from './pages/ResearchPaper/ResearchPaperPage';
 import ResearchHubPage from './pages/ResearchPaper/ResearchHubPage';
 
 export default function App() {

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, Typography, useMediaQuery, useTheme } from '@mui/material';
+import { Avatar, Box, Typography, useMediaQuery, useTheme } from '@mui/material';
 import logo from "../../assets/logo.svg";
 import kshitij from "../../assets/kshitij-removebg-preview.png"; // Ensure the correct path
 
@@ -18,7 +18,12 @@ const Logo = () => {
                 py: 1 // Add vertical padding
             }}
         >
-            <Box 
+            <Avatar
+  alt="Kshitij"
+  src={kshitij}
+  sx={{ width: 50, height: 50, backgroundColor:'white', padding:'1px' }}
+/>
+            {/* <Box 
                 component="img"
                 src={kshitij}   
                 alt="Kshitij"
@@ -31,7 +36,7 @@ const Logo = () => {
                     p: 0, // Remove padding
                     m: 0 // Remove margin
                 }}
-            />
+            /> */}
             <Typography 
                 variant="h5" 
                 sx={{ 

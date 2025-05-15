@@ -16,6 +16,7 @@ import { ApiRequestConfig } from '../../types/api.types';
 import apiService from '../../utils/apiService';
 import { useNavigate } from 'react-router-dom';
 import useAuth from '@/hooks/useAuth';
+import kshitij from "../../assets/Knowledge.gif"; // Ensure the correct path
 
 export default function Login() {
 
@@ -96,7 +97,8 @@ export default function Login() {
       <MDBRow>
 
         <MDBCol col='10' md='6'>
-          <img src="https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-login-form/draw2.svg" className="img-fluid" alt="Phone image" />
+          {/* <img src="https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-login-form/draw2.svg" className="img-fluid" alt="Phone image" /> */}
+          <img src={kshitij} className="img-fluid" alt="Phone image" />
         </MDBCol>
 
         <MDBCol col='4' md='6'>
@@ -166,9 +168,9 @@ export default function Login() {
           <FormControl sx={{ m: 1, width: '45ch' }} variant="outlined">
             <MDBCheckbox name='flexCheck' onClick={() => setIsRememberMeChecked(!isRememberMeChecked)} value='rememberMe' id='flexCheckDefault' label='Remember me' defaultChecked={isRememberMeChecked} />
           </FormControl>
-          <FormControl sx={{ m: 1, width: '45ch' }} variant="outlined">
+          {/* <FormControl sx={{ m: 1, width: '45ch' }} variant="outlined">
             <a href="!#">Forgot password?</a>
-          </FormControl>
+          </FormControl> */}
           <FormControl sx={{ m: 1, width: '45ch' }} variant="outlined">
             <Button variant="contained" onClick={() => { loginHandle() }} loading={isLoginClicked}>Login</Button>
           </FormControl>
