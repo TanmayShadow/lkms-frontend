@@ -20,6 +20,9 @@ import {
     UploadFile,
 } from "@mui/icons-material";
 import useAuth from "@/hooks/useAuth";
+import LearningPathPage from "@/pages/LearningPath/LearningPathPage";
+import SchoolIcon from '@mui/icons-material/School';
+import ScienceIcon from '@mui/icons-material/Science';
 
 const drawWidth = 220;
 
@@ -63,15 +66,15 @@ function SideDrawer({ mobileViewOpen, handleToggle }: Props) {
             case "/home":
                 setActiveId("1")
                 break;
-            case "/free-certification":
-                setActiveId("2")
-                break;
-            case "/quick-learn":
+            // case "/free-certification":
+            //     setActiveId("2")
+            //     break;
+            case "/learning-path":
                 setActiveId("3")
                 break;
-            // case "/find-expert":
-            //     setActiveId("4")
-            //     break;
+            case "/research":
+                setActiveId("4")
+                break;
             case "/ppt-to-mcq":
                 setActiveId("5")
                 break;
@@ -101,7 +104,7 @@ function SideDrawer({ mobileViewOpen, handleToggle }: Props) {
                     </ListItemIcon>
                     <ListItemText primary={"Home"} />
                 </ListItemButton>
-                <ListItemButton sx={activeId === "2" ? selectedMenuItemStyle : defaultItemStyle} onClick={() => 
+                {/* <ListItemButton sx={activeId === "2" ? selectedMenuItemStyle : defaultItemStyle} onClick={() => 
                 // updateActiveId("2", "/free-certificate")
 
                 {window.location.href= "https://airstotle.streamlit.app";}
@@ -111,19 +114,27 @@ function SideDrawer({ mobileViewOpen, handleToggle }: Props) {
                         {<CollectionsBookmark />}
                     </ListItemIcon>
                     <ListItemText primary={"Free Certification"} />
-                </ListItemButton>
-                {/* <ListItemButton sx={activeId === "3" ? selectedMenuItemStyle : defaultItemStyle} onClick={() => updateActiveId("3", "/quick-learn")}>
-                    <ListItemIcon sx={activeId == "3" ? { color: "#1f4fd8" } : { color: "rgb(31,41,55)" }}>
-                        {<UploadFile />}
-                    </ListItemIcon>
-                    <ListItemText primary={"Quick Learn"} />
                 </ListItemButton> */}
-                {/* <ListItemButton sx={activeId === "4" ? selectedMenuItemStyle : defaultItemStyle} onClick={() => updateActiveId("4", "/find-expert")}>
+                {
+                    (decodedUserToken?.plan.toUpperCase().includes("DEMO") || decodedUserToken?.plan.toUpperCase().includes("PREMIUM"))
+                    &&
+                    <ListItemButton sx={activeId === "3" ? selectedMenuItemStyle : defaultItemStyle} onClick={() => updateActiveId("3", "/learning-path")}>
+                        <ListItemIcon sx={activeId == "3" ? { color: "#1f4fd8" } : { color: "rgb(31,41,55)" }}>
+                            {<SchoolIcon/>}
+                        </ListItemIcon>
+                        <ListItemText primary={"Learning Path"} />
+                    </ListItemButton>
+            }
+            {
+                (decodedUserToken?.plan.toUpperCase().includes("DEMO") || decodedUserToken?.plan.toUpperCase().includes("PREMIUM"))
+                    &&
+                <ListItemButton sx={activeId === "4" ? selectedMenuItemStyle : defaultItemStyle} onClick={() => updateActiveId("4", "/research")}>
                     <ListItemIcon sx={activeId == "4" ? { color: "#1f4fd8" } : { color: "rgb(31,41,55)" }}>
-                        {<Edit />}
+                        {<ScienceIcon />}
                     </ListItemIcon>
-                    <ListItemText primary={"Find Expert"} />
-                </ListItemButton> */}
+                    <ListItemText primary={"Research Hub"} />
+                </ListItemButton>
+        }
                 {
                     decodedUserToken?.role.toUpperCase().includes("TEACHER") 
                     &&

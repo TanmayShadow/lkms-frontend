@@ -18,6 +18,8 @@ import EmailValidationPage from './pages/EmailValidationPage/EmailValidationPage
 import AdminDashboard from './pages/AdminDashboard/AdminDashboard';
 import StudentProgressDashboard from './pages/StudentProgress/StudentProgressDashboard';
 import TestResultsDashboard from './pages/TestResultsDashboard/TestResultsDashboard';
+import LearningPathPage from './pages/LearningPath/LearningPathPage';
+import ResearchHubPage from './pages/ResearchPaper/ResearchHubPage';
 
 export default function App() {
   return (
@@ -45,6 +47,10 @@ export default function App() {
           <Route path="/home/classroom/:subjectId" element={<ClassroomActivities />} />
           <Route path="/home/classroom/activity" element={<ActivityViewer activityId={1}/>}/>
           <Route path="/mcq/:mcqId" element={<Mcq />} />
+
+          {/* AI Agents */}
+          <Route path="/learning-path" element={<LearningPathPage />} />
+          <Route path="/research" element={<ResearchHubPage />} />
         </Route>
         
         {/* Admin Registration */}

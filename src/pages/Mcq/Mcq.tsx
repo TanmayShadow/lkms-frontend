@@ -309,6 +309,10 @@ export default function Mcq() {
                 'X-Authorization': token
             }
         };
+        if(isTestAlreadySubmitted){
+            toast.error("Test Already Attempted");
+            return;
+        }
         const response = await apiService(apiRequest);
         console.log('Response:', response);
         if (response.success) {
@@ -318,7 +322,15 @@ export default function Mcq() {
             console.log("Test Submission Failed | error:", response.message);
             toast.error(response.message);
         }
-        setIsTestSubmitted(true);
+        setIsTestAlreadySubmitted(true);
+        if (document.exitFullscreen)
+            document.exitFullscreen();
+        else if (document.mozCancelFullScreen)
+            document.mozCancelFullScreen();
+        else if (document.webkitExitFullscreen)
+            document.webkitExitFullscreen();
+        else if (document.msExitFullscreen)
+            document.msExitFullscreen(); 
 
     };
     
