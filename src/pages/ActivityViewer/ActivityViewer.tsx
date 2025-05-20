@@ -106,7 +106,7 @@ const ActivityViewer: React.FC<{ activityId: number }> = ({ activityId }) => {
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   const location = useLocation();
   const [cookies] = useCookies(['token']);
-  const [feedback,setFeedback]=useState<FeedbackTopic>();
+  const [feedback,setFeedback]=useState<FeedbackTopic[]>([]);
 
   // Fetch activity data
   useEffect(() => {
@@ -201,6 +201,7 @@ const ActivityViewer: React.FC<{ activityId: number }> = ({ activityId }) => {
               }
             );
             console.log("Feedback API ", feedbackResponse.data);
+            console.log("Parse Feedback: ", JSON.parse(feedbackResponse.data));
             setFeedback(JSON.parse(feedbackResponse.data));
             console.log("Feedback: ", feedback);
           }
@@ -217,6 +218,10 @@ const ActivityViewer: React.FC<{ activityId: number }> = ({ activityId }) => {
       fetchTestResults();
     }
   }, [activity, activityId]);
+
+  useEffect(() => {
+  console.log("Feedback updated: ", feedback);
+}, [feedback]);
 
   const getActivityIcon = (type: string) => {
     switch (type) {
@@ -378,10 +383,11 @@ const ActivityViewer: React.FC<{ activityId: number }> = ({ activityId }) => {
               
                 {/* <Card  sx={{ mb: 2, bgcolor: '#f9f9f9' }}>
                   <CardContent> */}
+                  {feedback.map((fb, idx) => (
                     <Box sx={{ display: 'flex', alignItems: 'flex-start' }}>
                       <Box>
                         <Typography variant="subtitle1" gutterBottom>
-                          <b>{feedback.topic}</b>
+                          <b>{fb.topic}</b>
                         </Typography>
                         <Typography 
                         variant="body2"
@@ -389,13 +395,14 @@ const ActivityViewer: React.FC<{ activityId: number }> = ({ activityId }) => {
                           overflowWrap: "break-word",
                           textAlign: "justify",
                         }}>
-                          <MuiMarkdown>{feedback.information}</MuiMarkdown>
+                          <MuiMarkdown>{fb.information}</MuiMarkdown>
                         </Typography>
-                        <Link to={feedback.video} target="_blank" style={{ textDecoration: 'none' }}>
-                          {feedback.video}
+                        <Link to={fb.video} target="_blank" style={{ textDecoration: 'none' }}>
+                          {fb.video}
                         </Link>
                       </Box>
                     </Box>
+                  ))}
                   {/* </CardContent>
                 </Card> */}
             </AccordionDetails>
