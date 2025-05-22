@@ -201,8 +201,24 @@ const ActivityViewer: React.FC<{ activityId: number }> = ({ activityId }) => {
               }
             );
             console.log("Feedback API ", feedbackResponse.data);
+            let parsedFeedback;
             console.log("Parse Feedback: ", JSON.parse(feedbackResponse.data));
-            setFeedback(JSON.parse(feedbackResponse.data));
+            parsedFeedback = JSON.parse(feedbackResponse.data);
+            try{
+              parsedFeedback = parsedFeedback.data;
+            }catch(e){
+              console.log("Feedback catch error : "+e);
+            }
+            console.log("Parsed Feedback: ", parsedFeedback);
+            if (Array.isArray(parsedFeedback)) {
+              console.log("Parsed Feedback is an array");
+              setFeedback(parsedFeedback);
+            } else if (parsedFeedback && typeof parsedFeedback === 'object') {
+              console.log("Parsed Feedback is not an array");
+              setFeedback([parsedFeedback]);
+            } else {
+              setFeedback([]);
+            }
             console.log("Feedback: ", feedback);
           }
           setIsLoading(false);
