@@ -20,6 +20,9 @@ import StudentProgressDashboard from './pages/StudentProgress/StudentProgressDas
 import TestResultsDashboard from './pages/TestResultsDashboard/TestResultsDashboard';
 import LearningPathPage from './pages/LearningPath/LearningPathPage';
 import ResearchHubPage from './pages/ResearchPaper/ResearchHubPage';
+import LandingPage from './pages/LandingPage/LandingPage';
+import Index from './pages/LandingPage';
+import LandingPageNew from './pages/LandingPage/LandingPageNew';
 
 export default function App() {
   return (
@@ -27,10 +30,12 @@ export default function App() {
       <Routes>
         {/* Login Page - No Sidebar */}
         <Route path="/login" element={<Login />} />
-
+        <Route path="/" element={<LandingPageNew />} />
+        <Route path="/landing" element={<LandingPageNew />} />
         {/* All Other Pages - With Sidebar */}
         <Route element={<Layout />}>
-          <Route path="/" element={<Home />} />
+          {/* <Route path="/" element={<LandingPage />} />
+          <Route path="/landing" element={<LandingPage />} /> */}
           <Route path="/home" element={<Home />} />
           <Route path="/profile" element={<Profile />} />
           {/* <Route path="/settings" element={<Settings />} /> */}
