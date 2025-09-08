@@ -30,8 +30,8 @@ export default function App() {
       <Routes>
         {/* Login Page - No Sidebar */}
         <Route path="/login" element={<Login />} />
-        <Route path="/" element={<LandingPageNew />} />
-        <Route path="/landing" element={<LandingPageNew />} />
+        {/* <Route path="/" element={<LandingPageNew />} />
+        <Route path="/landing" element={<LandingPageNew />} /> */}
         {/* All Other Pages - With Sidebar */}
         <Route element={<Layout />}>
           {/* <Route path="/" element={<LandingPage />} />
