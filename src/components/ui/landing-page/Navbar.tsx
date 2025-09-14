@@ -5,7 +5,7 @@ const Navbar: React.FC = () => {
     const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <nav className={style.navbar}>
+    <nav className={style.navbar} style={{background: "rgba(255, 255, 255, 0.1)", boxShadow: "none"}}>
       <div className={style['nav-container']}>
         <div className={style.logo}>KshitijEdu</div>
         <ul className={`${style['nav-menu']} ${menuOpen ? style.open : ''}`}>
