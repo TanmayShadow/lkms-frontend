@@ -83,6 +83,7 @@ const Header: React.FC<HeaderProps> = ({ handleToggle }) => {
                         height: '100%'
                     }}
                 >
+                   { (isMobile || isTablet) && (
                     <IconButton
                         color="inherit"
                         edge="start"
@@ -95,6 +96,7 @@ const Header: React.FC<HeaderProps> = ({ handleToggle }) => {
                     >
                         <MenuIcon />
                     </IconButton>
+                    )}
                     <Logo />
 
                     {/* <Box 

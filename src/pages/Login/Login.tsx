@@ -101,7 +101,7 @@ export default function Login() {
           <img src={kshitij} className="img-fluid" alt="Phone image" />
         </MDBCol>
 
-        <MDBCol col='4' md='6'>
+        <MDBCol col='4' md='6' style={{marginTop:"6%"}}>
 
           {/* Email */}
           <FormControl sx={{ m: 1, width: '45ch' }} variant="outlined">
