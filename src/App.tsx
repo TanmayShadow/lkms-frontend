@@ -23,6 +23,7 @@ import ResearchHubPage from './pages/ResearchPaper/ResearchHubPage';
 import LandingPage from './pages/LandingPage/LandingPage';
 import Index from './pages/LandingPage';
 import LandingPageNew from './pages/LandingPage/LandingPageNew';
+import NewLandingPage from './pages/NewLandingPage/NewLandingPage';
 
 export default function App() {
   return (
@@ -30,8 +31,8 @@ export default function App() {
       <Routes>
         {/* Login Page - No Sidebar */}
         <Route path="/login" element={<Login />} />
-        {/* <Route path="/" element={<LandingPageNew />} />
-        <Route path="/landing" element={<LandingPageNew />} /> */}
+        <Route path="/" element={<NewLandingPage />} />
+        <Route path="/landing" element={<NewLandingPage />} />
         {/* All Other Pages - With Sidebar */}
         <Route element={<Layout />}>
           {/* <Route path="/" element={<LandingPage />} />

@@ -1,26 +1,3 @@
-* {
-    margin: 0 !important;
-    padding: 0 !important;
-    box-sizing: border-box !important;
-}
-
-html,
-body,
-#root {
-    width: 100vw !important;
-    min-width: 100vw !important;
-    max-width: 100vw !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    box-sizing: border-box !important;
-}
-
-body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
-    line-height: 1.6 !important;
-    overflow-x: hidden !important;
-}
-
 /* Navigation */
 .navbar {
     position: fixed !important;
@@ -38,8 +15,8 @@ body {
     margin: 0 auto !important;
     display: flex !important;
     justify-content: space-between !important;
-    align-items: center !important;
-    padding: 1rem 2rem !important;
+    /* align-items: center !important; */
+    padding: 1rem 2rem 0.5rem 2rem !important;
 }
 
 .logo {
@@ -106,12 +83,13 @@ body {
         right: 0 !important;
         background: #fff !important;
         width: 70vw !important;
-        box-shadow: 0 2px 20px rgba(0,0,0,0.08) !important;
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08) !important;
         padding: 2rem 1rem !important;
         gap: 1.5rem !important;
         z-index: 1001 !important;
         border-radius: 0 0 0 20px !important;
     }
+
     .nav-menu.open {
         background: #f7f8fd !important;
         display: flex !important;
@@ -124,6 +102,7 @@ body {
         border-radius: 5px !important;
         margin-bottom: 205px !important;
     }
+
     .mobile-menu-toggle {
         display: block !important;
     }
