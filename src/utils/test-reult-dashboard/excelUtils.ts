@@ -12,7 +12,7 @@ export const exportTopTestsToExcel = (data: TopTestsData[], filename: string = '
       ['Student Name', student.studentName],
       ['Student ID', student.studentId.toString()],
       [''],
-      ['Test ID', 'Test Date', 'Test Date', 'Score', 'Percentage (%)'],
+      ['Test ID', 'Test Name', 'Test Date', 'Score', 'Percentage (%)'],
       ...student.tests.map(test => [
         test.mcqId,
         test.testName,
