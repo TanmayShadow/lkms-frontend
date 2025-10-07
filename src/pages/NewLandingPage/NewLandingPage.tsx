@@ -13,7 +13,7 @@ export default function NewLandingPage() {
             <Navbar/>
             <Hero/>
             <Features/>
-            <Pricing/>
+            {/* <Pricing/> */}
             <Testimonial/>
             <CTASection/>
             <Footer/>

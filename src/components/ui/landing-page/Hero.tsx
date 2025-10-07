@@ -1,5 +1,6 @@
 // src/components/Hero.tsx
 import React, { useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 import '@fortawesome/fontawesome-free/css/all.min.css';
 import '@/pages/LandingPage/LandingPage.css';
@@ -7,6 +8,7 @@ import '@/pages/LandingPage/LandingPage.css';
 import style from '@/pages/LandingPage/LandingPage.module.css';
 
 const Hero: React.FC = () => {
+    const navigate = useNavigate();
   React.useEffect(() => {
           // Smooth scroll for anchor links
           const handleAnchorClick = (e: Event) => {
@@ -78,7 +80,7 @@ const Hero: React.FC = () => {
           <h1>Transform Education with <span className="highlight">AI-Powered</span> Learning</h1>
           <p>Khitikj LKMS - The complete learning management solution with AI-driven features for modern education</p>
           <div className="hero-buttons">
-            <button className="btn-primary">
+            <button className="btn-primary" onClick={()=>{navigate("/register")}}>
               <i className="fas fa-play"></i>
               Start Free Trial
             </button>
