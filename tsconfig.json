@@ -9,6 +9,8 @@
     }
   ],
   "compilerOptions": {
+    "skipLibCheck": true,
+    "noEmit": false,
     "baseUrl": ".",
     "paths": {
       "@/*": ["./src/*"]
