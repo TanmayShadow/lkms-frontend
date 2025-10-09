@@ -14,22 +14,22 @@ interface Testimonial {
 const Testimonials: React.FC = () => {
   const testimonials: Testimonial[] = [
     {
-      initials: 'SJ',
-      name: 'Dr. Sarah Johnson',
-      position: 'Professor, MIT',
-      text: '"Khitikj has revolutionized how I manage my classes. The AI features save me hours every week."'
+      initials: 'KR',
+      name: 'Dr. K. Rajeswari',
+      position: 'Professor, PCCOE',
+      text: '"The analytics and AI assistance in Khitikj help me monitor student progress efficiently. It’s an invaluable teaching aid."'
     },
     {
-      initials: 'MC',
-      name: 'Michael Chen',
-      position: 'High School Teacher',
-      text: '"The automatic MCQ generation is incredible. My students love the interactive features."'
+      initials: 'TS',
+      name: 'Tanmay Shindkar',
+      position: 'Student, PCCOE',
+      text: '"Khitikj provides instant feedback based on my test scores, making it easy to track my progress. The AI-generated insights really help me improve after every attempt."'
     },
     {
-      initials: 'EW',
-      name: 'Emma Williams',
-      position: 'University Administrator',
-      text: '"Managing multiple classrooms has never been easier. The analytics are outstanding."'
+      initials: 'AP',
+      name: 'Mrudul Ahirao',
+      position: 'Student, PCCOE',
+      text: '"The chat feature in Khitikj makes it super easy to connect with teachers, and the learning path generator guides me to free, high-quality resources from across the internet."'
     }
   ];
 

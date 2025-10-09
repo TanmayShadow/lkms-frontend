@@ -87,10 +87,15 @@ const Hero: React.FC = () => {
             <button className="btn-secondary">Watch Demo</button>
           </div>
         </div>
-        <div className="hero-stats animate-fade-in">
+        {/* <div className="hero-stats animate-fade-in">
           <i className="fas fa-graduation-cap"></i>
           <h3>50,000+</h3>
           <p>Students Already Learning</p>
+        </div> */}
+        <div className="hero-stats animate-fade-in">
+          <i className="fas fa-graduation-cap"></i>
+          <h3>Join Us to Evolve the Future</h3>
+          {/* <p>Empowering students and educators through AI-driven learning, feedback, and growth.</p> */}
         </div>
       </div>
     </section>
