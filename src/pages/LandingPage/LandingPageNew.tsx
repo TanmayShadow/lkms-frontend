@@ -5,11 +5,11 @@ import CTASection from '@/components/ui/landing-page/CTASection';
 import Features from '@/components/ui/landing-page/Features';
 import Footer from '@/components/ui/landing-page/Footer';
 import Hero from '@/components/ui/landing-page/Hero';
-import Pricing from '@/components/ui/landing-page/Pricing';
 import Testimonials from '@/components/ui/landing-page/Testimonials';
 
 import '@fortawesome/fontawesome-free/css/all.min.css';
 import { Container } from '@mui/material';
+import Pricing from '@/components/ui/landing-page/Pricing';
 
 export default function LandingPageNew() {
   return (
@@ -17,7 +17,7 @@ export default function LandingPageNew() {
       <Navbar />
       <Hero />
       <Features />
-      <Pricing />
+      <Pricing/>
       <Testimonials />
       <CTASection />
       <Footer />
