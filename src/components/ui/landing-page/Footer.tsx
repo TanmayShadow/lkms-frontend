@@ -14,8 +14,8 @@ import {
 import { styled } from '@mui/material/styles';
 
 // Import social media icons
-import GitHubIcon from '@mui/icons-material/Github';
-import TwitterIcon from '@mui/icons-material/X';
+import GitHubIcon from '@mui/icons-material/GitHub';
+import TwitterIcon from '@mui/icons-material/Twitter';
 import InstagramIcon from '@mui/icons-material/Instagram';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 
