@@ -93,7 +93,7 @@ const Footer = () => {
               <Grid item xs={6} sm={4}>
                 <Typography variant="subtitle1" sx={{ fontWeight: '600', mb: 2, color: '#66bb6a' }}>Product</Typography>
                 <Link href="#features" color="inherit" display="block" sx={{ mb: 1, textDecoration: 'none', '&:hover': { color: '#4caf50' } }}>Features</Link>
-                <Link href="#" color="inherit" display="block" sx={{ mb: 1, textDecoration: 'none', '&:hover': { color: '#4caf50' } }}>Pricing</Link>
+                {/* <Link href="#" color="inherit" display="block" sx={{ mb: 1, textDecoration: 'none', '&:hover': { color: '#4caf50' } }}>Pricing</Link> */}
                 {/* <Link href="#" color="inherit" display="block" sx={{ mb: 1, textDecoration: 'none', '&:hover': { color: '#4caf50' } }}>Newsletter</Link> */}
               </Grid>
 
