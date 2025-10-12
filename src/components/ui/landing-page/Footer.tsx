@@ -14,7 +14,7 @@ import {
 import { styled } from '@mui/material/styles';
 
 // Import social media icons
-import FacebookIcon from '@mui/icons-material/Github';
+import GitHubIcon from '@mui/icons-material/Github';
 import TwitterIcon from '@mui/icons-material/X';
 import InstagramIcon from '@mui/icons-material/Instagram';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
@@ -141,7 +141,7 @@ const Footer = () => {
           {/* Social Icons */}
           <Box>
             <IconButton href="#" sx={{ color: 'white', '&:hover': { color: '#4caf50' } }} aria-label="Facebook">
-              <FacebookIcon />
+              <GitHubIcon />
             </IconButton>
             <IconButton href="#" sx={{ color: 'white', '&:hover': { color: '#4caf50' } }} aria-label="Twitter">
               <TwitterIcon />
