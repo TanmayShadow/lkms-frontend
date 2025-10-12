@@ -13,7 +13,7 @@ const Navbar: React.FC = () => {
         <ul className={`${style['nav-menu']} ${menuOpen ? style.open : ''}`}>
   <li><a href="#features" className={style['nav-link']} onClick={() => setMenuOpen(false)}>Features</a></li>
   {/* <li><a href="#pricing" className={style['nav-link']} onClick={() => setMenuOpen(false)}>Pricing</a></li> */}
-  {/* <li><a href="#about" className={style['nav-link']} onClick={() => setMenuOpen(false)}>About</a></li> */}
+  <li><a href="#About" className={style['nav-link']} onClick={() => setMenuOpen(false)}>About</a></li>
   <li><a href="/login" className={style['nav-link']} onClick={() => {setMenuOpen(false);}}>Login</a></li>
   <li><button className={style['cta-button']} onClick={() => {setMenuOpen(false);navigate("/register");}}>Get Started</button></li>
 </ul>

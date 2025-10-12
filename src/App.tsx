@@ -24,6 +24,12 @@ import LandingPage from './pages/LandingPage/LandingPage';
 import Index from './pages/LandingPage';
 import LandingPageNew from './pages/LandingPage/LandingPageNew';
 import NewLandingPage from './pages/NewLandingPage/NewLandingPage';
+import FileUpload from './components/ui/FileUpload';
+import AboutUsPage from './components/ui/landing-page/About';
+import ContactUsPage from './components/ui/landing-page/Contact';
+import DocumentationPage from './components/ui/landing-page/Documentation';
+import HelpAndSupportPage from './components/ui/landing-page/HelpAndSupportPage';
+import CommunityPage from './components/ui/landing-page/CommunityPage';
 
 export default function App() {
   return (
@@ -69,9 +75,16 @@ export default function App() {
 
         {/* Admin Dashboard */}
         <Route path="/admin" element={<AdminDashboard />} />
-
         {/* Default Route */}
         <Route path="*" element={<NotFound />} />
+
+        {/* Other sections file About us and all*/}
+        <Route path='/Aboutus' element={<AboutUsPage/>}/>
+        <Route path='/Contactus' element={<ContactUsPage/>}/>
+        <Route path='/Documentation' element={<DocumentationPage/>}/>
+        <Route path='/Help&Support' element={<HelpAndSupportPage/>}/>
+        <Route path='/Community' element={<CommunityPage/>}/>
+
       </Routes>
     </Router>
   );
