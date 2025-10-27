@@ -43,7 +43,7 @@ const DateRangeFilter: React.FC<DateRangeFilterProps> = ({
       <Typography variant="h5" component="h2" mb={3}>Filter by Date Range</Typography>
       
       <Grid container spacing={3} alignItems="center">
-        <Grid item xs={12} sm={4}>
+        <Grid size={{xs:12,sm:4}}>
           <TextField
             label="Start Date"
             type="date"
@@ -54,7 +54,7 @@ const DateRangeFilter: React.FC<DateRangeFilterProps> = ({
           />
         </Grid>
         
-        <Grid item xs={12} sm={4}>
+        <Grid size={{xs:12,sm:4}}>
           <TextField
             label="End Date"
             type="date"
@@ -65,7 +65,7 @@ const DateRangeFilter: React.FC<DateRangeFilterProps> = ({
           />
         </Grid>
         
-        <Grid item xs={6} sm={2}>
+        <Grid size={{xs:6,sm:2}}>
           <Button 
             variant="contained" 
             color="primary" 
@@ -77,7 +77,7 @@ const DateRangeFilter: React.FC<DateRangeFilterProps> = ({
           </Button>
         </Grid>
         
-        <Grid item xs={6} sm={2}>
+        <Grid size={{xs:6,sm:2}}>
           <Button 
             variant="outlined" 
             onClick={handleExport}

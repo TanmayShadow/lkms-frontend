@@ -99,7 +99,7 @@
 
 //       <Grid container spacing={3}>
 //         {semesterGroups[selectedSemester]?.map((classroom) => (
-//           <Grid item xs={12} sm={6} md={4} key={classroom.subject_id}>
+//           <Grid size={{xs:12,sm:6,md:4}} key={classroom.subject_id}>
 //             <Card 
 //               sx={{ 
 //                 height: '100%', 
@@ -294,7 +294,7 @@ const ClassroomList: React.FC = () => {
 
       <Grid container spacing={3}>
         {semesterGroups[selectedSemester]?.map((classroom) => (
-          <Grid item xs={12} sm={6} md={4} key={classroom.subject_id}>
+          <Grid size={{xs:12,sm:6,md:4}} key={classroom.subject_id}>
             <Card 
               sx={{ 
                 height: '100%', 

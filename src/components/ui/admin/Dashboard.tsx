@@ -36,7 +36,7 @@ const Dashboard: React.FC<dashboardProps> = ({teachersCount,studentsCount}) => {
       
       <Grid container spacing={3}>
         {/* Stats cards */}
-        <Grid item xs={12} sm={6} md={3}>
+        <Grid size={{xs:12, sm:6, md:3}}>
           <Paper 
             elevation={3}
             sx={{
@@ -62,7 +62,7 @@ const Dashboard: React.FC<dashboardProps> = ({teachersCount,studentsCount}) => {
           </Paper>
         </Grid>
         
-        <Grid item xs={12} sm={6} md={3}>
+        <Grid size={{xs:12, sm:6, md:3}}>
           <Paper
             elevation={3}
             sx={{
@@ -88,7 +88,7 @@ const Dashboard: React.FC<dashboardProps> = ({teachersCount,studentsCount}) => {
           </Paper>
         </Grid>
         
-        {/* <Grid item xs={12} sm={6} md={3}>
+        {/* <Grid size={{xs:12, sm:6, md:3}}>
           <Paper
             elevation={3}
             sx={{
@@ -114,7 +114,7 @@ const Dashboard: React.FC<dashboardProps> = ({teachersCount,studentsCount}) => {
           </Paper>
         </Grid> */}
         
-        {/* <Grid item xs={12} sm={6} md={3}>
+        {/* <Grid size={{xs:12, sm:6, md:3}}>
           <Paper
             elevation={3}
             sx={{
@@ -141,7 +141,7 @@ const Dashboard: React.FC<dashboardProps> = ({teachersCount,studentsCount}) => {
         </Grid> */}
 
         {/* Recent activity chart */}
-        <Grid item xs={12} md={8}>
+        <Grid size={{ xs:12, md:8}}>
           <Paper
             elevation={3}
             sx={{
@@ -163,7 +163,7 @@ const Dashboard: React.FC<dashboardProps> = ({teachersCount,studentsCount}) => {
         </Grid>
 
         {/* Recent notifications */}
-        <Grid item xs={12} md={4}>
+        <Grid size={{ xs:12, md:4}}>
           <Paper
             elevation={3}
             sx={{

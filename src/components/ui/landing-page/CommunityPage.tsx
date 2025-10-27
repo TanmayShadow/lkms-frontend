@@ -137,7 +137,7 @@ const CommunityPage = () => {
             <Container maxWidth="xl" sx={{ py: 5 }}>
                 <Grid container spacing={4}>
                     {/* Discussion Feed */}
-                    <Grid item xs={12} md={8}>
+                    <Grid size={{xs:12,md:8}}>
                         <Box sx={{ borderBottom: 1, borderColor: 'divider', mb: 2 }}><Tabs value={activeTab} onChange={handleTabChange}>
                             <Tab icon={<NewReleasesIcon />} iconPosition="start" label="Latest" />
                             <Tab icon={<WhatshotIcon />} iconPosition="start" label="Popular" />
@@ -176,7 +176,7 @@ const CommunityPage = () => {
                     </Grid>
 
                     {/* Sidebar */}
-                    <Grid item xs={12} md={4}><Stack spacing={3}>
+                    <Grid size={{xs:12,md:4}}><Stack spacing={3}>
                         <SidebarWidget title="Top Contributors"><List>
                             {[{ name: 'Rohan Verma', points: 1250, avatar: '/assets/images/team/rohan-verma.jpg' }, { name: 'Anjali Mehta', points: 980, avatar: '/assets/images/team/anjali-mehta.jpg' }].map((user, index) => (
                                 <ListItem key={user.name} disablePadding sx={{ mb: 1 }}><ListItemAvatar><Avatar src={user.avatar} /></ListItemAvatar><ListItemText primary={user.name} secondary={`${user.points} points`} /><EmojiEventsIcon color={index === 0 ? "warning" : "disabled"} /></ListItem>

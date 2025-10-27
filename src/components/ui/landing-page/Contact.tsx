@@ -114,19 +114,19 @@ const ContactUsPage = () => {
                       </Typography>
                       <Box component="form" noValidate autoComplete="off">
                           <Grid container spacing={3}>
-                              <Grid item xs={12} sm={6}>
+                              <Grid size={{xs:12,sm:6}}>
                                   <TextField fullWidth label="Your Name" variant="outlined" required />
                               </Grid>
-                              <Grid item xs={12} sm={6}>
+                              <Grid size={{xs:12,sm:6}}>
                                   <TextField fullWidth label="Your Email" variant="outlined" type="email" required />
                               </Grid>
-                              <Grid item xs={12}>
+                              <Grid size={{xs:12}}>
                                   <TextField fullWidth label="Subject" variant="outlined" />
                               </Grid>
-                              <Grid item xs={12}>
+                              <Grid size={{xs:12}}>
                                   <TextField fullWidth label="How can we assist you today?" variant="outlined" multiline rows={6} required />
                               </Grid>
-                              <Grid item xs={12}>
+                              <Grid size={{xs:12}}>
                                   <Button
                                       type="submit"
                                       variant="contained"

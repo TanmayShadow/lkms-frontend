@@ -350,7 +350,7 @@ const MCQDashboard = () => {
             ) : (
                 <Grid container spacing={3}>
                     {/* Header */}
-                    <Grid item xs={12}>
+                    <Grid size={{ xs:12}}>
                         <Typography variant="h4" gutterBottom>MCQ Test Dashboard</Typography>
                         <Typography variant="subtitle1" color="text.secondary">
                             {mcqData.fileName} • Created on {mcqData.createdAt}
@@ -360,7 +360,7 @@ const MCQDashboard = () => {
                     </Grid>
 
                     {/* Stats Cards */}
-                    <Grid item xs={12} md={3}>
+                    <Grid size={{xs:12, md:3}}>
                         <Card>
                             <CardContent>
                                 <Box display="flex" alignItems="center" gap={1}>
@@ -377,7 +377,7 @@ const MCQDashboard = () => {
                         </Card>
                     </Grid>
 
-                    <Grid item xs={12} md={3}>
+                    <Grid size={{xs:12, md:3}}>
                         <Card>
                             <CardContent>
                                 <Box display="flex" alignItems="center" gap={1}>
@@ -394,7 +394,7 @@ const MCQDashboard = () => {
                         </Card>
                     </Grid>
 
-                    <Grid item xs={12} md={3}>
+                    <Grid size={{xs:12, md:3}}>
                         <Card>
                             <CardContent>
                                 <Box display="flex" alignItems="center" gap={1}>
@@ -411,7 +411,7 @@ const MCQDashboard = () => {
                         </Card>
                     </Grid>
 
-                    <Grid item xs={12} md={3}>
+                    <Grid size={{xs:12, md:3}}>
                         <Card>
                             <CardContent>
                                 <Box display="flex" alignItems="center" gap={1}>
@@ -429,7 +429,7 @@ const MCQDashboard = () => {
                     </Grid>
 
                     {/* Score Distribution Chart */}
-                    <Grid item xs={12} md={6}>
+                    <Grid size={{xs:12, md:6}}>
                         <Paper sx={{ p: 2, height: '100%' }}>
                             <Typography variant="h6" gutterBottom>Score Distribution</Typography>
                             <Box height={300} display="flex" justifyContent="center" alignItems="center">
@@ -458,7 +458,7 @@ const MCQDashboard = () => {
                     </Grid>
 
                     {/* Problematic Questions */}
-                    <Grid item xs={12} md={6}>
+                    <Grid size={{xs:12, md:6}}>
                         <Paper sx={{ p: 2, height: '100%' }}>
                             <Typography variant="h6" gutterBottom>Most Frequently Incorrectly Answered Questions</Typography>
                             <List>
@@ -486,7 +486,7 @@ const MCQDashboard = () => {
                     </Grid>
 
                     {/* Student Results Table */}
-                    <Grid item xs={12}>
+                    <Grid size={{xs:12}}>
                         <Paper>
                             <Box p={2} display="flex" justifyContent="space-between" alignItems="center">
                                 <Typography variant="h6">Student Results</Typography>
@@ -529,7 +529,7 @@ const MCQDashboard = () => {
                     </Grid>
 
                     {/* All Questions List */}
-                    <Grid item xs={12}>
+                    <Grid size={{xs:12}}>
                         <Paper sx={{ p: 2 }}>
                             <Typography variant="h6" gutterBottom>All Test Questions</Typography>
                             <TableContainer>

@@ -396,7 +396,7 @@ const TeacherActivityManagement2 = () => {
       {!loading && activities.length > 0 && (
         <Grid container spacing={3}>
           {activities.map((activity) => (
-            <Grid item xs={12} sm={6} md={4} key={activity.id}>
+            <Grid size={{ xs: 12,sm:6,md:4}} key={activity.id}>
               <Card sx={{ 
                 height: '100%', 
                 display: 'flex', 
@@ -487,7 +487,7 @@ const TeacherActivityManagement2 = () => {
         <Divider />
         <DialogContent>
           <Grid container spacing={2} sx={{ mt: 1 }}>
-            <Grid item xs={12}>
+            <Grid size={{ xs: 12}}>
               <TextField
                 fullWidth
                 label="Title"
@@ -498,7 +498,7 @@ const TeacherActivityManagement2 = () => {
               />
             </Grid>
             
-            <Grid item xs={12}>
+            <Grid size={{ xs: 12}}>
               <FormControl fullWidth>
                 <InputLabel>Activity Type</InputLabel>
                 <Select
@@ -515,7 +515,7 @@ const TeacherActivityManagement2 = () => {
               </FormControl>
             </Grid>
             
-            <Grid item xs={12}>
+            <Grid size={{ xs: 12}}>
               <TextField
                 fullWidth
                 label={formData.type=="test"?"Test Link":"Description"}
@@ -526,11 +526,11 @@ const TeacherActivityManagement2 = () => {
                 multiline={formData.type!="test"}
                 rows={4}
                 error={(formData.type==="test" && !urlRegex.test(formData.description))}
-                helperText="Incorrect test URL"
+                helperText={(formData.type==="test" && !urlRegex.test(formData.description)) && "Incorrect test URL"}
               />
             </Grid>
             
-            <Grid item xs={12}>
+            <Grid size={{ xs: 12}}>
               <Button
                 component="label"
                 variant="outlined"

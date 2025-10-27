@@ -113,7 +113,7 @@ const SubscriptionForm: React.FC<SubscriptionFormProps> = ({ orgData, onChange }
 
   return (
     <Grid container spacing={3}>
-      <Grid item xs={12}>
+      <Grid size={{xs:12}}>
         <Box sx={{ 
           display: 'flex', 
           alignItems: 'center', 
@@ -129,14 +129,14 @@ const SubscriptionForm: React.FC<SubscriptionFormProps> = ({ orgData, onChange }
         </Typography>
       </Grid>
 
-      <Grid item xs={12}>
+      <Grid size={{xs:12}}>
         <RadioGroup
           value={orgData.orgSubscription}
           onChange={(e) => onChange('orgSubscription', e.target.value)}
         >
           <Grid container spacing={3}>
             {subscriptionPlans.map((plan) => (
-              <Grid item xs={12} md={6} key={plan.value}>
+              <Grid size={{ xs:12, md:6}} key={plan.value}>
                 <Paper 
                   elevation={orgData.orgSubscription === plan.value ? 3 : 1}
                   sx={{ 

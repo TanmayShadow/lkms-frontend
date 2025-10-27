@@ -332,7 +332,7 @@ const SemesterClassroomList: React.FC = () => {
             {loading ? (
                 <Grid container spacing={3}>
                     {[...Array(6)].map((_, index) => (
-                        <Grid item xs={12} sm={6} md={4} key={index}>
+                        <Grid size={{ xs: 12, sm: 6, md: 4 }} key={index}>
                             <Skeleton
                                 variant="rectangular"
                                 width="100%"
@@ -347,7 +347,7 @@ const SemesterClassroomList: React.FC = () => {
                     {!isTeacher && classrooms.map((classroom) => {
                         const palette = COLOR_PALETTES[classroom.subject_id % COLOR_PALETTES.length];
                         return (
-                            <Grid item xs={12} sm={6} md={4} key={classroom.subject_id}>
+                            <Grid size={{ xs: 12, sm: 6, md: 4 }} key={classroom.subject_id}>
                                 <Card
                                     sx={{
                                         height: '100%',
@@ -425,7 +425,7 @@ const SemesterClassroomList: React.FC = () => {
                         isTeacher && teacherClassroom.map((classroom) => {
                             const palette = COLOR_PALETTES[classroom.id % COLOR_PALETTES.length];
                             return (
-                                <Grid item xs={12} sm={6} md={4} key={classroom.id}>
+                                <Grid size={{ xs: 12, sm: 6, md: 4 }} key={classroom.id}>
                                     <Card
                                         sx={{
                                             height: '100%',

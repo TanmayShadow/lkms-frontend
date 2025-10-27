@@ -57,7 +57,7 @@ const FeedbackSection: React.FC<Props> = ({ feedback }) => {
       <Card sx={{ mb: 3, boxShadow: 3 }}>
         <CardContent>
           <Grid container spacing={2}>
-            <Grid item xs={12} sm={8}>
+            <Grid size={{xs:12,sm:8}}>
               <Typography variant="h6" gutterBottom>
                 Area for Improvement: {feedback.topic}
               </Typography>
@@ -66,7 +66,7 @@ const FeedbackSection: React.FC<Props> = ({ feedback }) => {
                 {feedback.information.length > 150 ? '...' : ''}
               </Typography>
             </Grid>
-            <Grid item xs={12} sm={4} sx={{ display: 'flex', justifyContent: { xs: 'flex-start', sm: 'flex-end' } }}>
+            <Grid size={{xs:12,sm:4}} sx={{ display: 'flex', justifyContent: { xs: 'flex-start', sm: 'flex-end' } }}>
               {feedback.video && (
                 <Button 
                   variant="contained" 

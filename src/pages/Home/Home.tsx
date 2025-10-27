@@ -1,4 +1,5 @@
-import { Box, Button, CircularProgress, Dialog, DialogActions, DialogContent, DialogTitle, Divider, FormControl, Grid, IconButton, InputLabel, MenuItem, Select, TextField, Typography } from '@mui/material'
+import { Box, Button, CircularProgress, Dialog, DialogActions, DialogContent, DialogTitle, Divider, FormControl, IconButton, InputLabel, MenuItem, Select, TextField, Typography } from '@mui/material'
+import Grid from "@mui/material/Grid";
 import { useCookies } from 'react-cookie';
 import TaskCard from '@/components/ui/TaskCard';
 import AddIcon from '@mui/icons-material/Add';
@@ -139,7 +140,7 @@ export default function Home() {
           <Divider />
           <DialogContent>
             <Grid container spacing={2} sx={{ mt: 1 }}>
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <TextField
                   fullWidth
                   label="Name"
@@ -150,7 +151,7 @@ export default function Home() {
                 />
               </Grid>
 
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <FormControl fullWidth>
                   <InputLabel>Subject Type</InputLabel>
                   <Select
@@ -166,7 +167,7 @@ export default function Home() {
                 </FormControl>
               </Grid>
 
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <TextField
                   fullWidth
                   label="Subject Code"
@@ -177,7 +178,7 @@ export default function Home() {
                   rows={4}
                 />
               </Grid>
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <TextField
                   fullWidth
                   label="Semester"
@@ -190,7 +191,7 @@ export default function Home() {
                 />
               </Grid>
 
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <TextField
                   fullWidth
                   label="Year"

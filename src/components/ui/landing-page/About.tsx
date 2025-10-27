@@ -140,7 +140,7 @@ const AboutUsPage = () => {
         sx={{ pt: { xs: 6, md: 10 }, pb: { xs: 6, md: 12 } }}
       >
         <Grid container spacing={{ xs: 5, md: 8 }} alignItems="center">
-          <Grid item xs={12} md={6}>
+          <Grid size={{xs:12,md:6}}>
             <Box
               sx={{
                 position: "relative",
@@ -184,7 +184,7 @@ const AboutUsPage = () => {
               </Box>
             </Box>
           </Grid>
-          <Grid item xs={12} md={6}>
+          <Grid size={{xs:12,md:6}}>
             {/* Text content remains the same */}
             <Typography
               variant="overline"
@@ -257,7 +257,7 @@ const AboutUsPage = () => {
               sx={{ py: { xs: 4, md: 6 } }} // Vertical spacing between tools
             >
               {/* Image Column */}
-              <Grid item xs={12} md={6}>
+              <Grid size={{xs:12,md:6}}>
                 <Box
                   sx={{
                     borderRadius: "24px",
@@ -272,7 +272,7 @@ const AboutUsPage = () => {
                 </Box>
               </Grid>
               {/* Text Content Column */}
-              <Grid item xs={12} md={6}>
+              <Grid size={{xs:12,md:6}}>
                 <Box sx={{ textAlign: { xs: "center", md: "left" } }}>
                   <Typography
                     variant="overline"
@@ -332,7 +332,7 @@ const AboutUsPage = () => {
           </Typography>
           <Grid container spacing={4} justifyContent="center">
             {teamMembers.map((member) => (
-              <Grid item xs={12} sm={6} md={4} key={member.name}>
+              <Grid size={{ xs:12,sm:6, md:4}} key={member.name}>
                 <Paper
                   variant="outlined"
                   sx={{
@@ -404,7 +404,7 @@ const AboutUsPage = () => {
       >
         <Container maxWidth="lg" sx={{ textAlign: "left" }}>
           <Grid container alignItems="center" spacing={4}>
-            <Grid item xs={12} md={8}>
+            <Grid size={{xs:12,md:8}}>
               <Typography
                 variant="overline"
                 sx={{
@@ -442,9 +442,9 @@ const AboutUsPage = () => {
               </Button>
             </Grid>
             <Grid
-              item
-              xs={12}
-              md={4}
+              size={{
+              xs:12,
+              md:4}}
               sx={{
                 display: "flex",
                 justifyContent: { xs: "center", md: "flex-end" },

@@ -231,7 +231,7 @@ const StudentsList: React.FC<StudentProps> = ({studentData,toast}) => {
         </DialogTitle>
         <DialogContent>
           <Grid container spacing={2} sx={{ mt: 1 }}>
-            <Grid item xs={12}>
+            <Grid size={{xs:12}}>
               <TextField
                 fullWidth
                 label="Name"
@@ -240,7 +240,7 @@ const StudentsList: React.FC<StudentProps> = ({studentData,toast}) => {
                 onChange={handleInputChange}
               />
             </Grid>
-            <Grid item xs={12}>
+            <Grid size={{xs:12}}>
               <TextField
                 fullWidth
                 label="Email"
@@ -250,7 +250,7 @@ const StudentsList: React.FC<StudentProps> = ({studentData,toast}) => {
                 onChange={handleInputChange}
               />
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs:12, sm:6}}>
               <TextField
                 fullWidth
                 label="Roll Number"
@@ -260,7 +260,7 @@ const StudentsList: React.FC<StudentProps> = ({studentData,toast}) => {
                 onChange={handleInputChange}
               />
             </Grid>
-            {/* <Grid item xs={12} sm={6}>
+            {/* <Grid size={{ xs:12, sm:6}}>
               <TextField
                 fullWidth
                 label="Password"
