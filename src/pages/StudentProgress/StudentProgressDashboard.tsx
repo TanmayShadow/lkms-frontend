@@ -163,13 +163,13 @@ const StudentProgressDashboard: React.FC = () => {
               return (
                 <ListItem key={test.id} divider={index < bestTests.length - 1}>
                   <Grid container alignItems="center">
-                    <Grid item xs={12} sm={9}>
+                    <Grid size={{xs:12,sm:9}}>
                       <ListItemText 
                         primary={`Test #${testResults.findIndex(t => t.id === test.id) + 1}`}
                         secondary={`${test.totalCorrectAnswers} correct out of ${test.totalQuestions} questions`}
                       />
                     </Grid>
-                    <Grid item xs={12} sm={3} sx={{ display: 'flex', justifyContent: 'flex-end' }}>
+                    <Grid size={{xs:12,sm:3}} sx={{ display: 'flex', justifyContent: 'flex-end' }}>
                       <Box position="relative" display="inline-flex">
                         <CircularProgress 
                           variant="determinate" 
@@ -286,10 +286,10 @@ const StudentProgressDashboard: React.FC = () => {
               Performance Summary
             </Typography>
             <Grid container spacing={3}>
-              <Grid item xs={12} md={6}>
+              <Grid size={{xs:12,md:6}}>
                 <TestResultChart testResults={testResults} />
               </Grid>
-              <Grid item xs={12} md={6}>
+              <Grid size={{xs:12,md:6}}>
                 {getBestPerformance()}
               </Grid>
             </Grid>
@@ -304,12 +304,12 @@ const StudentProgressDashboard: React.FC = () => {
               <Accordion key={test.id} sx={{ mb: 2 }}>
                 <AccordionSummary expandIcon={<ExpandMoreIcon />}>
                   <Grid container alignItems="center">
-                    <Grid item xs={8}>
+                    <Grid size={{ xs:8}}>
                       <Typography variant="subtitle1">
                         Test #{index + 1} - {test.totalCorrectAnswers} correct out of {test.totalQuestions}
                       </Typography>
                     </Grid>
-                    <Grid item xs={4} sx={{ textAlign: 'right' }}>
+                    <Grid size={{ xs:4}} sx={{ textAlign: 'right' }}>
                       <Chip 
                         label={`${Math.round((test.totalCorrectAnswers / test.totalQuestions) * 100)}%`}
                         color={(test.totalCorrectAnswers / test.totalQuestions) >= 0.7 ? "success" : 

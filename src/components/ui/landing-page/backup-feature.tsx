@@ -95,7 +95,7 @@ const Features: React.FC = () => {
                 </Box>
                 <Grid container spacing={{ xs: 4, md: 5 }}>
                     {features.map((feature) => (
-                        <Grid item xs={12} sm={6} md={4} key={feature.title}>
+                        <Grid size={{ xs:12, sm:6, md:4}} key={feature.title}>
                             <Card
                                 onClick={() => setSelectedFeature(feature)}
                                 sx={{

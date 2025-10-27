@@ -48,7 +48,7 @@ const BasicInfoForm: React.FC<BasicInfoFormProps> = ({
 
   return (
     <Grid container spacing={3}>
-      <Grid item xs={12}>
+      <Grid size={{xs:12}}>
         <Box sx={{ 
           display: 'flex', 
           alignItems: 'center', 
@@ -60,7 +60,7 @@ const BasicInfoForm: React.FC<BasicInfoFormProps> = ({
         </Box>
       </Grid>
 
-      <Grid item xs={12}>
+      <Grid size={{xs:12}}>
         <TextField
           required
           fullWidth
@@ -82,7 +82,7 @@ const BasicInfoForm: React.FC<BasicInfoFormProps> = ({
         />
       </Grid>
 
-      <Grid item xs={12} md={6}>
+      <Grid size={{xs:12,md:6}}>
         <TextField
           required
           fullWidth
@@ -104,7 +104,7 @@ const BasicInfoForm: React.FC<BasicInfoFormProps> = ({
         />
       </Grid>
 
-      <Grid item xs={12} md={6}>
+      <Grid size={{xs:12,md:6}}>
         <FormControl fullWidth required>
           <InputLabel>Organization Type</InputLabel>
           <Select
@@ -121,7 +121,7 @@ const BasicInfoForm: React.FC<BasicInfoFormProps> = ({
         </FormControl>
       </Grid>
 
-      <Grid item xs={12} md={6}>
+      <Grid size={{xs:12,md:6}}>
         <TextField
           fullWidth
           label="Domain Email Suffix"
@@ -135,7 +135,7 @@ const BasicInfoForm: React.FC<BasicInfoFormProps> = ({
         />
       </Grid>
 
-      <Grid item xs={12} md={6}>
+      <Grid size={{xs:12,md:6}}>
         <TextField
           required
           fullWidth
@@ -148,7 +148,7 @@ const BasicInfoForm: React.FC<BasicInfoFormProps> = ({
         />
       </Grid>
 
-      <Grid item xs={12}>
+      <Grid size={{xs:12}}>
         <Box sx={{ 
           mt: 2, 
           p: 3, 

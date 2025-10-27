@@ -275,7 +275,7 @@ const ClassroomActivities: React.FC = () => {
   const renderActivityCards = () => {
     if (loading) {
       return Array.from(new Array(6)).map((_, index) => (
-        <Grid item xs={12} sm={6} md={4} key={index}>
+        <Grid size={{ xs: 12, sm:6, md:4}} key={index}>
           <Card elevation={3} sx={{ height: '100%' }}>
             <CardHeader
               avatar={<Skeleton variant="circular" width={40} height={40} />}
@@ -297,7 +297,7 @@ const ClassroomActivities: React.FC = () => {
 
     if (filteredActivities.length === 0) {
       return (
-        <Grid item xs={12}>
+        <Grid size={{ xs: 12}}>
           <Box sx={{ textAlign: 'center', py: 5 }}>
             <Typography variant="h6" color="text.secondary">
               No activities found
@@ -308,7 +308,7 @@ const ClassroomActivities: React.FC = () => {
     }
 
     return filteredActivities.map((activity) => (
-      <Grid item xs={12} sm={6} md={4} key={activity.id}>
+      <Grid size={{ xs: 12, sm:6, md:4}} key={activity.id}>
         <Card 
           elevation={3} 
           sx={{ 
