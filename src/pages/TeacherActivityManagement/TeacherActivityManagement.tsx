@@ -329,7 +329,7 @@ const TeacherActivityManagement = () => {
         
         <form onSubmit={handleSubmit}>
           <Grid container spacing={2}>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{xs:12,sm:6}}>
               <TextField
                 fullWidth
                 label="Title"
@@ -341,7 +341,7 @@ const TeacherActivityManagement = () => {
               />
             </Grid>
             
-            <Grid item xs={12} sm={6}>
+            <Grid size={{xs:12,sm:6}}>
               <FormControl fullWidth margin="normal">
                 <InputLabel>Activity Type</InputLabel>
                 <Select
@@ -358,7 +358,7 @@ const TeacherActivityManagement = () => {
               </FormControl>
             </Grid>
             
-            <Grid item xs={12}>
+            <Grid size={{xs:12}}>
               <TextField
                 fullWidth
                 label="Description"
@@ -372,7 +372,7 @@ const TeacherActivityManagement = () => {
               />
             </Grid>
             
-            <Grid item xs={12}>
+            <Grid size={{xs:12}}>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mt: 2 }}>
                 <Button
                   component="label"
@@ -404,7 +404,7 @@ const TeacherActivityManagement = () => {
               </Box>
             </Grid>
             
-            <Grid item xs={12}>
+            <Grid size={{xs:12}}>
               <Button
                 type="submit"
                 variant="contained"
@@ -432,7 +432,7 @@ const TeacherActivityManagement = () => {
       
       <Grid container spacing={3}>
         {activities.map((activity) => (
-          <Grid item xs={12} sm={6} md={4} key={activity.id}>
+          <Grid size={{xs:12,sm:6,md:4}} key={activity.id}>
             <Card>
               <CardContent>
                 <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
@@ -490,12 +490,12 @@ const TeacherActivityManagement = () => {
           ) : (
             <Grid container spacing={2}>
               {gDriveFiles.length === 0 ? (
-                <Grid item xs={12}>
+                <Grid size={{xs:12}}>
                   <Typography>No files found in your Google Drive.</Typography>
                 </Grid>
               ) : (
                 gDriveFiles.map((file) => (
-                  <Grid item xs={12} sm={6} md={4} key={file.id}>
+                  <Grid size={{xs:12,sm:6,md:4}} key={file.id}>
                     <Card 
                       sx={{ 
                         cursor: 'pointer',

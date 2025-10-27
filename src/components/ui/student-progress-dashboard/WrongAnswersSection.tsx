@@ -69,12 +69,12 @@ const WrongAnswersSection: React.FC<Props> = ({ testResult }) => {
             sx={{ mb: 2, p: 2 }}
           >
             <Grid container spacing={1}>
-              <Grid item xs={12}>
+              <Grid size={{ xs:12}}>
                 <Typography variant="body1" fontWeight="medium">
                   Question: {answer.question}
                 </Typography>
               </Grid>
-              <Grid item xs={12} sm={6}>
+              <Grid size={{xs:12,sm:6}}>
                 <Box display="flex" alignItems="center" sx={{ mt: 1 }}>
                   <CloseIcon color="error" sx={{ mr: 1 }} />
                   <Typography variant="body2">
@@ -82,7 +82,7 @@ const WrongAnswersSection: React.FC<Props> = ({ testResult }) => {
                   </Typography>
                 </Box>
               </Grid>
-              <Grid item xs={12} sm={6}>
+              <Grid size={{xs:12,sm:6}}>
                 <Box display="flex" alignItems="center" sx={{ mt: 1 }}>
                   <CheckIcon color="success" sx={{ mr: 1 }} />
                   <Typography variant="body2">
@@ -100,7 +100,7 @@ const WrongAnswersSection: React.FC<Props> = ({ testResult }) => {
       </Typography>
       <Grid container spacing={2}>
         {correctAnswers.map((answer, index) => (
-          <Grid item xs={12} sm={6} md={4} key={index}>
+          <Grid size={{xs:12,sm:6,md:4}} key={index}>
             <Card variant="outlined" sx={{ height: '100%' }}>
               <CardContent>
                 <Typography variant="body2" noWrap>

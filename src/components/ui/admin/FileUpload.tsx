@@ -442,7 +442,7 @@ const FileUploader: React.FC = () => {
           Excel Template Downloads
         </Typography>
         <Grid container spacing={3}>
-          <Grid item xs={12} sm={6}>
+          <Grid size={{xs:12, sm:6}}>
             <Button 
               variant="outlined" 
               fullWidth
@@ -452,7 +452,7 @@ const FileUploader: React.FC = () => {
               Download Teacher Template
             </Button>
           </Grid>
-          <Grid item xs={12} sm={6}>
+          <Grid size={{xs:12, sm:6}}>
             <Button 
               variant="outlined" 
               fullWidth

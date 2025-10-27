@@ -298,7 +298,7 @@ const McqComponent: React.FC<ExamProps> = ({ mcqs, timeLimit, onSave, isPopupOpe
 
         {/* Navigation Buttons */}
         <Grid container spacing={2} justifyContent="space-between">
-          <Grid item>
+          <Grid>
             <Button
               variant="outlined"
               startIcon={<ArrowBackIcon />}
@@ -309,7 +309,7 @@ const McqComponent: React.FC<ExamProps> = ({ mcqs, timeLimit, onSave, isPopupOpe
             </Button>
           </Grid>
           
-          <Grid item>
+          <Grid>
             <Button
               variant="contained"
               endIcon={<ArrowForwardIcon />}

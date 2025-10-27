@@ -70,15 +70,15 @@ const TopTestsPerStudent: React.FC<TopTestsPerStudentProps> = ({ testData, onCha
         <Accordion key={student.studentId} sx={{ mb: 2 }}>
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
             <Grid container spacing={2} alignItems="center">
-              <Grid item xs={6} md={4}>
+              <Grid size={{xs:6,md:4}}>
                 <Typography variant="subtitle1">{student.studentName}</Typography>
               </Grid>
-              <Grid item xs={6} md={4}>
+              <Grid size={{xs:6,md:4}}>
                 <Typography variant="body2">
                   <strong>Average Score:</strong> {student.averageScore.toFixed(2)}%
                 </Typography>
               </Grid>
-              <Grid item xs={12} md={4}>
+              <Grid size={{xs:12,md:4}}>
                 <Typography variant="body2">
                   <strong>Tests Count:</strong> {student.tests.length}
                 </Typography>

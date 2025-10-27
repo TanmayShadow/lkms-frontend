@@ -405,7 +405,7 @@ const LearningPathPage = () => {
         {/* Learning Path Section */}
       {sections.learningPath && (
         <Zoom in={!!sections.learningPath}>
-          <Grid item xs={12}>
+          <Grid size={{ xs:12}}>
             <Card sx={{ 
               borderRadius: 4, 
               boxShadow: 3, 
@@ -429,7 +429,7 @@ const LearningPathPage = () => {
       {/* Learning Resources Section */}
       {sections.resources && (
         <Grow in={!!sections.resources}>
-          <Grid item xs={12} md={6}>
+          <Grid size={{xs:12,md:6}}>
             <Card sx={{ 
               borderRadius: 4, 
               boxShadow: 3,
@@ -462,7 +462,7 @@ const LearningPathPage = () => {
       {/* Certification Courses Section */}
       {sections.certifications && (
         <Grow in={!!sections.certifications}>
-          <Grid item xs={12} md={6}>
+          <Grid size={{xs:12,md:6}}>
             <Card sx={{ 
               borderRadius: 4, 
               boxShadow: 3,

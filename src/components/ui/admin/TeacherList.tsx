@@ -244,7 +244,7 @@ const TeachersList: React.FC<TeachersListProps> = ({teachers,toast}) => {
         </DialogTitle>
         <DialogContent>
           <Grid container spacing={2} sx={{ mt: 1 }}>
-            <Grid item xs={12}>
+             <Grid size={{xs:12}}>
               <TextField
                 fullWidth
                 label="Name"
@@ -253,7 +253,7 @@ const TeachersList: React.FC<TeachersListProps> = ({teachers,toast}) => {
                 onChange={handleInputChange}
               />
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{xs:12,sm:6}}>
               <TextField
                 fullWidth
                 label="Experience"
@@ -264,7 +264,7 @@ const TeachersList: React.FC<TeachersListProps> = ({teachers,toast}) => {
                 placeholder="e.g. 5 years"
               />
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{xs:12,sm:6}}>
               <TextField
                 fullWidth
                 label="Phone"
@@ -274,7 +274,7 @@ const TeachersList: React.FC<TeachersListProps> = ({teachers,toast}) => {
                 onChange={handleInputChange}
               />
             </Grid>
-            <Grid item xs={12}>
+             <Grid size={{xs:12}}>
               <TextField
                 fullWidth
                 label="Email"
@@ -284,7 +284,7 @@ const TeachersList: React.FC<TeachersListProps> = ({teachers,toast}) => {
                 onChange={handleInputChange}
               />
             </Grid>
-            <Grid item xs={12}>
+             <Grid size={{xs:12}}>
               <TextField
                 fullWidth
                 label="Profile Image URL"

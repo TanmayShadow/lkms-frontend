@@ -50,7 +50,7 @@ const TestSelection: React.FC<TestSelectionProps> = ({ testIds, testDates, stude
       <Typography variant="h5" component="h2" mb={3}>Select Tests for Analysis</Typography>
       
       <Grid container spacing={3}>
-        <Grid item xs={12} md={8}>
+        <Grid size={{ xs:12, md:8}}>
           <FormControl fullWidth>
             <InputLabel id="test-select-label">Select Tests</InputLabel>
             <Select
@@ -76,7 +76,7 @@ const TestSelection: React.FC<TestSelectionProps> = ({ testIds, testDates, stude
           </FormControl>
         </Grid>
         
-        <Grid item xs={12} md={4} sx={{ display: 'flex', alignItems: 'center' }}>
+        <Grid size={{ xs:12, md:4}} sx={{ display: 'flex', alignItems: 'center' }}>
           <Button 
             variant="contained" 
             color="primary" 

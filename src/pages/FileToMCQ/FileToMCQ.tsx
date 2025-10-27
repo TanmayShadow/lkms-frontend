@@ -77,7 +77,11 @@ export default function FileToMCQ() {
                 });
                 console.log("Upload File Response : ", response);
 
-                const parsedResponse = await JSON.parse(response?.data?.questions);
+                let parsedResponse = response?.data?.questions;
+
+                if (typeof parsedResponse === "string") {
+                parsedResponse = JSON.parse(parsedResponse);
+                }
                 console.log("Parsed Response : ", parsedResponse);
                 // setMcq(null);
                 // setMcq((prevMcqs) => prevMcqs ? [...prevMcqs, parsedResponse] : [parsedResponse]);

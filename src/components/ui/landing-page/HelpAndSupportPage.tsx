@@ -101,9 +101,9 @@ const HelpAndSupportPage = () => {
                 {/* Quick Links Section */}
                 <Section title="Browse Help Topics">
                     <Grid container spacing={3}>
-                        <Grid item xs={12} sm={6} md={4}><Paper variant="outlined" sx={{ p: 3, textAlign: 'center' }}><AccountCircleOutlinedIcon color="primary" sx={{ fontSize: 40, mb: 1 }} /><Typography variant="h6">Account & Profile</Typography></Paper></Grid>
-                        <Grid item xs={12} sm={6} md={4}><Paper variant="outlined" sx={{ p: 3, textAlign: 'center' }}><PaymentOutlinedIcon color="primary" sx={{ fontSize: 40, mb: 1 }} /><Typography variant="h6">Billing & Subscriptions</Typography></Paper></Grid>
-                        <Grid item xs={12} sm={6} md={4}><Paper variant="outlined" sx={{ p: 3, textAlign: 'center' }}><BuildOutlinedIcon color="primary" sx={{ fontSize: 40, mb: 1 }} /><Typography variant="h6">Using Our Tools</Typography></Paper></Grid>
+                        <Grid size={{xs:12,sm:6,md:4}}><Paper variant="outlined" sx={{ p: 3, textAlign: 'center' }}><AccountCircleOutlinedIcon color="primary" sx={{ fontSize: 40, mb: 1 }} /><Typography variant="h6">Account & Profile</Typography></Paper></Grid>
+                        <Grid size={{xs:12,sm:6,md:4}}><Paper variant="outlined" sx={{ p: 3, textAlign: 'center' }}><PaymentOutlinedIcon color="primary" sx={{ fontSize: 40, mb: 1 }} /><Typography variant="h6">Billing & Subscriptions</Typography></Paper></Grid>
+                        <Grid size={{xs:12,sm:6,md:4}}><Paper variant="outlined" sx={{ p: 3, textAlign: 'center' }}><BuildOutlinedIcon color="primary" sx={{ fontSize: 40, mb: 1 }} /><Typography variant="h6">Using Our Tools</Typography></Paper></Grid>
                     </Grid>
                 </Section>
 
@@ -131,11 +131,11 @@ const HelpAndSupportPage = () => {
                                 <Box component="form">
                                     <Alert severity="info" sx={{ mb: 3 }}>Our support team typically responds within 24 business hours.</Alert>
                                     <Grid container spacing={2}>
-                                        <Grid item xs={12} sm={6}><TextField fullWidth label="Your Name" required /></Grid>
-                                        <Grid item xs={12} sm={6}><TextField fullWidth label="Your Email" type="email" required /></Grid>
-                                        <Grid item xs={12}><TextField fullWidth label="Subject" required /></Grid>
-                                        <Grid item xs={12}><TextField fullWidth label="Please describe your issue..." multiline rows={5} required /></Grid>
-                                        <Grid item xs={12}><Button variant="contained" size="large" fullWidth>Submit Ticket</Button></Grid>
+                                        <Grid size={{xs:12,sm:6}}><TextField fullWidth label="Your Name" required /></Grid>
+                                        <Grid size={{xs:12,sm:6}}><TextField fullWidth label="Your Email" type="email" required /></Grid>
+                                        <Grid size={{xs:12}}><TextField fullWidth label="Subject" required /></Grid>
+                                        <Grid size={{xs:12}}><TextField fullWidth label="Please describe your issue..." multiline rows={5} required /></Grid>
+                                        <Grid size={{xs:12}}><Button variant="contained" size="large" fullWidth>Submit Ticket</Button></Grid>
                                     </Grid>
                                 </Box>
                             )}
@@ -143,11 +143,11 @@ const HelpAndSupportPage = () => {
                                 <Box component="form">
                                     <Alert severity="warning" sx={{ mb: 3 }}>Please provide as much detail as possible to help us resolve the bug faster.</Alert>
                                     <Grid container spacing={2}>
-                                        <Grid item xs={12} sm={6}><TextField fullWidth label="Your Email" type="email" required /></Grid>
-                                        <Grid item xs={12} sm={6}><TextField fullWidth label="Which tool has the bug?" required /></Grid>
-                                        <Grid item xs={12}><TextField fullWidth label="Please describe the steps to reproduce the issue" multiline rows={5} required /></Grid>
-                                        <Grid item xs={12}><TextField fullWidth label="What was the expected result?" /></Grid>
-                                        <Grid item xs={12}><Button variant="contained" color="error" size="large" fullWidth>Report Bug</Button></Grid>
+                                        <Grid size={{xs:12,sm:6}}><TextField fullWidth label="Your Email" type="email" required /></Grid>
+                                        <Grid size={{xs:12,sm:6}}><TextField fullWidth label="Which tool has the bug?" required /></Grid>
+                                        <Grid size={{xs:12}}><TextField fullWidth label="Please describe the steps to reproduce the issue" multiline rows={5} required /></Grid>
+                                        <Grid size={{xs:12}}><TextField fullWidth label="What was the expected result?" /></Grid>
+                                        <Grid size={{xs:12}}><Button variant="contained" color="error" size="large" fullWidth>Report Bug</Button></Grid>
                                     </Grid>
                                 </Box>
                             )}
@@ -158,9 +158,9 @@ const HelpAndSupportPage = () => {
                 {/* Other Resources Section */}
                 <Section title="Other Resources">
                     <Grid container spacing={3}>
-                        <Grid item xs={12} sm={4}><Paper variant="outlined" sx={{ p: 3, textAlign: 'center' }}><ForumOutlinedIcon color="primary" sx={{ fontSize: 40, mb: 1 }} /><Typography variant="h6">Community Forum</Typography><Typography>Ask questions and share solutions with other users.</Typography></Paper></Grid>
-                        <Grid item xs={12} sm={4}><Paper variant="outlined" sx={{ p: 3, textAlign: 'center' }}><OndemandVideoOutlinedIcon color="primary" sx={{ fontSize: 40, mb: 1 }} /><Typography variant="h6">Video Tutorials</Typography><Typography>Watch our guides on YouTube to get started.</Typography></Paper></Grid>
-                        <Grid item xs={12} sm={4}><Paper variant="outlined" sx={{ p: 3, textAlign: 'center' }}><DnsOutlinedIcon color="primary" sx={{ fontSize: 40, mb: 1 }} /><Typography variant="h6">Platform Status</Typography><Typography>Check if there are any active outages or issues.</Typography></Paper></Grid>
+                        <Grid size={{xs:12,sm:4}}><Paper variant="outlined" sx={{ p: 3, textAlign: 'center' }}><ForumOutlinedIcon color="primary" sx={{ fontSize: 40, mb: 1 }} /><Typography variant="h6">Community Forum</Typography><Typography>Ask questions and share solutions with other users.</Typography></Paper></Grid>
+                        <Grid size={{xs:12,sm:4}}><Paper variant="outlined" sx={{ p: 3, textAlign: 'center' }}><OndemandVideoOutlinedIcon color="primary" sx={{ fontSize: 40, mb: 1 }} /><Typography variant="h6">Video Tutorials</Typography><Typography>Watch our guides on YouTube to get started.</Typography></Paper></Grid>
+                        <Grid size={{xs:12,sm:4}}><Paper variant="outlined" sx={{ p: 3, textAlign: 'center' }}><DnsOutlinedIcon color="primary" sx={{ fontSize: 40, mb: 1 }} /><Typography variant="h6">Platform Status</Typography><Typography>Check if there are any active outages or issues.</Typography></Paper></Grid>
                     </Grid>
                 </Section>
             </Container>

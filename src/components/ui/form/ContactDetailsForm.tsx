@@ -27,7 +27,7 @@ interface ContactDetailsFormProps {
 const ContactDetailsForm: React.FC<ContactDetailsFormProps> = ({ orgData, onChange }) => {
   return (
     <Grid container spacing={3}>
-      <Grid item xs={12}>
+      <Grid size={{xs:12}}>
         <Box sx={{ 
           display: 'flex', 
           alignItems: 'center', 
@@ -39,7 +39,7 @@ const ContactDetailsForm: React.FC<ContactDetailsFormProps> = ({ orgData, onChan
         </Box>
       </Grid>
 
-      <Grid item xs={12} md={6}>
+      <Grid size={{xs:12,md:6}}>
         <TextField
           required
           fullWidth
@@ -57,7 +57,7 @@ const ContactDetailsForm: React.FC<ContactDetailsFormProps> = ({ orgData, onChan
         />
       </Grid>
       
-      <Grid item xs={12} md={6}>
+      <Grid size={{xs:12,md:6}}>
         <TextField
           fullWidth
           type="email"
@@ -75,7 +75,7 @@ const ContactDetailsForm: React.FC<ContactDetailsFormProps> = ({ orgData, onChan
         />
       </Grid>
 
-      <Grid item xs={12}>
+      <Grid size={{xs:12}}>
         <TextField
           required
           fullWidth
@@ -95,11 +95,11 @@ const ContactDetailsForm: React.FC<ContactDetailsFormProps> = ({ orgData, onChan
         />
       </Grid>
       
-      <Grid item xs={12}>
+      <Grid size={{xs:12}}>
         <Divider sx={{ my: 2 }} />
       </Grid>
       
-      <Grid item xs={12}>
+      <Grid size={{xs:12}}>
         <Paper 
           elevation={0} 
           sx={{ 

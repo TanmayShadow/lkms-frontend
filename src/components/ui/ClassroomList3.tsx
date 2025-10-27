@@ -154,7 +154,7 @@ const ClassroomList3: React.FC = () => {
         {semesterGroups[selectedSemester]?.map((classroom) => {
           const palette = colorPalettes[classroom.subject_id];
           return (
-            <Grid item xs={12} sm={6} md={4} key={classroom.subject_id}>
+            <Grid size={{xs:12,sm:6,md:4}} key={classroom.subject_id}>
               <Card 
                 sx={{ 
                   height: '100%', 

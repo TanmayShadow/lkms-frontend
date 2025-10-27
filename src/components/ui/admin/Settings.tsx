@@ -49,13 +49,13 @@ const Settings: React.FC = () => {
       </Typography>
       
       <Grid container spacing={3}>
-        <Grid item xs={12} md={8}>
+        <Grid size={{xs:12, md:8}}>
           <Paper sx={{ p: 3, mb: 3 }}>
             <Typography variant="h6" gutterBottom>
               Organization Details
             </Typography>
             <Grid container spacing={3}>
-              <Grid item xs={12}>
+              <Grid size={{ xs:12}}>
                 <TextField
                   fullWidth
                   label="Organization Name"
@@ -64,7 +64,7 @@ const Settings: React.FC = () => {
                   onChange={handleInputChange}
                 />
               </Grid>
-              <Grid item xs={12} sm={6}>
+              <Grid size={{xs:12, sm:6}}>
                 <TextField
                   fullWidth
                   label="Admin Email"
@@ -73,7 +73,7 @@ const Settings: React.FC = () => {
                   onChange={handleInputChange}
                 />
               </Grid>
-              <Grid item xs={12} sm={6}>
+              <Grid size={{xs:12, sm:6}}>
                 <TextField
                   fullWidth
                   label="Contact Number"
@@ -90,7 +90,7 @@ const Settings: React.FC = () => {
               Account Settings
             </Typography>
             <Grid container spacing={3}>
-              <Grid item xs={12} sm={6}>
+              <Grid size={{xs:12, sm:6}}>
                 <TextField
                   fullWidth
                   label="Default Password"
@@ -100,7 +100,7 @@ const Settings: React.FC = () => {
                   type="password"
                 />
               </Grid>
-              <Grid item xs={12} sm={6}>
+              <Grid size={{xs:12, sm:6}}>
                 <TextField
                   fullWidth
                   label="Max File Size (MB)"
@@ -110,7 +110,7 @@ const Settings: React.FC = () => {
                   type="number"
                 />
               </Grid>
-              <Grid item xs={12}>
+              <Grid size={{ xs:12}}>
                 <FormControlLabel
                   control={
                     <Switch
@@ -123,7 +123,7 @@ const Settings: React.FC = () => {
                   label="Automatically create accounts from uploaded files"
                 />
               </Grid>
-              <Grid item xs={12}>
+              <Grid size={{ xs:12}}>
                 <FormControlLabel
                   control={
                     <Switch
@@ -144,7 +144,7 @@ const Settings: React.FC = () => {
               Notification Settings
             </Typography>
             <Grid container spacing={3}>
-              <Grid item xs={12}>
+              <Grid size={{ xs:12}}>
                 <FormControlLabel
                   control={
                     <Switch
@@ -157,7 +157,7 @@ const Settings: React.FC = () => {
                   label="Enable system notifications"
                 />
               </Grid>
-              <Grid item xs={12}>
+              <Grid size={{ xs:12}}>
                 <FormControlLabel
                   control={
                     <Switch
@@ -174,7 +174,7 @@ const Settings: React.FC = () => {
           </Paper>
         </Grid>
         
-        <Grid item xs={12} md={4}>
+        <Grid size={{xs:12, md:4}}>
           <Card sx={{ mb: 3 }}>
             <CardContent>
               <Typography variant="h6" gutterBottom>

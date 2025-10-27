@@ -56,7 +56,7 @@ const Footer = () => {
         <Grid container spacing={5} justifyContent="space-between">
           
           {/* Column 1: Brand & Newsletter */}
-          <Grid item xs={12} md={5}>
+          <Grid size={{xs:12,md:5}}>
             <Typography variant="h5" component="div" sx={{ fontWeight: 'bold', mb: 2 }}>
               Kshitij<span style={{ color: '#4caf50' }}>Edu</span>
             </Typography>
@@ -87,10 +87,10 @@ const Footer = () => {
           </Grid>
 
           {/* Link Columns Wrapper */}
-          <Grid item xs={12} md={6}>
+          <Grid size={{xs:12, md:6}}>
             <Grid container spacing={4}>
               {/* Product Column */}
-              <Grid item xs={6} sm={4}>
+              <Grid size={{xs:6, sm:4}}>
                 <Typography variant="subtitle1" sx={{ fontWeight: '600', mb: 2, color: '#66bb6a' }}>Product</Typography>
                 <Link href="#features" color="inherit" display="block" sx={{ mb: 1, textDecoration: 'none', '&:hover': { color: '#4caf50' } }}>Features</Link>
                 {/* <Link href="#" color="inherit" display="block" sx={{ mb: 1, textDecoration: 'none', '&:hover': { color: '#4caf50' } }}>Pricing</Link> */}
@@ -98,7 +98,7 @@ const Footer = () => {
               </Grid>
 
               {/* Company Column */}
-              <Grid item xs={6} sm={4}>
+              <Grid size={{xs:6, sm:4}}>
                 <Typography variant="subtitle1" sx={{ fontWeight: '600', mb: 2, color: '#66bb6a' }}>Company</Typography>
                 <Link href="/Aboutus" color="inherit" display="block" sx={{ mb: 1, textDecoration: 'none', '&:hover': { color: '#4caf50' } }}>About Us</Link>
                 <Link href="/Contactus" color="inherit" display="block" sx={{ mb: 1, textDecoration: 'none', '&:hover': { color: '#4caf50' } }}>Contact</Link>
@@ -106,7 +106,7 @@ const Footer = () => {
               </Grid>
 
               {/* Support Column */}
-              <Grid item xs={6} sm={4}>
+              <Grid size={{xs:6, sm:4}}>
                 <Typography variant="subtitle1" sx={{ fontWeight: '600', mb: 2, color: '#66bb6a' }}>Support</Typography>
                 <Link href="/Help&Support" color="inherit" display="block" sx={{ mb: 1, textDecoration: 'none', '&:hover': { color: '#4caf50' } }}>Help Center</Link>
                 <Link href="/Documentation" color="inherit" display="block" sx={{ mb: 1, textDecoration: 'none', '&:hover': { color: '#4caf50' } }}>Documentation & APIs</Link>
