@@ -34,18 +34,24 @@ const teamMembers = [
     title: "Founder & CEO",
     avatar: "/assets/images/team/priya-sharma.jpg",
     bio: "Visionary leader transforming education with technology.",
+    linkedin: "https://www.linkedin.com/in/tanmay-shindkar/",
+    twitter: "",
   },
   {
     name: "Mrudul Ahirrao",
     title: "Chief Technology Officer",
     avatar: "/assets/images/team/rohan-verma.jpg",
     bio: "Architecting scalable AI platforms for learning.",
+    linkedin: "https://www.linkedin.com/in/mrudul-ahirrao/",
+    twitter: "",
   },
   {
     name: "Omkar Pote",
     title: "Chief Security Officer",
     avatar: "/assets/images/team/anjali-mehta.jpg",
     bio: "Crafting intuitive and impactful user experiences.",
+    linkedin:"https://www.linkedin.com/in/omkar-pote-02a10822a/",
+    twitter: "",
   },
 ];
 
@@ -293,7 +299,7 @@ const AboutUsPage = () => {
                   >
                     {tool.description}
                   </Typography>
-                  <Button
+                  {/* <Button
                     variant="contained"
                     endIcon={<ArrowForward />}
                     size="large"
@@ -308,7 +314,7 @@ const AboutUsPage = () => {
                     }}
                   >
                     Learn More
-                  </Button>
+                  </Button> */}
                 </Box>
               </Grid>
             </Grid>
@@ -378,11 +384,17 @@ const AboutUsPage = () => {
                   <Box>
                     <IconButton
                       sx={{ color: "#1e293b", "&:hover": { color: "#4caf50" } }}
+                      onClick={() => {
+                        window.open(member.linkedin, "_blank");
+                      }}
                     >
                       <LinkedInIcon />
                     </IconButton>
                     <IconButton
                       sx={{ color: "#1e293b", "&:hover": { color: "#4caf50" } }}
+                      onClick={() => {
+                        window.open(member.twitter, "_blank");
+                      }}
                     >
                       <TwitterIcon />
                     </IconButton>
