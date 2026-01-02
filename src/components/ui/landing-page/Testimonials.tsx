@@ -14,10 +14,10 @@ interface Testimonial {
 const Testimonials: React.FC = () => {
   const testimonials: Testimonial[] = [
     {
-      initials: 'KR',
-      name: 'Dr. K. Rajeswari',
-      position: 'Professor, PCCOE',
-      text: '"The analytics and AI assistance in Khitikj help me monitor student progress efficiently. It’s an invaluable teaching aid."'
+      initials: 'OP',
+      name: 'Omkar Pote',
+      position: 'Student, PCCOE',
+      text: '"The analytics and AI assistance in Khitikj help me track my progress efficiently. It’s an invaluable learning aid."'
     },
     {
       initials: 'TS',

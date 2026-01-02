@@ -84,7 +84,7 @@ const Hero: React.FC = () => {
               <i className="fas fa-play"></i>
               Start Free Trial
             </button>
-            <button className="btn-secondary">Watch Demo</button>
+            {/* <button className="btn-secondary">Watch Demo</button> */}
           </div>
         </div>
         {/* <div className="hero-stats animate-fade-in">
